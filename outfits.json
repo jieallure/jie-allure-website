@@ -10,8 +10,8 @@
       "title": "FAHE — Cream Matching Set",
       "source": "FAHE",
       "description": "A coordinated cream set selected for a soft, refined everyday silhouette.",
-      "editorial_image": null,
-      "image_status": "awaiting_approved_photo",
+      "editorial_image": "./assets/FAHE-cover.webp",
+      "image_status": "approved_photo_added",
       "items": [
         {
           "id": "item-01a",
