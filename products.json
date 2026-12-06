@@ -1096,60 +1096,6 @@
           "checked_at": null
         }
       }
-    },
-    {
-      "code": "JA-020-S",
-      "name": "Ballet Flats",
-      "brand": null,
-      "category": "shoes",
-      "category_label": "SHOES",
-      "description": "Flat shoes berprofil ramping untuk tampilan feminin dan praktis.",
-      "price_idr": null,
-      "sizes": [],
-      "image_url": null,
-      "status": "verification_pending",
-      "last_verified": null,
-      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
-      "selection_criteria": [
-        "visual_quality",
-        "competitive_price",
-        "affiliate_commission",
-        "content_potential",
-        "store_credibility",
-        "demand_evidence"
-      ],
-      "marketplaces": {
-        "shopee": {
-          "store_name": null,
-          "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "commission_rate": null,
-          "store_rating": null,
-          "stock_status": "unknown",
-          "checked_at": null
-        },
-        "tiktok_shop": {
-          "store_name": null,
-          "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "commission_rate": null,
-          "store_rating": null,
-          "stock_status": "unknown",
-          "checked_at": null
-        },
-        "tokopedia": {
-          "store_name": null,
-          "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "commission_rate": null,
-          "store_rating": null,
-          "stock_status": "unknown",
-          "checked_at": null
-        }
-      }
     }
   ]
 }
