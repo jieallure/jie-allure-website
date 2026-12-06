@@ -50,4 +50,29 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
 <p class="disclosure">JIE ALLURE may earn a commission from eligible purchases made through affiliate links. Prices, size availability, and product links will be displayed only after the exact marketplace listings have been checked.</p>
 <a class="back" href="./index.html#catalog">← BACK TO CATALOG</a>
 </section></main><footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
-</body></html>
+<script>
+(async function(){
+ const id=new URLSearchParams(location.search).get('look')||'look-01';
+ if(id==='look-01') return;
+ try{
+  const res=await fetch('./outfits.json',{cache:'no-store'});const data=await res.json();
+  const look=data.outfits.find(x=>x.id===id);if(!look)return;
+  document.title=look.title+' — JIE ALLURE';
+  document.querySelector('h1').innerHTML=look.title.replace(' — ','<br>');
+  document.querySelector('.lede').textContent=look.edition+' · JIE ALLURE EDIT';
+  document.querySelector('.product-hero .description').textContent=look.description;
+  document.querySelector('.eyebrow').textContent=look.edition+' · THE FIRST EDIT';
+  const grid=document.querySelector('.item-grid');grid.replaceChildren();
+  look.items.forEach((item,i)=>{
+   const card=document.createElement('article');card.className='item';
+   const name=document.createElement('h3');name.textContent=item.name;
+   const body=document.createElement('div');body.className='item-body';
+   const index=document.createElement('div');index.className='item-index';index.textContent='ITEM '+String(i+1).padStart(2,'0')+' · '+(item.category||'FASHION');
+   const desc=document.createElement('p');desc.className='item-desc';desc.textContent=item.details||'Product details pending verification.';
+   const price=document.createElement('div');price.className='item-price';price.textContent=item.price_idr?'Rp '+Number(item.price_idr).toLocaleString('id-ID'):'Price pending';
+   const status=document.createElement('div');status.className='pending';status.textContent=item.status==='verified'?'PRODUCT VERIFIED':'ORIGINAL LISTING TO BE VERIFIED';
+   body.append(index,name,desc,price,status);card.append(body);grid.append(card);
+  });
+ }catch(e){}
+})();
+</script></body></html>
