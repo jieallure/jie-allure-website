@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "currency": "IDR",
+  "marketplace_sources": [
+    "shopee",
+    "tiktok_shop",
+    "tokopedia"
+  ],
+  "affiliate_disclosure": "JIE ALLURE may earn a commission from eligible purchases made through affiliate links. Prices and availability are confirmed on each marketplace.",
+  "products": [
+    {
+      "code": "JA-001-T",
+      "name": "Thea Jacket",
+      "brand": "SORIN BY HER",
+      "category": "outerwear",
+      "category_label": "OUTERWEAR",
+      "description": "Kandidat jaket burgundy untuk kurasi outerwear JIE ALLURE. Detail listing, bahan, ukuran, harga, dan ketersediaan masih menunggu pemeriksaan.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Nama kandidat tercatat dari tahap kurasi awal. Belum ada listing marketplace yang diverifikasi.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-001-P",
+      "name": "Grey Baggy Jeans",
+      "brand": "MNSY.ID",
+      "category": "bottoms",
+      "category_label": "BOTTOMS",
+      "description": "Kandidat jeans abu-abu dengan siluet baggy atau wide-leg. Detail listing, bahan, ukuran, harga, dan ketersediaan masih menunggu pemeriksaan.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Nama kandidat tercatat dari tahap kurasi awal. Belum ada listing marketplace yang diverifikasi.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    }
+  ]
+}
