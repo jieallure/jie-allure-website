@@ -213,6 +213,26 @@ nav a:hover {color:var(--muted)}
   max-width:320px;
 }
 
+
+.lookbook-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:-10px 0 28px}
+.lookbook-intro p{font-size:11px;line-height:1.8;color:#8c8175;max-width:420px}
+.lookbook-intro span{font-size:8px;letter-spacing:2px;color:var(--muted)}
+.lookbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.look-card{min-width:0}
+.look-visual{aspect-ratio:3/4;background:linear-gradient(145deg,#e9e0d5,#c9b8a6);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.look-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.look-placeholder{text-align:center;color:#493326;padding:20px}
+.look-placeholder strong{display:block;font-family:'Playfair Display',serif;font-size:38px;font-weight:400;letter-spacing:3px}
+.look-placeholder small{display:block;font-size:8px;letter-spacing:2px;margin-top:12px}
+.look-caption{padding:15px 0 0}
+.look-caption small{font-size:8px;letter-spacing:2px;color:var(--muted)}
+.look-caption h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:400;margin:7px 0}
+.look-caption p{font-size:10px;line-height:1.7;color:#8c8175}
+.look-caption .look-status{display:inline-block;margin-top:10px;font-size:8px;letter-spacing:1.3px;color:#725747;border-bottom:1px solid #b9a895;padding-bottom:4px}
+.lookbook-loading{font-size:11px;color:var(--muted);padding:30px 0}
+@media(max-width:850px){.lookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lookbook-grid{gap:22px 12px}.look-caption h3{font-size:17px}}
+
 .editorial-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -722,32 +742,12 @@ footer {
     </p>
   </div>
 
-  <div class="editorial-grid">
-
-    <a href="#catalog" class="editorial-card">
-      <img
-        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85"
-        alt="Fashion outfit collection"
-      >
-      <div class="card-caption">
-        <small>01 — THE UPPER EDIT</small>
-        <h3>Statement Layers</h3>
-        <span class="text-link">DISCOVER MORE ↗</span>
-      </div>
-    </a>
-
-    <a href="#catalog" class="editorial-card">
-      <img
-        src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1000&q=85"
-        alt="Modern denim fashion"
-      >
-      <div class="card-caption">
-        <small>02 — THE LOWER EDIT</small>
-        <h3>Everyday Silhouettes</h3>
-        <span class="text-link">DISCOVER MORE ↗</span>
-      </div>
-    </a>
-
+  <div class="lookbook-intro">
+    <p>Five editorial looks, each built around a distinct expression of personal style.</p>
+    <span>THE JIE ALLURE LOOKBOOK · EDITION 001</span>
+  </div>
+  <div class="lookbook-grid" id="lookbookGrid" aria-live="polite">
+    <p class="lookbook-loading">Preparing the first edition...</p>
   </div>
 </section>
 
@@ -1004,6 +1004,57 @@ filters.forEach(button=>{
 });
 searchInput.addEventListener('input',renderCatalog);
 
+
+async function loadLookbook() {
+  const grid = document.getElementById('lookbookGrid');
+  if (!grid) return;
+  try {
+    const response = await fetch('./looks.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('Lookbook data could not be loaded');
+    const data = await response.json();
+    grid.replaceChildren();
+    (data.looks || []).forEach(look => {
+      const card = document.createElement('article');
+      card.className = 'look-card';
+      const visual = document.createElement('div');
+      visual.className = 'look-visual';
+      if (look.image_url) {
+        const image = document.createElement('img');
+        image.src = look.image_url;
+        image.alt = look.title + ' — JIE ALLURE editorial look';
+        image.loading = 'lazy';
+        visual.append(image);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'look-placeholder';
+        const code = document.createElement('strong');
+        code.textContent = look.edition;
+        const note = document.createElement('small');
+        note.textContent = 'EDITORIAL IMAGE TO BE ADDED';
+        placeholder.append(code,note);
+        visual.append(placeholder);
+      }
+      const caption = document.createElement('div');
+      caption.className = 'look-caption';
+      const number = document.createElement('small');
+      number.textContent = look.edition + ' · ' + look.source;
+      const title = document.createElement('h3');
+      title.textContent = look.title;
+      const description = document.createElement('p');
+      description.textContent = look.description;
+      const status = document.createElement('span');
+      status.className = 'look-status';
+      status.textContent = look.publication_status === 'ready' ? 'EDITORIAL LOOK' : 'VISUAL ASSET PENDING';
+      caption.append(number,title,description,status);
+      card.append(visual,caption);
+      grid.append(card);
+    });
+  } catch(error) {
+    grid.textContent = 'The JIE ALLURE lookbook is temporarily unavailable.';
+    console.error(error);
+  }
+}
+
 async function loadCatalog() {
   try {
     const response=await fetch('./products.json',{cache:'no-store'});
@@ -1040,6 +1091,7 @@ document.getElementById('newsletterForm').addEventListener('submit',event=>{
   alert('Thank you for your interest in JIE ALLURE!');
   event.target.reset();
 });
+loadLookbook();
 loadCatalog();
 </script>
 
