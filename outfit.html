@@ -17,7 +17,7 @@ main{max-width:1280px;margin:auto;padding:28px 5vw 90px}.crumb{font-size:9px;let
 .product-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:7%;align-items:start}
 .gallery{min-width:0}.main-photo{aspect-ratio:4/5;background:linear-gradient(145deg,#eee7dc,#d5c6b4);display:grid;place-items:center;overflow:hidden}
 .main-photo img{width:100%;height:100%;object-fit:cover}.photo-placeholder{text-align:center;color:var(--brown);padding:24px}.photo-placeholder b{display:block;font:clamp(35px,5vw,64px) 'Playfair Display';font-weight:400;letter-spacing:3px}.photo-placeholder span{display:block;margin-top:12px;font-size:8px;letter-spacing:2px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}.thumb{aspect-ratio:1;background:var(--sand);display:grid;place-items:center;color:var(--muted);font:italic 15px 'Playfair Display'}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}.thumb{aspect-ratio:1;background:var(--sand);display:grid;place-items:center;color:var(--muted);font:italic 15px 'Playfair Display';border:1px solid transparent;padding:0;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb.active{border-color:var(--brown)}
 .details{padding:18px 0}.eyebrow{font-size:9px;letter-spacing:3px;color:var(--muted)}h1{font:clamp(38px,4.6vw,62px)/1.08 'Playfair Display';font-weight:400;margin:17px 0}.lede{font:italic 17px/1.7 'Playfair Display';color:#76685c}.description{font-size:11px;line-height:2;color:#75695f;margin-top:17px}
 .pills{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid var(--line);padding:9px 12px;font-size:8px;letter-spacing:1.3px;color:#76685c}
 .price-note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:24px 0;font-size:10px;line-height:1.9;color:var(--muted)}
@@ -38,7 +38,7 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
 <main>
 <div class="crumb"><a href="./index.html">HOME</a> / <a href="./index.html#catalog">CATALOG</a> / LOOK 01</div>
 <section class="product-hero">
-<div class="gallery"><div class="main-photo" id="heroPhoto"><div class="photo-placeholder"><b>FAHE</b><span>EDITORIAL PHOTOGRAPH TO BE ADDED</span></div></div><div class="thumbs"><div class="thumb">01</div><div class="thumb">02</div><div class="thumb">03</div><div class="thumb">04</div></div></div>
+<div class="gallery"><div class="main-photo" id="heroPhoto"><img id="heroImage" src="./assets/FAHE-cover.webp" alt="Jie mengenakan FAHE Cream Matching Set di depan dinding bata merah"></div><div class="thumbs"><button class="thumb active" type="button" data-image="./assets/FAHE-cover.webp" data-alt="Jie full-body mengenakan FAHE Cream Matching Set"><img src="./assets/FAHE-cover.webp" alt="FAHE editorial cover"></button><button class="thumb" type="button" data-image="./assets/FAHE-portrait.webp" data-alt="Portrait editorial Jie mengenakan outfit cream"><img src="./assets/FAHE-portrait.webp" alt="FAHE editorial portrait"></button><div class="thumb">03</div><div class="thumb">04</div></div></div>
 <div class="details"><div class="eyebrow">THE FIRST EDIT · LOOK 01</div><h1>FAHE<br>Cream Matching Set</h1><div class="lede">A quiet expression of understated elegance.</div><p class="description">A coordinated cream look with a softly structured top and fluid ivory wide-leg trousers. Designed to feel refined, effortless, and easy to style.</p><div class="pills"><span class="pill">CO-ORD SET</span><span class="pill">CREAM / IVORY</span><span class="pill">FAHE EDIT</span></div><div class="price-note">PRICE & AVAILABILITY<br>Final price, size options, and stock will appear here after the original FAHE listing is verified.</div><span class="primary">SHOP THE COMPLETE LOOK · COMING SOON</span></div>
 </section>
 <section class="section"><div class="section-top"><div><small>THE LOOK, PIECE BY PIECE</small><h2>Complete the Look</h2></div><p>Explore each part of the outfit. Product specifications and shopping destinations will be activated after verification.</p></div>
@@ -75,4 +75,5 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
   });
  }catch(e){}
 })();
-</script></body></html>
+</script><script>document.querySelectorAll(".thumb[data-image]").forEach(button=>button.addEventListener("click",()=>{const hero=document.getElementById("heroImage");hero.src=button.dataset.image;hero.alt=button.dataset.alt;document.querySelectorAll(".thumb").forEach(item=>item.classList.remove("active"));button.classList.add("active")}));</script>
+</body></html>
