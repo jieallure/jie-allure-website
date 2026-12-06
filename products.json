@@ -1,11 +1,20 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "currency": "IDR",
   "marketplace_sources": [
     "shopee",
     "tiktok_shop",
     "tokopedia"
   ],
+  "curation_profile": "balanced",
+  "selection_weights": {
+    "visual_quality": 25,
+    "competitive_price": 25,
+    "affiliate_commission": 20,
+    "store_credibility": 20,
+    "demand_evidence": 10
+  },
+  "publication_rule": "Only products with verified marketplace listings, current prices, stock, seller credibility, and valid affiliate links may be marked verified.",
   "affiliate_disclosure": "JIE ALLURE may earn a commission from eligible purchases made through affiliate links. Prices and availability are confirmed on each marketplace.",
   "products": [
     {
@@ -14,19 +23,20 @@
       "brand": "SORIN BY HER",
       "category": "outerwear",
       "category_label": "OUTERWEAR",
-      "description": "Kandidat jaket burgundy untuk kurasi outerwear JIE ALLURE. Detail listing, bahan, ukuran, harga, dan ketersediaan masih menunggu pemeriksaan.",
+      "description": "Kandidat jaket burgundy untuk kurasi outerwear. Detail bahan, ukuran, harga, dan listing marketplace belum diverifikasi.",
       "price_idr": null,
       "sizes": [],
       "image_url": null,
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Nama kandidat tercatat dari tahap kurasi awal. Belum ada listing marketplace yang diverifikasi.",
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
         "affiliate_commission",
         "content_potential",
-        "store_credibility"
+        "store_credibility",
+        "demand_evidence"
       ],
       "marketplaces": {
         "shopee": {
@@ -67,19 +77,1046 @@
       "brand": "MNSY.ID",
       "category": "bottoms",
       "category_label": "BOTTOMS",
-      "description": "Kandidat jeans abu-abu dengan siluet baggy atau wide-leg. Detail listing, bahan, ukuran, harga, dan ketersediaan masih menunggu pemeriksaan.",
+      "description": "Kandidat jeans abu-abu dengan siluet baggy atau wide-leg. Detail bahan, ukuran, harga, dan listing marketplace belum diverifikasi.",
       "price_idr": null,
       "sizes": [],
       "image_url": null,
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Nama kandidat tercatat dari tahap kurasi awal. Belum ada listing marketplace yang diverifikasi.",
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
         "affiliate_commission",
         "content_potential",
-        "store_credibility"
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-002-T",
+      "name": "Ivory Relaxed Shirt",
+      "brand": null,
+      "category": "tops",
+      "category_label": "TOPS",
+      "description": "Kemeja relaxed warna ivory sebagai item dasar untuk styling harian.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-003-T",
+      "name": "White Cotton Tee",
+      "brand": null,
+      "category": "tops",
+      "category_label": "TOPS",
+      "description": "Kaos katun putih berpotongan rapi untuk wardrobe essentials.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-004-T",
+      "name": "Striped Knit Top",
+      "brand": null,
+      "category": "tops",
+      "category_label": "TOPS",
+      "description": "Atasan rajut bergaris dengan palet netral untuk tampilan kasual editorial.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-005-T",
+      "name": "Olive Overshirt",
+      "brand": null,
+      "category": "outerwear",
+      "category_label": "OUTERWEAR",
+      "description": "Overshirt olive dengan siluet santai untuk layering sepanjang musim.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-006-T",
+      "name": "Cream Tailored Blazer",
+      "brand": null,
+      "category": "outerwear",
+      "category_label": "OUTERWEAR",
+      "description": "Blazer warna cream dengan potongan bersih dan mudah dipadukan.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-007-T",
+      "name": "Lightweight Trench Coat",
+      "brand": null,
+      "category": "outerwear",
+      "category_label": "OUTERWEAR",
+      "description": "Trench ringan dengan garis minimal dan warna netral.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-008-P",
+      "name": "Black Tailored Trousers",
+      "brand": null,
+      "category": "bottoms",
+      "category_label": "BOTTOMS",
+      "description": "Celana tailored hitam dengan potongan lurus untuk gaya smart casual.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-009-P",
+      "name": "Beige Wide-Leg Pants",
+      "brand": null,
+      "category": "bottoms",
+      "category_label": "BOTTOMS",
+      "description": "Celana wide-leg beige untuk siluet santai dan versatile.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-010-P",
+      "name": "Dark Straight Jeans",
+      "brand": null,
+      "category": "bottoms",
+      "category_label": "BOTTOMS",
+      "description": "Jeans denim gelap berpotongan straight sebagai item lintas gaya.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-011-P",
+      "name": "Denim Midi Skirt",
+      "brand": null,
+      "category": "bottoms",
+      "category_label": "BOTTOMS",
+      "description": "Rok denim midi dengan bentuk sederhana untuk padu padan kasual.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-012-D",
+      "name": "Minimal Midi Dress",
+      "brand": null,
+      "category": "dresses",
+      "category_label": "DRESSES",
+      "description": "Midi dress minimal dengan bentuk clean untuk penggunaan sehari-hari.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-013-D",
+      "name": "Black Slip Dress",
+      "brand": null,
+      "category": "dresses",
+      "category_label": "DRESSES",
+      "description": "Slip dress hitam dengan garis sederhana untuk tampilan malam atau layering.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-014-D",
+      "name": "Soft Knit Dress",
+      "brand": null,
+      "category": "dresses",
+      "category_label": "DRESSES",
+      "description": "Dress rajut warna netral dengan fokus pada kenyamanan dan tekstur.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-015-B",
+      "name": "Structured Shoulder Bag",
+      "brand": null,
+      "category": "bags",
+      "category_label": "BAGS",
+      "description": "Shoulder bag berstruktur dengan desain minimal dan warna mudah dipadukan.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-016-B",
+      "name": "Everyday Canvas Tote",
+      "brand": null,
+      "category": "bags",
+      "category_label": "BAGS",
+      "description": "Canvas tote untuk kebutuhan harian dengan bentuk fungsional.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-017-B",
+      "name": "Minimal Crossbody Bag",
+      "brand": null,
+      "category": "bags",
+      "category_label": "BAGS",
+      "description": "Crossbody bag ringkas untuk penggunaan harian dan perjalanan.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-018-S",
+      "name": "Off-White Low Sneakers",
+      "brand": null,
+      "category": "shoes",
+      "category_label": "SHOES",
+      "description": "Sneakers low-top off-white dengan desain bersih untuk outfit kasual.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-019-S",
+      "name": "Minimal Leather Loafers",
+      "brand": null,
+      "category": "shoes",
+      "category_label": "SHOES",
+      "description": "Loafers minimal dengan warna netral untuk gaya smart casual.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tiktok_shop": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "store_rating": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
+    },
+    {
+      "code": "JA-020-S",
+      "name": "Ballet Flats",
+      "brand": null,
+      "category": "shoes",
+      "category_label": "SHOES",
+      "description": "Flat shoes berprofil ramping untuk tampilan feminin dan praktis.",
+      "price_idr": null,
+      "sizes": [],
+      "image_url": null,
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
       ],
       "marketplaces": {
         "shopee": {
