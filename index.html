@@ -1046,6 +1046,11 @@ async function loadLookbook() {
       status.className = 'look-status';
       status.textContent = look.publication_status === 'ready' ? 'EDITORIAL LOOK' : 'VISUAL ASSET PENDING';
       caption.append(number,title,description,status);
+      const detailLink = document.createElement('a');
+      detailLink.className = 'look-status';
+      detailLink.href = './outfit.html?look=' + encodeURIComponent(look.id);
+      detailLink.textContent = 'VIEW LOOK & SHOP PIECES ↗';
+      caption.append(detailLink);
       card.append(visual,caption);
       grid.append(card);
     });
