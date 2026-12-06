@@ -772,7 +772,11 @@ footer {
   <div class="filters" aria-label="Catalog filters">
     <button class="filter-btn active" data-filter="all" type="button">ALL ITEMS</button>
     <button class="filter-btn" data-filter="outerwear" type="button">OUTERWEAR</button>
+    <button class="filter-btn" data-filter="tops" type="button">TOPS</button>
     <button class="filter-btn" data-filter="bottoms" type="button">BOTTOMS</button>
+    <button class="filter-btn" data-filter="dresses" type="button">DRESSES</button>
+    <button class="filter-btn" data-filter="bags" type="button">BAGS</button>
+    <button class="filter-btn" data-filter="shoes" type="button">SHOES</button>
     <input class="search-box" id="searchInput" type="search" placeholder="Search name, brand or product code..." aria-label="Search catalog">
   </div>
 
@@ -1007,7 +1011,7 @@ async function loadCatalog() {
     const data=await response.json();
     catalogProducts=Array.isArray(data.products)?data.products:[];
     catalogStatus.textContent=catalogProducts.length
-      ? catalogProducts.length + ' curated candidates · marketplace verification in progress'
+      ? catalogProducts.length + ' curated candidates · Shopee, TikTok Shop & Tokopedia · marketplace verification in progress'
       : 'New curated selections are being prepared.';
     renderCatalog();
   } catch(error) {
