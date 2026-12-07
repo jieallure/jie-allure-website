@@ -22,6 +22,15 @@ h1{font:clamp(45px,6vw,76px)/1.02 'Playfair Display';font-weight:400;margin:18px
 .look-visual{background:linear-gradient(145deg,#e7ddd2,#cbb9a8);aspect-ratio:4/5;display:grid;place-items:center;padding:28px;text-align:center}
 .look-visual strong{font:clamp(36px,5vw,62px) 'Playfair Display';font-weight:400;letter-spacing:3px;color:#493326}
 .look-visual span{display:block;font-size:8px;letter-spacing:2px;margin-top:15px;color:#725747}
+
+.look-gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.look-gallery figure{margin:0;position:relative;background:linear-gradient(145deg,#e7ddd2,#cbb9a8);min-height:250px;overflow:hidden}
+.look-gallery figure:first-child{grid-row:span 2;min-height:510px}
+.look-gallery img{width:100%;height:100%;min-height:250px;object-fit:cover;display:block}
+.look-gallery figure:first-child img{min-height:510px}
+.photo-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;color:#493326;font:italic 20px 'Playfair Display'}
+.photo-fallback small{display:block;font:8px 'DM Sans';letter-spacing:1.5px;margin-top:9px}
+@media(max-width:760px){.look-gallery{grid-template-columns:1fr 1fr}.look-gallery figure:first-child{grid-column:1/-1;grid-row:auto;min-height:390px}.look-gallery figure:first-child img{min-height:390px}.look-gallery figure{min-height:210px}.look-gallery img{min-height:210px}}
 .section{margin-top:76px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}
 h2{font:38px 'Playfair Display';font-weight:400;margin:8px 0 0}.section-head p{font-size:10px;line-height:1.8;color:var(--muted);max-width:350px}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -54,7 +63,11 @@ footer{background:var(--ink);color:#eee7dc;padding:28px 6vw;display:flex;justify
 <div class="crumb"><a href="./index.html">HOME</a> / <a href="./index.html#collections">LOOKBOOK</a> / BURGUNDY CITY EDIT</div>
 <section class="intro">
 <div><div class="eyebrow">THE ORIGINAL PRODUCT SET · JIE ALLURE</div><h1>Burgundy<br><em>City Edit.</em></h1><div class="lede">A confident statement in burgundy, soft grey and polished black.</div><p class="copy">Satu look editorial yang dirangkai dari empat produk pilihan: Calla Zip Jacket, Grey Baggy Jeans, platform loafers hitam, dan tas shoulder HUSEN sebagai aksesori pelengkap. Setiap item memiliki tombol Shopee Affiliate tersendiri.</p></div>
-<div class="look-visual"><div><strong>BURGUNDY<br>CITY EDIT</strong><span>EDITORIAL IMAGE SLOT · APPROVED JIE PHOTOS TO BE ADDED</span></div></div>
+<div class="look-gallery" aria-label="Burgundy City Edit editorial photo gallery">
+<figure><img src="./assets/burgundy-city-edit-detail.webp" alt="Jie mengenakan Calla Zip Jacket burgundy, tampak depan dan detail" onerror="this.style.display='none'"><div class="photo-fallback">BURGUNDY CITY EDIT<small>FRONT · DETAIL PHOTO</small></div></figure>
+<figure><img src="./assets/burgundy-city-edit-three-quarter.webp" alt="Jie mengenakan Burgundy City Edit dari sudut tiga perempat" onerror="this.style.display='none'"><div class="photo-fallback">THREE-QUARTER<small>EDITORIAL PORTRAIT</small></div></figure>
+<figure><img src="./assets/burgundy-city-edit-full-body.webp" alt="Jie mengenakan outfit Burgundy City Edit lengkap" onerror="this.style.display='none'"><div class="photo-fallback">FULL LOOK<small>FULL-BODY EDITORIAL</small></div></figure>
+</div>
 </section>
 <section class="section">
 <div class="section-head"><div><div class="eyebrow">SHOP THE OUTFIT</div><h2>Complete the Look</h2></div><p>Empat item dalam satu styling. Pilih produk yang ingin dibuka; harga yang tercantum merupakan catatan dari screenshot dan dapat berubah di marketplace.</p></div>
