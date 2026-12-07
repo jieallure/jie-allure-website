@@ -43,6 +43,16 @@
       "description": "The Dark Choco ruched dress, with long sleeves, a draped neckline and a flowing long silhouette.",
       "image_url": null,
       "publication_status": "visual_pending"
+    },
+    {
+      "id": "look-burgundy-city-edit",
+      "edition": "ARCHIVE LOOK 01",
+      "title": "Burgundy City Edit",
+      "source": "JIE ALLURE ORIGINAL PRODUCT SET",
+      "description": "A burgundy military-inspired zip jacket paired with light-grey wide-leg denim, glossy black platform loafers, and a black chain-handle shoulder bag.",
+      "image_url": null,
+      "publication_status": "visual_pending",
+      "detail_url": "./burgundy-city-edit.html"
     }
   ]
 }
