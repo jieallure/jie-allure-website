@@ -19,17 +19,17 @@
   "products": [
     {
       "code": "JA-001-T",
-      "name": "Thea Jacket",
-      "brand": "SORIN BY HER",
+      "name": "Calla Zip Jacket",
+      "brand": "SORINBYHER",
       "category": "outerwear",
       "category_label": "OUTERWEAR",
-      "description": "Kandidat jaket burgundy untuk kurasi outerwear. Detail bahan, ukuran, harga, dan listing marketplace belum diverifikasi.",
-      "price_idr": null,
+      "description": "Jaket burgundy bergaya Korean military dengan kerah tinggi, resleting metal depan, kancing dekoratif statement, panel jahitan horizontal, dan detail manset.",
+      "price_idr": 229000,
       "sizes": [],
       "image_url": null,
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "verification_notes": "Listing Shopee dan tautan affiliate diterima dari pengguna. Screenshot affiliate menampilkan harga Rp229.000 dan Komisi XTRA 7,5% (belum dipastikan sebagai total komisi). Stok, varian, dan nilai komisi aktual tetap perlu diperiksa sebelum status verified.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
@@ -40,14 +40,15 @@
       ],
       "marketplaces": {
         "shopee": {
-          "store_name": null,
+          "store_name": "SORINBYHER",
           "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
+          "affiliate_url": "https://s.shopee.co.id/1BOUL7m6c0",
+          "price_idr": 229000,
           "commission_rate": null,
           "store_rating": null,
           "stock_status": "unknown",
-          "checked_at": null
+          "checked_at": null,
+          "commission_note": "Screenshot Shopee Affiliate menampilkan label Komisi XTRA 7,5%; total komisi belum diverifikasi."
         },
         "tiktok_shop": {
           "store_name": null,
