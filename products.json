@@ -830,17 +830,17 @@
     },
     {
       "code": "JA-015-B",
-      "name": "Structured Shoulder Bag",
-      "brand": null,
+      "name": "Black Chain-Handle Shoulder Bag Set",
+      "brand": "HUSEN",
       "category": "bags",
       "category_label": "BAGS",
-      "description": "Shoulder bag berstruktur dengan desain minimal dan warna mudah dipadukan.",
+      "description": "Tas shoulder hitam dengan dua tali bahu, detail rantai metal silver, bukaan atas, dan pouch kecil serasi yang terlihat pada foto produk.",
       "price_idr": null,
       "sizes": [],
       "image_url": null,
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Kandidat kurasi awal. Listing, harga, komisi, ukuran, stok, reputasi toko, dan visual produk harus diverifikasi sebelum dipublikasikan sebagai produk siap beli.",
+      "verification_notes": "Foto produk diberikan pengguna dan tautan Shopee Affiliate diterima. Visual menunjukkan tas shoulder hitam dengan detail rantai metal silver serta pouch kecil serasi; nama listing resmi, harga, varian, stok, dan komisi belum diverifikasi.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
@@ -851,9 +851,9 @@
       ],
       "marketplaces": {
         "shopee": {
-          "store_name": null,
+          "store_name": "HUSEN",
           "product_url": null,
-          "affiliate_url": null,
+          "affiliate_url": "https://s.shopee.co.id/50bCxKTGt5",
           "price_idr": null,
           "commission_rate": null,
           "store_rating": null,
