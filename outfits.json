@@ -15,16 +15,34 @@
       "items": [
         {
           "id": "item-01a",
-          "name": "Cream Matching Set",
+          "name": "FAHE Cream Matching Set",
           "category": "Co-ord set",
           "brand": "FAHE",
-          "details": "Set composition and exact product listing to be confirmed against the original product reference.",
+          "details": "Set terkoordinasi warna cream. Komposisi set dan listing produk asli masih menunggu pencocokan dengan referensi produk yang disetujui.",
           "price_idr": null,
-          "product_url": null,
-          "affiliate_url": null,
           "status": "awaiting_product_verification"
         }
-      ]
+      ],
+      "marketplaces": {
+        "shopee": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        },
+        "tokopedia": {
+          "store_name": null,
+          "product_url": null,
+          "affiliate_url": null,
+          "price_idr": null,
+          "commission_rate": null,
+          "stock_status": "unknown",
+          "checked_at": null
+        }
+      }
     },
     {
       "id": "look-02",
