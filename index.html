@@ -1048,7 +1048,7 @@ async function loadLookbook() {
       caption.append(number,title,description,status);
       const detailLink = document.createElement('a');
       detailLink.className = 'look-status';
-      detailLink.href = './outfit.html?look=' + encodeURIComponent(look.id);
+      detailLink.href = look.detail_url || ('./outfit.html?look=' + encodeURIComponent(look.id));
       detailLink.textContent = 'VIEW LOOK & SHOP PIECES ↗';
       caption.append(detailLink);
       card.append(visual,caption);
