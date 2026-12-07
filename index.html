@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JIE ALLURE — A curated editorial fashion destination.">
+<title>JIE ALLURE — Editorial Fashion</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --espresso:#241812;
+  --chocolate:#493326;
+  --cream:#eee7dc;
+  --ivory:#faf8f3;
+  --muted:#a99b8c;
+  --line:#ded6ca;
+  --white:#fff;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--ivory);
+  color:var(--espresso);
+  font-family:'DM Sans',sans-serif;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+
+.top-note {
+  background:var(--espresso);
+  color:var(--ivory);
+  text-align:center;
+  padding:10px;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+header {
+  height:86px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  border-bottom:1px solid var(--line);
+  background:var(--ivory);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  letter-spacing:4px;
+}
+
+.logo span {
+  display:block;
+  text-align:center;
+  font-family:'DM Sans',sans-serif;
+  font-size:8px;
+  letter-spacing:5px;
+  margin-top:3px;
+}
+
+nav {
+  display:flex;
+  gap:34px;
+}
+
+nav a {
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+nav a:hover {color:var(--muted)}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:11px;
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  font-size:23px;
+}
+
+.hero {
+  padding:35px 7% 75px;
+}
+
+.hero-label {
+  text-align:center;
+  font-size:9px;
+  letter-spacing:4px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+.hero-image {
+  position:relative;
+  height:min(690px,75vw);
+  min-height:430px;
+  overflow:hidden;
+  background:#d9cec1;
+}
+
+.hero-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+  filter:saturate(.78);
+}
+
+.hero-overlay {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(20,15,12,.40),transparent 75%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:8%;
+  color:white;
+}
+
+.hero-overlay .eyebrow {
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:20px;
+}
+
+.hero-overlay h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,8vw,100px);
+  line-height:1.03;
+  font-weight:400;
+  max-width:600px;
+}
+
+.hero-overlay h1 em {font-weight:400}
+
+.hero-overlay p {
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:23px;
+  line-height:1.8;
+}
+
+.primary-btn {
+  display:inline-block;
+  background:var(--ivory);
+  color:var(--espresso);
+  padding:16px 28px;
+  margin-top:30px;
+  width:max-content;
+  border:1px solid var(--ivory);
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  background:transparent;
+  color:white;
+}
+
+.section {
+  padding:85px 7%;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:38px;
+  gap:20px;
+}
+
+.section-heading small {
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,48px);
+  font-weight:400;
+  margin-top:10px;
+}
+
+.section-heading p {
+  font-size:11px;
+  color:#8c8175;
+  line-height:1.8;
+  max-width:320px;
+}
+
+
+.lookbook-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:-10px 0 28px}
+.lookbook-intro p{font-size:11px;line-height:1.8;color:#8c8175;max-width:420px}
+.lookbook-intro span{font-size:8px;letter-spacing:2px;color:var(--muted)}
+.lookbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.look-card{min-width:0}
+.look-visual{aspect-ratio:3/4;background:linear-gradient(145deg,#e9e0d5,#c9b8a6);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.look-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.look-placeholder{text-align:center;color:#493326;padding:20px}
+.look-placeholder strong{display:block;font-family:'Playfair Display',serif;font-size:38px;font-weight:400;letter-spacing:3px}
+.look-placeholder small{display:block;font-size:8px;letter-spacing:2px;margin-top:12px}
+.look-caption{padding:15px 0 0}
+.look-caption small{font-size:8px;letter-spacing:2px;color:var(--muted)}
+.look-caption h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:400;margin:7px 0}
+.look-caption p{font-size:10px;line-height:1.7;color:#8c8175}
+.look-caption .look-status{display:inline-block;margin-top:10px;font-size:8px;letter-spacing:1.3px;color:#725747;border-bottom:1px solid #b9a895;padding-bottom:4px}
+.lookbook-loading{font-size:11px;color:var(--muted);padding:30px 0}
+@media(max-width:850px){.lookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lookbook-grid{gap:22px 12px}.look-caption h3{font-size:17px}}
+
+.editorial-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+.editorial-card {
+  position:relative;
+  height:490px;
+  overflow:hidden;
+  background:var(--cream);
+}
+
+.editorial-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s;
+}
+
+.editorial-card:hover img {transform:scale(1.04)}
+
+.editorial-card .card-caption {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:55px 30px 28px;
+  color:white;
+  background:linear-gradient(transparent,rgba(0,0,0,.55));
+}
+
+.card-caption small {
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.card-caption h3 {
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:400;
+  margin:9px 0;
+}
+
+.text-link {
+  font-size:9px;
+  letter-spacing:2px;
+  border-bottom:1px solid white;
+  padding-bottom:5px;
+  display:inline-block;
+  margin-top:9px;
+}
+
+.catalog {
+  background:#f0ebe3;
+}
+
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:32px;
+}
+
+.filter-btn {
+  padding:11px 20px;
+  border:1px solid #cfc5b8;
+  background:transparent;
+  color:var(--espresso);
+  font-size:9px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background:var(--espresso);
+  color:white;
+  border-color:var(--espresso);
+}
+
+.search-box {
+  margin-left:auto;
+  border:1px solid #cfc5b8;
+  padding:10px 14px;
+  background:transparent;
+  min-width:190px;
+  font-size:11px;
+  outline:none;
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:32px 20px;
+}
+
+.product-card {
+  min-width:0;
+  cursor:pointer;
+}
+
+.product-image {
+  height:390px;
+  position:relative;
+  overflow:hidden;
+  background:#ddd4c8;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .6s;
+}
+
+.product-card:hover .product-image img {
+  transform:scale(1.04);
+}
+
+.product-tag {
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:var(--ivory);
+  padding:8px 11px;
+  font-size:8px;
+  letter-spacing:1.5px;
+}
+
+.product-info {
+  padding-top:15px;
+}
+
+.product-info .number {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.product-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:400;
+  margin:7px 0;
+}
+
+.product-info p {
+  font-size:10px;
+  color:#8c8175;
+  letter-spacing:.5px;
+}
+
+.view-details {
+  display:inline-block;
+  border-bottom:1px solid var(--espresso);
+  margin-top:13px;
+  padding-bottom:4px;
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+.no-results {
+  grid-column:1/-1;
+  text-align:center;
+  padding:50px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.manifesto {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:500px;
+  background:var(--espresso);
+  color:var(--ivory);
+}
+
+.manifesto-image {min-height:450px}
+
+.manifesto-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.manifesto-content {
+  padding:75px 12%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.manifesto-content small {
+  letter-spacing:4px;
+  font-size:9px;
+  color:var(--muted);
+}
+
+.manifesto-content h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(36px,5vw,57px);
+  line-height:1.2;
+  margin:25px 0;
+}
+
+.manifesto-content p {
+  font-size:11px;
+  line-height:2.1;
+  color:#d0c5b8;
+  max-width:380px;
+}
+
+.newsletter {
+  padding:90px 20px;
+  text-align:center;
+}
+
+.newsletter small {
+  font-size:9px;
+  letter-spacing:4px;
+  color:var(--muted);
+}
+
+.newsletter h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,48px);
+  font-weight:400;
+  margin:18px 0;
+}
+
+.newsletter p {
+  font-size:11px;
+  color:#8c8175;
+  line-height:1.8;
+}
+
+.newsletter-form {
+  display:flex;
+  max-width:420px;
+  margin:28px auto 0;
+  border-bottom:1px solid var(--espresso);
+}
+
+.newsletter-form input {
+  flex:1;
+  border:0;
+  background:transparent;
+  padding:14px 5px;
+  outline:none;
+  font-size:11px;
+}
+
+.newsletter-form button {
+  border:0;
+  background:transparent;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+footer {
+  background:var(--espresso);
+  color:var(--ivory);
+  padding:55px 7% 25px;
+}
+
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+  padding-bottom:45px;
+}
+
+.footer-brand {
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  letter-spacing:3px;
+}
+
+.footer-brand p {
+  font-family:'DM Sans',sans-serif;
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+.footer-links {
+  display:flex;
+  gap:35px;
+  flex-wrap:wrap;
+}
+
+.footer-links a {
+  font-size:10px;
+  color:#d0c5b8;
+}
+
+.footer-bottom {
+  border-top:1px solid #54443a;
+  padding-top:20px;
+  font-size:9px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(25,17,12,.75);
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.open {display:flex}
+
+.modal-content {
+  background:var(--ivory);
+  width:min(850px,100%);
+  max-height:90vh;
+  overflow:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+}
+
+.modal-content img {
+  width:100%;
+  height:100%;
+  min-height:420px;
+  object-fit:cover;
+}
+
+.modal-info {
+  padding:55px 35px;
+  align-self:center;
+}
+
+.modal-info small {
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+.modal-info h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:36px;
+  margin:18px 0;
+}
+
+.modal-info p {
+  font-size:11px;
+  line-height:2;
+  color:#85786b;
+}
+
+.modal-close {
+  position:absolute;
+  right:15px;
+  top:12px;
+  border:0;
+  background:var(--ivory);
+  font-size:25px;
+  width:35px;
+  height:35px;
+}
+
+
+.catalog-intro {display:flex;justify-content:space-between;gap:24px;align-items:start;margin:-12px 0 28px;flex-wrap:wrap}
+.catalog-intro p {font-size:11px;line-height:1.8;color:#78695d;max-width:440px}
+.catalog-intro .affiliate-note {max-width:390px;font-size:10px;color:#938577}
+.catalog-status {font-size:11px;color:#8c8175;margin:0 0 22px;min-height:18px}
+.product-card {cursor:pointer}
+.product-image {height:auto;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e5dbcf,#cdbba8)}
+.product-placeholder {width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#493326;background:radial-gradient(circle at 50% 35%,#f4efe6,#d7c6af)}
+.product-placeholder .placeholder-code {font-family:'Playfair Display',serif;font-size:clamp(25px,4vw,42px);letter-spacing:3px}
+.product-placeholder small {font-size:8px;letter-spacing:2px;margin-top:12px}
+.product-tag {z-index:1}
+.product-info .product-price {font-size:11px;color:var(--espresso);margin-top:8px}
+.product-info .product-state {display:inline-block;margin-top:9px;font-size:8px;letter-spacing:1.2px;color:#725747;border-bottom:1px solid #b9a895;padding-bottom:4px}
+.product-info .product-brand {font-size:9px;letter-spacing:1px;color:#938577;text-transform:uppercase}
+.modal-meta {margin:22px 0;display:grid;gap:10px}
+.modal-meta div {display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:10px}
+.modal-meta span:first-child {color:#938577}
+.marketplace-links {display:grid;gap:8px;margin:20px 0}
+.marketplace-link {display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:12px 14px;font-size:9px;letter-spacing:1px}
+.marketplace-link.available {background:var(--espresso);color:var(--ivory);border-color:var(--espresso)}
+.marketplace-link.unavailable {color:#9b8e80;background:#f2eee7}
+.marketplace-link small {font-size:8px;letter-spacing:.5px}
+.marketplace-link.available:hover {background:var(--chocolate)}
+@media(max-width:600px){.catalog-intro{display:block}.catalog-intro .affiliate-note{margin-top:10px}.product-image{height:auto}}
+
+@media(max-width:850px) {
+  header {padding:0 5%}
+  nav {gap:15px}
+  .product-grid {grid-template-columns:repeat(2,1fr)}
+  .product-image {height:350px}
+  .editorial-card {height:380px}
+  .manifesto-content {padding:45px 8%}
+}
+
+@media(max-width:600px) {
+  header {height:72px}
+  .logo {font-size:22px}
+  .menu-toggle {display:block}
+  nav {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    right:0;
+    background:var(--ivory);
+    padding:25px;
+    flex-direction:column;
+    border-bottom:1px solid var(--line);
+  }
+  nav.open {display:flex}
+  .header-right {gap:8px;font-size:9px}
+  .hero {padding:20px 4% 50px}
+  .hero-image {min-height:480px;height:125vw}
+  .hero-overlay {padding:7%}
+  .section {padding:60px 5%}
+  .section-heading {align-items:start;flex-direction:column}
+  .editorial-grid {grid-template-columns:1fr}
+  .editorial-card {height:430px}
+  .product-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}
+  .product-image {height:260px}
+  .product-info h3 {font-size:17px}
+  .filters {gap:7px}
+  .filter-btn {padding:10px 12px;font-size:8px}
+  .search-box {width:100%;margin:5px 0 0}
+  .manifesto {grid-template-columns:1fr}
+  .manifesto-image {height:390px;min-height:0}
+  .manifesto-content {padding:55px 8%}
+  .newsletter {padding:65px 7%}
+  .footer-top {flex-direction:column}
+  .footer-bottom {flex-direction:column}
+  .modal-content {grid-template-columns:1fr}
+  .modal-content img {height:300px;min-height:0}
+  .modal-info {padding:30px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-note">
+  A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE
+</div>
+
+<header>
+  <a href="#" class="logo">
+    JIE ALLURE
+    <span>EDITORIAL FASHION</span>
+  </a>
+
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#catalog">Catalog</a>
+    <a href="#about">Our Story</a>
+  </nav>
+
+  <div class="header-right">
+    <a href="#catalog">DISCOVER ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-label">THE ART OF PERSONAL STYLE · EST. 2026</div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85"
+      alt="Editorial fashion portrait"
+    >
+
+    <div class="hero-overlay">
+      <div class="eyebrow">THE NEW EDITION — 001</div>
+      <h1>Style is a<br><em>quiet statement.</em></h1>
+      <p>Discover the art of dressing with intention.</p>
+      <a href="#catalog" class="primary-btn">EXPLORE COLLECTION</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="collections">
+  <div class="section-heading">
+    <div>
+      <small>CURATED SELECTION</small>
+      <h2>Explore the Edit</h2>
+    </div>
+    <p>
+      Thoughtfully selected pieces, timeless silhouettes,
+      and everyday expressions of modern femininity.
+    </p>
+  </div>
+
+  <div class="lookbook-intro">
+    <p>Five editorial looks, each built around a distinct expression of personal style.</p>
+    <span>THE JIE ALLURE LOOKBOOK · EDITION 001</span>
+  </div>
+  <div class="lookbook-grid" id="lookbookGrid" aria-live="polite">
+    <p class="lookbook-loading">Preparing the first edition...</p>
+  </div>
+</section>
+
+<section class="section catalog" id="catalog">
+
+  <div class="section-heading">
+    <div>
+      <small>THE JIE ALLURE ARCHIVE</small>
+      <h2>Curated Collections</h2>
+    </div>
+    <p>
+      Explore individual pieces and complete outfit inspirations.
+      Find your own interpretation of style.
+    </p>
+  </div>
+
+  <div class="catalog-intro">
+    <p>Every piece is reviewed before it earns a place in the JIE ALLURE edit.</p>
+    <p class="affiliate-note">JIE ALLURE may earn a commission when you shop through eligible affiliate links. Prices and availability are confirmed on the marketplace.</p>
+  </div>
+
+  <div class="filters" aria-label="Catalog filters">
+    <button class="filter-btn active" data-filter="all" type="button">ALL ITEMS</button>
+    <button class="filter-btn" data-filter="outerwear" type="button">OUTERWEAR</button>
+    <button class="filter-btn" data-filter="tops" type="button">TOPS</button>
+    <button class="filter-btn" data-filter="bottoms" type="button">BOTTOMS</button>
+    <button class="filter-btn" data-filter="dresses" type="button">DRESSES</button>
+    <button class="filter-btn" data-filter="bags" type="button">BAGS</button>
+    <button class="filter-btn" data-filter="shoes" type="button">SHOES</button>
+    <input class="search-box" id="searchInput" type="search" placeholder="Search name, brand or product code..." aria-label="Search catalog">
+  </div>
+
+  <div class="catalog-status" id="catalogStatus" role="status">Loading curated selections...</div>
+  <div class="product-grid" id="productGrid" aria-live="polite"></div>
+</section>
+
+<section class="manifesto" id="about">
+
+  <div class="manifesto-image">
+    <img
+      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85"
+      alt="Fashion editorial portrait"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="manifesto-content">
+    <small>THE JIE ALLURE PHILOSOPHY</small>
+    <h2>Less, but<br><em>more meaningful.</em></h2>
+    <p>
+      JIE ALLURE is an independent fashion curation platform
+      built around personal expression, considered styling,
+      and the beauty of everyday details.
+      <br><br>
+      We believe great style is not about having more.
+      It is about choosing better.
+    </p>
+  </div>
+
+</section>
+
+<section class="newsletter">
+  <small>STAY IN THE EDIT</small>
+  <h2>A little more inspiration.</h2>
+  <p>Discover new collections, styling ideas, and editorial stories.</p>
+
+  <form class="newsletter-form" id="newsletterForm">
+    <input type="email" placeholder="Your email address" required>
+    <button type="submit">SUBSCRIBE ↗</button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      JIE ALLURE
+      <p>EDITORIAL FASHION & STYLE PLATFORM</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">HOME</a>
+      <a href="#collections">COLLECTIONS</a>
+      <a href="#catalog">CATALOG</a>
+      <a href="#about">OUR STORY</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 JIE ALLURE. ALL RIGHTS RESERVED.</span>
+    <span>CURATED WITH INTENTION.</span>
+  </div>
+</footer>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+    <img id="modalImage" src="" alt="Selected collection">
+    <div class="modal-info">
+      <small id="modalNumber">JIE ALLURE COLLECTION</small>
+      <h2 id="modalTitle">Collection Title</h2>
+      <p id="modalDescription">Discover the collection.</p>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="marketplace-links" id="marketplaceLinks"></div>
+      <a href="#catalog" class="view-details" id="modalBack">BACK TO COLLECTION ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const productGrid = document.getElementById('productGrid');
+const catalogStatus = document.getElementById('catalogStatus');
+const filters = document.querySelectorAll('.filter-btn');
+const searchInput = document.getElementById('searchInput');
+const modal = document.getElementById('productModal');
+const modalImage = document.getElementById('modalImage');
+const modalTitle = document.getElementById('modalTitle');
+const modalNumber = document.getElementById('modalNumber');
+const modalDescription = document.getElementById('modalDescription');
+const modalMeta = document.getElementById('modalMeta');
+const marketplaceLinks = document.getElementById('marketplaceLinks');
+let catalogProducts = [];
+let activeProduct = null;
+
+const marketplaceLabels = {
+  shopee: 'Shopee Indonesia',
+  tiktok_shop: 'TikTok Shop Indonesia',
+  tokopedia: 'Tokopedia'
+};
+
+function formatRupiah(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 'Belum diverifikasi';
+  return new Intl.NumberFormat('id-ID', {style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value);
+}
+
+function getProductStatus(product) {
+  return product.status === 'verified' ? 'CURATED & VERIFIED' : 'UNDER REVIEW';
+}
+
+function productCard(product) {
+  const card = document.createElement('article');
+  card.className = 'product-card';
+  card.dataset.category = product.category;
+  card.dataset.search = [product.code,product.name,product.brand,product.description].join(' ').toLowerCase();
+  const image = document.createElement('div');
+  image.className = 'product-image';
+  const placeholder = document.createElement('div');
+  placeholder.className = 'product-placeholder';
+  const code = document.createElement('span');
+  code.className = 'placeholder-code';
+  code.textContent = product.code;
+  const note = document.createElement('small');
+  note.textContent = 'EDITORIAL IMAGE PENDING';
+  placeholder.append(code,note);
+  image.append(placeholder);
+  const tag = document.createElement('span');
+  tag.className = 'product-tag';
+  tag.textContent = product.category_label;
+  image.append(tag);
+
+  const info = document.createElement('div');
+  info.className = 'product-info';
+  const brand = document.createElement('span');
+  brand.className = 'product-brand';
+  brand.textContent = product.brand;
+  const heading = document.createElement('h3');
+  heading.textContent = product.name;
+  const desc = document.createElement('p');
+  desc.textContent = product.description;
+  const price = document.createElement('p');
+  price.className = 'product-price';
+  price.textContent = product.price_idr == null ? 'Harga menunggu verifikasi' : formatRupiah(product.price_idr);
+  const state = document.createElement('span');
+  state.className = 'product-state';
+  state.textContent = getProductStatus(product);
+  info.append(brand,heading,desc,price,state);
+  card.append(image,info);
+  card.addEventListener('click',()=>openProduct(product));
+  return card;
+}
+
+function renderCatalog() {
+  const filter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+  const term = searchInput.value.trim().toLowerCase();
+  productGrid.replaceChildren();
+  const matches = catalogProducts.filter(product => {
+    const categoryMatch = filter === 'all' || product.category === filter;
+    const searchMatch = [product.code,product.name,product.brand,product.description].join(' ').toLowerCase().includes(term);
+    return categoryMatch && searchMatch;
+  });
+  if (!matches.length) {
+    const empty = document.createElement('p');
+    empty.className = 'no-results';
+    empty.textContent = 'No curated pieces match this search yet.';
+    productGrid.append(empty);
+    return;
+  }
+  matches.forEach(product => productGrid.append(productCard(product)));
+}
+
+function openProduct(product) {
+  activeProduct = product;
+  modalImage.src = '';
+  modalImage.alt = 'Editorial image not yet supplied for ' + product.name;
+  modalImage.style.display = 'none';
+  modalTitle.textContent = product.name;
+  modalNumber.textContent = product.code + ' · ' + getProductStatus(product);
+  modalDescription.textContent = product.description + ' Product details and marketplace listings are being checked before publication.';
+  modalMeta.replaceChildren();
+  const details = [
+    ['Brand',product.brand],
+    ['Category',product.category_label],
+    ['Price',formatRupiah(product.price_idr)],
+    ['Sizes',product.sizes?.length ? product.sizes.join(', ') : 'Belum diverifikasi'],
+    ['Last checked',product.last_verified || 'Belum diperiksa']
+  ];
+  details.forEach(([label,value])=>{
+    const row=document.createElement('div');
+    const left=document.createElement('span');
+    const right=document.createElement('strong');
+    left.textContent=label;
+    right.textContent=value;
+    row.append(left,right);
+    modalMeta.append(row);
+  });
+  marketplaceLinks.replaceChildren();
+  Object.entries(marketplaceLabels).forEach(([key,label])=>{
+    const listing=product.marketplaces?.[key] || {};
+    const link=document.createElement(listing.affiliate_url || listing.product_url ? 'a' : 'div');
+    link.className='marketplace-link ' + (listing.affiliate_url || listing.product_url ? 'available' : 'unavailable');
+    if (link.tagName === 'A') {
+      link.href=listing.affiliate_url || listing.product_url;
+      link.target='_blank';
+      link.rel='noopener noreferrer sponsored';
+    }
+    const name=document.createElement('span');
+    name.textContent=label;
+    const status=document.createElement('small');
+    status.textContent=listing.affiliate_url ? 'SHOP VIA AFFILIATE ↗' : listing.product_url ? 'PRODUCT LINK ↗' : 'LINK BELUM DIVERIFIKASI';
+    link.append(name,status);
+    marketplaceLinks.append(link);
+  });
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+filters.forEach(button=>{
+  button.addEventListener('click',()=>{
+    filters.forEach(item=>item.classList.remove('active'));
+    button.classList.add('active');
+    renderCatalog();
+  });
+});
+searchInput.addEventListener('input',renderCatalog);
+
+
+async function loadLookbook() {
+  const grid = document.getElementById('lookbookGrid');
+  if (!grid) return;
+  try {
+    const response = await fetch('./looks.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('Lookbook data could not be loaded');
+    const data = await response.json();
+    grid.replaceChildren();
+    (data.looks || []).forEach(look => {
+      const card = document.createElement('article');
+      card.className = 'look-card';
+      const visual = document.createElement('div');
+      visual.className = 'look-visual';
+      if (look.image_url) {
+        const image = document.createElement('img');
+        image.src = look.image_url;
+        image.alt = look.title + ' — JIE ALLURE editorial look';
+        image.loading = 'lazy';
+        visual.append(image);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'look-placeholder';
+        const code = document.createElement('strong');
+        code.textContent = look.edition;
+        const note = document.createElement('small');
+        note.textContent = 'EDITORIAL IMAGE TO BE ADDED';
+        placeholder.append(code,note);
+        visual.append(placeholder);
+      }
+      const caption = document.createElement('div');
+      caption.className = 'look-caption';
+      const number = document.createElement('small');
+      number.textContent = look.edition + ' · ' + look.source;
+      const title = document.createElement('h3');
+      title.textContent = look.title;
+      const description = document.createElement('p');
+      description.textContent = look.description;
+      const status = document.createElement('span');
+      status.className = 'look-status';
+      status.textContent = look.publication_status === 'ready' ? 'EDITORIAL LOOK' : 'VISUAL ASSET PENDING';
+      caption.append(number,title,description,status);
+      const detailLink = document.createElement('a');
+      detailLink.className = 'look-status';
+      detailLink.href = look.detail_url || ('./outfit.html?look=' + encodeURIComponent(look.id));
+      detailLink.textContent = 'VIEW LOOK & SHOP PIECES ↗';
+      caption.append(detailLink);
+      card.append(visual,caption);
+      grid.append(card);
+    });
+  } catch(error) {
+    grid.textContent = 'The JIE ALLURE lookbook is temporarily unavailable.';
+    console.error(error);
+  }
+}
+
+async function loadCatalog() {
+  try {
+    const response=await fetch('./products.json',{cache:'no-store'});
+    if(!response.ok) throw new Error('Catalog data could not be loaded');
+    const data=await response.json();
+    catalogProducts=Array.isArray(data.products)?data.products:[];
+    catalogStatus.textContent=catalogProducts.length
+      ? catalogProducts.length + ' curated candidates · Shopee, TikTok Shop & Tokopedia · marketplace verification in progress'
+      : 'New curated selections are being prepared.';
+    renderCatalog();
+  } catch(error) {
+    catalogStatus.textContent='Catalog data is temporarily unavailable. Please refresh the page.';
+    console.error(error);
+  }
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('closeModal').addEventListener('click',closeModal);
+document.getElementById('modalBack').addEventListener('click',closeModal);
+modal.addEventListener('click',event=>{if(event.target===modal)closeModal();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal();});
+
+document.getElementById('menuToggle').addEventListener('click',()=>{
+  document.getElementById('navigation').classList.toggle('open');
+});
+document.querySelectorAll('#navigation a').forEach(link=>{
+  link.addEventListener('click',()=>document.getElementById('navigation').classList.remove('open'));
+});
+document.getElementById('newsletterForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  alert('Thank you for your interest in JIE ALLURE!');
+  event.target.reset();
+});
+loadLookbook();
+loadCatalog();
+</script>
+
+</body>
+</html>
