@@ -682,6 +682,59 @@ footer {
   .modal-content img {height:300px;min-height:0}
   .modal-info {padding:30px}
 }
+
+/* JIE ALLURE — spacious editorial refresh */
+:root{--ivory:#f8f5ef;--cream:#eee7dc;--espresso:#241812;--muted:#9b8c7e;--line:#e6ded3}
+body{font-family:'DM Sans',sans-serif;letter-spacing:.01em}
+.top-note{padding:8px 12px;font-size:8px;letter-spacing:2.4px}
+header{height:78px;padding:0 4.5vw;background:rgba(250,248,243,.96);backdrop-filter:blur(12px)}
+.logo{font-size:25px;letter-spacing:4px}nav{gap:30px}nav a{font-size:9px;letter-spacing:1.6px}
+.hero{padding:16px 2.2vw 58px}.hero-label{margin:0 0 14px;font-size:8px;letter-spacing:3px}
+.hero-image{height:min(790px,76vw);min-height:520px}.hero-image img{object-position:center 36%;filter:saturate(.82)}
+.hero-overlay{padding:7%;background:linear-gradient(90deg,rgba(20,15,12,.34),rgba(20,15,12,.02) 78%)}
+.hero-overlay .eyebrow{font-size:9px;letter-spacing:3px;margin-bottom:16px}
+.hero-overlay h1{font-size:clamp(52px,8vw,108px);max-width:760px}
+.hero-overlay p{font-size:11px;margin-top:16px}
+.primary-btn{padding:15px 25px;margin-top:23px;font-size:8px}
+.section{padding:76px 5vw}.section-heading{margin-bottom:30px}
+.section-heading small{font-size:8px;letter-spacing:2.5px}.section-heading h2{font-size:clamp(34px,4.5vw,56px);margin-top:7px}
+.section-heading>p{display:none}.lookbook-intro{margin:0 0 24px}
+.lookbook-intro p{font-size:10px}.lookbook-intro span{font-size:8px}
+.lookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 26px}
+.look-visual{aspect-ratio:4/5;background:#eee7dc}.look-visual img{object-fit:cover;transition:transform .7s}
+.look-card:hover .look-visual img{transform:scale(1.025)}.look-placeholder{display:none}
+.look-caption{padding:13px 0 0}.look-caption small{font-size:8px;letter-spacing:1.7px}
+.look-caption h3{font-size:clamp(20px,2.4vw,28px);margin:6px 0}.look-caption p{display:none}
+.look-caption .look-status{font-size:8px;margin-top:8px}
+.catalog{background:#f0ebe3}.catalog-intro{display:none}
+.filters{gap:8px;margin-bottom:24px}.filter-btn{padding:10px 15px;font-size:8px;letter-spacing:1.2px}
+.search-box{min-width:180px;font-size:10px}.catalog-status{font-size:9px;color:#958678;margin-bottom:18px;min-height:12px}
+.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 18px}
+.product-card{background:transparent}.product-image{height:auto;aspect-ratio:3/4;background:#e8e0d5}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-placeholder{background:linear-gradient(145deg,#eee7dc,#d8cabb)}.product-placeholder .placeholder-code{font-size:30px}
+.product-placeholder small{font-size:7px}.product-tag{top:10px;left:10px;padding:7px 9px;font-size:7px}
+.product-info{padding-top:12px}.product-info .product-brand{font-size:8px;letter-spacing:1.3px}
+.product-info h3{font-size:18px;margin:5px 0}.product-info p:not(.product-price){display:none}
+.product-info .product-price{font-size:11px;margin-top:7px}.product-info .product-state{font-size:7px;margin-top:7px}
+.manifesto{grid-template-columns:1.15fr .85fr;min-height:420px}.manifesto-image{min-height:420px}
+.manifesto-content{padding:55px 10%}.manifesto-content h2{font-size:clamp(34px,4vw,52px);margin:18px 0}
+.manifesto-content p{font-size:10px;line-height:1.8}.newsletter{display:none}
+footer{padding:42px 5vw 22px}.modal-content{width:min(1000px,96vw)}
+@media(max-width:850px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.hero-image{height:75vw;min-height:450px}.lookbook-grid{gap:30px 16px}}
+@media(max-width:600px){
+header{height:68px;padding:0 5%}.logo{font-size:21px}.hero{padding:10px 0 42px}
+.hero-label{margin:0 0 10px}.hero-image{height:125vw;min-height:500px;max-height:680px}
+.hero-overlay{padding:7%}.hero-overlay h1{font-size:clamp(44px,12vw,66px)}.hero-overlay p{font-size:10px}
+.section{padding:52px 5%}.section-heading{margin-bottom:22px}.lookbook-intro{display:block}
+.lookbook-intro span{display:block;margin-top:8px}.lookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}
+.look-caption h3{font-size:17px}.look-caption .look-status{font-size:7px}.filters{gap:6px}
+.filter-btn{padding:9px 10px;font-size:7px}.search-box{width:100%;margin:5px 0 0}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.product-info h3{font-size:16px}
+.product-tag{font-size:6px}.manifesto{grid-template-columns:1fr}.manifesto-image{height:360px;min-height:0}
+.manifesto-content{padding:42px 7%}.footer-top{padding-bottom:28px}
+}
+
 </style>
 </head>
 
@@ -713,18 +766,18 @@ footer {
 <main>
 
 <section class="hero" id="home">
-  <div class="hero-label">THE ART OF PERSONAL STYLE · EST. 2026</div>
+  <div class="hero-label">JIE ALLURE · THE FIRST EDIT</div>
 
   <div class="hero-image">
     <img
-      src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85"
-      alt="Editorial fashion portrait"
+      src="./assets/burgundy-city-edit-full-body.jpg"
+      alt="JIE ALLURE Burgundy City Edit editorial look"
     >
 
     <div class="hero-overlay">
       <div class="eyebrow">THE NEW EDITION — 001</div>
-      <h1>Style is a<br><em>quiet statement.</em></h1>
-      <p>Discover the art of dressing with intention.</p>
+      <h1>Elegance in<br><em>every detail.</em></h1>
+      
       <a href="#catalog" class="primary-btn">EXPLORE COLLECTION</a>
     </div>
   </div>
@@ -737,13 +790,12 @@ footer {
       <h2>Explore the Edit</h2>
     </div>
     <p>
-      Thoughtfully selected pieces, timeless silhouettes,
-      and everyday expressions of modern femininity.
+
     </p>
   </div>
 
   <div class="lookbook-intro">
-    <p>Five editorial looks, each built around a distinct expression of personal style.</p>
+    <p>A considered wardrobe, styled with intention.</p>
     <span>THE JIE ALLURE LOOKBOOK · EDITION 001</span>
   </div>
   <div class="lookbook-grid" id="lookbookGrid" aria-live="polite">
@@ -759,13 +811,12 @@ footer {
       <h2>Curated Collections</h2>
     </div>
     <p>
-      Explore individual pieces and complete outfit inspirations.
-      Find your own interpretation of style.
+
     </p>
   </div>
 
   <div class="catalog-intro">
-    <p>Every piece is reviewed before it earns a place in the JIE ALLURE edit.</p>
+    <p></p>
     <p class="affiliate-note">JIE ALLURE may earn a commission when you shop through eligible affiliate links. Prices and availability are confirmed on the marketplace.</p>
   </div>
 
@@ -888,6 +939,13 @@ function getProductStatus(product) {
   return product.status === 'verified' ? 'CURATED & VERIFIED' : 'UNDER REVIEW';
 }
 
+const productImages = {
+  'JA-001-T':'./assets/calla-zip-jacket.webp',
+  'JA-001-P':'./assets/grey-baggy-jeans.webp',
+  'JA-015-B':'./assets/ashley-tote-black.webp',
+  'JA-019-S':'./assets/sk153-loafer-main.webp'
+};
+
 function productCard(product) {
   const card = document.createElement('article');
   card.className = 'product-card';
@@ -903,7 +961,16 @@ function productCard(product) {
   const note = document.createElement('small');
   note.textContent = 'EDITORIAL IMAGE PENDING';
   placeholder.append(code,note);
-  image.append(placeholder);
+  const imageUrl = product.image_url || productImages[product.code];
+  if (imageUrl) {
+    const photo = document.createElement('img');
+    photo.src = imageUrl;
+    photo.alt = product.name + ' — JIE ALLURE';
+    photo.loading = 'lazy';
+    image.append(photo);
+  } else {
+    image.append(placeholder);
+  }
   const tag = document.createElement('span');
   tag.className = 'product-tag';
   tag.textContent = product.category_label;
@@ -1013,7 +1080,7 @@ async function loadLookbook() {
     if (!response.ok) throw new Error('Lookbook data could not be loaded');
     const data = await response.json();
     grid.replaceChildren();
-    (data.looks || []).forEach(look => {
+    (data.looks || []).filter(look => look.image_url && look.publication_status === 'ready').forEach(look => {
       const card = document.createElement('article');
       card.className = 'look-card';
       const visual = document.createElement('div');
@@ -1055,7 +1122,7 @@ async function loadLookbook() {
       grid.append(card);
     });
   } catch(error) {
-    grid.textContent = 'The JIE ALLURE lookbook is temporarily unavailable.';
+    grid.textContent = 'Lookbook sedang diperbarui.';
     console.error(error);
   }
 }
@@ -1065,7 +1132,7 @@ async function loadCatalog() {
     const response=await fetch('./products.json',{cache:'no-store'});
     if(!response.ok) throw new Error('Catalog data could not be loaded');
     const data=await response.json();
-    catalogProducts=Array.isArray(data.products)?data.products:[];
+    catalogProducts=Array.isArray(data.products)?data.products.filter(product => product.image_url || productImages[product.code]):[];
     catalogStatus.textContent=catalogProducts.length
       ? catalogProducts.length + ' curated candidates · Shopee, TikTok Shop & Tokopedia · marketplace verification in progress'
       : 'New curated selections are being prepared.';
