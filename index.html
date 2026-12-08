@@ -1267,14 +1267,13 @@ function openProduct(product) {
   }
   modalTitle.textContent = product.name;
   modalNumber.textContent = product.code + ' · ' + getProductStatus(product);
-  modalDescription.textContent = product.description + ' Product details and marketplace listings are being checked before publication.';
+  modalDescription.textContent = product.description;
   modalMeta.replaceChildren();
   const details = [
     ['Brand',product.brand],
     ['Category',product.category_label],
     ['Price',formatRupiah(product.price_idr)],
-    ['Sizes',product.sizes?.length ? product.sizes.join(', ') : 'Belum diverifikasi'],
-    ['Last checked',product.last_verified || 'Belum diperiksa']
+    ...(product.sizes?.length ? [['Sizes',product.sizes.join(', ')]] : [])
   ];
   details.forEach(([label,value])=>{
     const row=document.createElement('div');
@@ -1288,6 +1287,7 @@ function openProduct(product) {
   marketplaceLinks.replaceChildren();
   Object.entries(marketplaceLabels).forEach(([key,label])=>{
     const listing=product.marketplaces?.[key] || {};
+    if (!listing.affiliate_url && !listing.product_url) return;
     const link=document.createElement(listing.affiliate_url || listing.product_url ? 'a' : 'div');
     link.className='marketplace-link ' + (listing.affiliate_url || listing.product_url ? 'available' : 'unavailable');
     if (link.tagName === 'A') {
