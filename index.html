@@ -961,14 +961,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
 .marketplace-link small{font-size:8px;opacity:.65}
 .view-details{font-size:8px;letter-spacing:1.6px;color:#817468}
 @media(max-width:600px){
- .modal{align-items:center;padding:12px}
- .modal-content{width:100%;max-height:88dvh;display:block;overflow-y:auto;border-radius:0}
- .modal-content>img{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:4/3;object-fit:contain;padding:10px;background:#fff}
- .modal-info{padding:22px 22px 28px}
+ .modal{align-items:flex-end;padding:0}
+ .modal-content{position:relative;width:100%;max-height:90dvh;display:block;overflow-y:auto;border-radius:18px 18px 0 0}
+ .modal-content>img{display:block;width:100%;height:min(36dvh,300px);min-height:0;max-height:300px;aspect-ratio:4/3;object-fit:contain;padding:14px;background:#fff}
+ .modal-info{padding:22px 22px 30px}
  .modal-info h2{font-size:29px;margin:9px 0 12px}
  .modal-meta{margin:16px 0 10px}
  .marketplace-links{margin:14px 0}
- .modal-close{position:sticky;float:right;top:10px;right:10px;margin-bottom:-40px;z-index:4;background:rgba(248,245,239,.94)}
+ .modal-close{position:absolute;float:none;top:12px;right:12px;margin:0;z-index:4;border-radius:50%;background:rgba(248,245,239,.96)}
 }
 </style>
 </head>
