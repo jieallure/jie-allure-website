@@ -123,6 +123,65 @@ h3{font-size:27px}
 .shoe-gallery img{min-height:300px;max-height:420px}
 }
 
+
+ 
+/* JIE ALLURE 2.0 — cohesive product editorial */
+:root{--paper:#f8f5ef;--ink:#261a14;--line:#e7dfd5;--muted:#948577}
+body{-webkit-font-smoothing:antialiased}
+header{border:0;background:rgba(248,245,239,.96);backdrop-filter:blur(12px)}
+.announcement{font-size:8px;letter-spacing:2.2px}
+.crumb{letter-spacing:1.3px}
+.intro{gap:5%;padding:8px 0}
+h1{letter-spacing:-.035em;text-wrap:balance}
+.lede{max-width:440px}
+.look-gallery{gap:10px}
+.look-gallery figure{background:#eee8df}
+.look-gallery img{transition:transform .8s cubic-bezier(.2,.65,.3,1)}
+.look-gallery figure:hover img{transform:scale(1.025)}
+.section{scroll-margin-top:82px}
+.section-head h2{letter-spacing:-.025em}
+.product-grid{gap:22px}
+.product{border:0;background:#f1ede6;transition:transform .25s ease}
+.product:hover{transform:translateY(-3px)}
+.product-art,.shoe-gallery,.jacket-gallery,.bag-gallery{background:#eee9e1}
+.product-body{padding:clamp(22px,2.8vw,38px)}
+h3{letter-spacing:-.02em}
+.shop{transition:background .2s ease,transform .2s ease}
+.shop:hover{background:#634536;transform:translateY(-1px)}
+.note{background:#f1ede6}
+.back{transition:opacity .2s}
+.back:hover{opacity:.65}
+:focus-visible{outline:2px solid #8b6c55;outline-offset:4px}
+@media(min-width:1100px){
+ main{padding-left:5vw;padding-right:5vw}
+ .look-gallery{gap:12px}
+ .section{margin-top:76px}
+}
+@media(max-width:760px){
+ header{height:64px}
+ nav{align-items:center}
+ .intro{gap:14px}
+ .look-gallery{gap:7px}
+ .look-gallery figure:first-child{min-height:430px}
+ .look-gallery figure:first-child img{min-height:430px}
+ .section{scroll-margin-top:68px}
+ .product-grid{gap:14px}
+ .product{grid-template-columns:1fr}
+ .product-body{padding:20px}
+ .price{padding-top:10px}
+ .shop{margin-top:12px}
+}
+@media(max-width:420px){
+ main{padding-left:4vw;padding-right:4vw}
+ h1{font-size:46px}
+ .look-gallery figure:first-child{min-height:370px}
+ .look-gallery figure:first-child img{min-height:370px}
+ .look-gallery figure,.look-gallery img{min-height:185px}
+ .product-body{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
