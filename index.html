@@ -924,6 +924,52 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
 .product-card:hover .product-image img{
   transform:none;
 }
+
+/* PREMIUM PRODUCT MODAL — quieter hierarchy, full product image */
+.modal-content{
+  width:min(920px,92vw);
+  max-height:90vh;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  overflow:auto;
+  background:var(--ivory);
+  border:0;
+  box-shadow:0 24px 80px rgba(36,24,18,.18);
+}
+.modal-content>img{
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:78vh;
+  aspect-ratio:4/5;
+  object-fit:contain;
+  align-self:start;
+  background:#fff;
+  padding:18px;
+}
+.modal-info{padding:clamp(24px,4vw,54px);align-self:center}
+.modal-info small{font-size:8px;letter-spacing:2.2px}
+.modal-info h2{font-size:clamp(28px,3vw,40px);line-height:1.12;margin:13px 0}
+.modal-info p{font-size:11px;line-height:1.8;color:#817468;margin:0}
+.modal-meta{margin:20px 0 14px;gap:0}
+.modal-meta div{padding:11px 0;border-bottom:1px solid #e8e0d6;font-size:10px}
+.modal-meta div:nth-child(n+4){display:none}
+.marketplace-links{gap:8px;margin:18px 0}
+.marketplace-link{border:0;border-bottom:1px solid #e5ddd2;background:transparent!important;color:var(--espresso)!important;padding:13px 2px;font-size:9px}
+.marketplace-link.unavailable{display:none}
+.marketplace-link.available{border-bottom:1px solid var(--espresso)}
+.marketplace-link small{font-size:8px;opacity:.65}
+.view-details{font-size:8px;letter-spacing:1.6px;color:#817468}
+@media(max-width:600px){
+ .modal{align-items:center;padding:12px}
+ .modal-content{width:100%;max-height:88dvh;display:block;overflow-y:auto;border-radius:0}
+ .modal-content>img{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:4/3;object-fit:contain;padding:10px;background:#fff}
+ .modal-info{padding:22px 22px 28px}
+ .modal-info h2{font-size:29px;margin:9px 0 12px}
+ .modal-meta{margin:16px 0 10px}
+ .marketplace-links{margin:14px 0}
+ .modal-close{position:sticky;float:right;top:10px;right:10px;margin-bottom:-40px;z-index:4;background:rgba(248,245,239,.94)}
+}
 </style>
 </head>
 
