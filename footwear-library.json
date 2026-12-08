@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "collection": "JIE ALLURE — Footwear Library 001",
+  "purpose": "Internal visual reference library. These entries are not purchasable affiliate listings until marketplace sources, prices, variants, stock, and affiliate URLs are verified.",
+  "source_archive": "Jie shoes.zip",
+  "products": [
+    {
+      "code": "JA-SH-001",
+      "source_image": "IMG_2955.JPG",
+      "internal_name": "Two-Tone White & Black Platform Loafer",
+      "category": "shoes",
+      "visual_reference": "White upper with contrasting black sections and a thick black platform outsole.",
+      "styling_role": [
+        "preppy",
+        "smart casual",
+        "daily"
+      ],
+      "status": "visual_reference_registered",
+      "marketplace": null,
+      "price_idr": null,
+      "affiliate_url": null,
+      "image_asset_uploaded": false
+    },
+    {
+      "code": "JA-SH-002",
+      "source_image": "IMG_2956.JPG",
+      "internal_name": "Black Glossy Platform Loafer",
+      "category": "shoes",
+      "visual_reference": "Black glossy upper, decorative metal detail across the vamp, and a substantial dark sole with raised heel.",
+      "styling_role": [
+        "polished",
+        "dressy",
+        "smart casual"
+      ],
+      "status": "visual_reference_registered",
+      "marketplace": null,
+      "price_idr": null,
+      "affiliate_url": null,
+      "image_asset_uploaded": false
+    },
+    {
+      "code": "JA-SH-003",
+      "source_image": "IMG_2954.JPG",
+      "internal_name": "Black Matte Chunky Loafer",
+      "category": "shoes",
+      "visual_reference": "Matte black upper with a broad vamp strap and thick black platform outsole.",
+      "styling_role": [
+        "minimal",
+        "daily",
+        "street casual"
+      ],
+      "status": "visual_reference_registered",
+      "marketplace": null,
+      "price_idr": null,
+      "affiliate_url": null,
+      "image_asset_uploaded": false
+    },
+    {
+      "code": "JA-SH-004",
+      "source_image": "IMG_2957.JPG",
+      "internal_name": "Black Classic Platform Loafer",
+      "category": "shoes",
+      "visual_reference": "Black smooth upper with a metal-accented vamp strap and a chunky sole with raised heel.",
+      "styling_role": [
+        "classic",
+        "office casual",
+        "smart casual"
+      ],
+      "status": "visual_reference_registered",
+      "marketplace": null,
+      "price_idr": null,
+      "affiliate_url": null,
+      "image_asset_uploaded": false
+    },
+    {
+      "code": "JA-SH-005",
+      "source_image": "IMG_2958.JPG",
+      "internal_name": "White Lace-Up Platform Shoe",
+      "category": "shoes",
+      "visual_reference": "White lace-up upper with metal lace detail and a thick black platform outsole.",
+      "styling_role": [
+        "casual",
+        "contemporary",
+        "street casual"
+      ],
+      "status": "visual_reference_registered",
+      "marketplace": null,
+      "price_idr": null,
+      "affiliate_url": null,
+      "image_asset_uploaded": false
+    }
+  ]
+}
