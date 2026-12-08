@@ -1,0 +1,32 @@
+name: Extract footwear product photos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-footwear:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract original JPG photos
+        run: |
+          mkdir -p assets/footwear
+          unzip -o assets/JIE-ALLURE-footwear-assets.zip 'JIE-ALLURE-footwear-assets/source-photos/*.JPG' -d /tmp/jie-footwear
+          cp /tmp/jie-footwear/JIE-ALLURE-footwear-assets/source-photos/*.JPG assets/footwear/
+
+      - name: Commit extracted photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/footwear/*.JPG
+          if git diff --cached --quiet; then
+            echo "No new footwear photos to commit."
+          else
+            git commit -m "Add original JIE ALLURE footwear photos"
+            git push
+          fi
