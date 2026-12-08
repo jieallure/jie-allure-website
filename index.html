@@ -970,6 +970,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
  .marketplace-links{margin:14px 0}
  .modal-close{position:absolute;float:none;top:12px;right:12px;margin:0;z-index:4;border-radius:50%;background:rgba(248,245,239,.96)}
 }
+
+/* Editorial swipe gallery in the product quick-view */
+.modal-gallery{position:relative;min-width:0;background:#fff;align-self:start}
+.modal-gallery>img{display:block;width:100%;height:100%;max-height:78vh;min-height:0;aspect-ratio:4/5;object-fit:contain;background:#fff;padding:18px}
+.gallery-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(248,245,239,.92);color:#33251f;font-size:24px;line-height:1;cursor:pointer}
+.modal-gallery.has-gallery .gallery-arrow{display:block}
+.gallery-prev{left:12px}.gallery-next{right:12px}
+.gallery-caption{display:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:6px 10px;background:rgba(248,245,239,.92);color:#786b60;font-size:8px;letter-spacing:1.6px;white-space:nowrap}
+.modal-gallery.has-gallery .gallery-caption{display:block}
+@media(max-width:600px){
+ .modal-gallery>img{width:100%;height:min(36dvh,300px);min-height:0;max-height:300px;aspect-ratio:4/3;object-fit:contain;padding:14px}
+ .gallery-arrow{width:30px;height:30px}
+}
 </style>
 </head>
 
@@ -1128,7 +1141,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
 <div class="modal" id="productModal" role="dialog" aria-modal="true">
   <div class="modal-content">
     <button class="modal-close" id="closeModal" aria-label="Close">×</button>
-    <img id="modalImage" src="" alt="Selected collection">
+    <div class="modal-gallery" id="modalGallery">
+      <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous image">‹</button>
+      <img id="modalImage" src="" alt="Selected collection">
+      <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next image">›</button>
+      <small class="gallery-caption" id="modalImageCaption"></small>
+    </div>
     <div class="modal-info">
       <small id="modalNumber">JIE ALLURE COLLECTION</small>
       <h2 id="modalTitle">Collection Title</h2>
@@ -1176,6 +1194,20 @@ const productImages = {
   'JA-015-B':'./assets/ashley-tote-black.webp',
   'JA-019-S':'./assets/sk153-loafer-main.webp'
 };
+const productGalleries = {
+  'JA-001-T':[
+    {src:'./assets/calla-zip-jacket-burgundy-final.jpg',label:'BURGUNDY'},
+    {src:'./assets/calla-zip-jacket-black-final.jpg',label:'BLACK'},
+    {src:'./assets/calla-zip-jacket-white-final.jpg',label:'WHITE'}
+  ],
+  'JA-015-B':[
+    {src:'./assets/ashley-tote-black.webp',label:'BLACK'},
+    {src:'./assets/ashley-tote-beige.webp',label:'BEIGE'},
+    {src:'./assets/ashley-tote-brown.webp',label:'BROWN'}
+  ]
+};
+let activeGalleryImages=[];
+let activeGalleryIndex=0;
 
 function productCard(product) {
   const card = document.createElement('article');
@@ -1253,17 +1285,40 @@ function renderCatalog() {
   matches.forEach(product => productGrid.append(productCard(product)));
 }
 
+function renderModalGallery(){
+  const item=activeGalleryImages[activeGalleryIndex];
+  if(!item) return;
+  modalImage.src=item.src;
+  modalImage.alt=activeProduct.name+' — '+item.label;
+  modalImage.style.display='block';
+  modalImageCaption.textContent=item.label+'  ·  '+(activeGalleryIndex+1)+' / '+activeGalleryImages.length;
+  modalGallery.classList.toggle('has-gallery',activeGalleryImages.length>1);
+}
+function moveModalGallery(direction){
+  if(activeGalleryImages.length<2) return;
+  activeGalleryIndex=(activeGalleryIndex+direction+activeGalleryImages.length)%activeGalleryImages.length;
+  renderModalGallery();
+}
 function openProduct(product) {
   activeProduct = product;
+  activeGalleryImages = productGalleries[product.code] || [];
+  activeGalleryIndex = 0;
   const detailImage = product.image_url || productImages[product.code];
-  if (detailImage) {
+  if (activeGalleryImages.length) {
+    modalGallery.classList.add('has-gallery');
+    renderModalGallery();
+  } else if (detailImage) {
+    modalGallery.classList.remove('has-gallery');
     modalImage.src = detailImage;
     modalImage.alt = product.name + ' — JIE ALLURE';
     modalImage.style.display = 'block';
+    modalImageCaption.textContent = '';
   } else {
+    modalGallery.classList.remove('has-gallery');
     modalImage.removeAttribute('src');
     modalImage.alt = 'Editorial image not yet supplied for ' + product.name;
     modalImage.style.display = 'none';
+    modalImageCaption.textContent = '';
   }
   modalTitle.textContent = product.name;
   modalNumber.textContent = product.code + ' · ' + getProductStatus(product);
@@ -1306,6 +1361,14 @@ function openProduct(product) {
   document.body.style.overflow='hidden';
 }
 
+document.getElementById('galleryPrev').addEventListener('click',()=>moveModalGallery(-1));
+document.getElementById('galleryNext').addEventListener('click',()=>moveModalGallery(1));
+let galleryTouchStartX=0;
+modalImage.addEventListener('touchstart',event=>{galleryTouchStartX=event.changedTouches[0].clientX;},{passive:true});
+modalImage.addEventListener('touchend',event=>{
+  const delta=event.changedTouches[0].clientX-galleryTouchStartX;
+  if(Math.abs(delta)>42) moveModalGallery(delta<0?1:-1);
+},{passive:true});
 filters.forEach(button=>{
   button.addEventListener('click',()=>{
     filters.forEach(item=>item.classList.remove('active'));
