@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="JIE ALLURE Footwear Edit — curated footwear visual collection.">
+<title>Footwear Edit — JIE ALLURE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--espresso:#241812;--brown:#493326;--ivory:#faf8f3;--warm:#eee7dc;--muted:#938577;--line:#ded6ca}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--espresso);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}.announce{background:var(--espresso);color:var(--ivory);text-align:center;padding:10px;font-size:9px;letter-spacing:2.5px}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:25px 'Playfair Display',serif;letter-spacing:3px}.brand small{display:block;text-align:center;font:8px 'DM Sans';letter-spacing:4px;margin-top:4px}
+nav{display:flex;gap:28px;font-size:9px;letter-spacing:1.5px}
+main{max-width:1440px;margin:auto;padding:55px 7% 90px}
+.kicker{font-size:9px;letter-spacing:3px;color:var(--muted)}
+h1{font:clamp(42px,7vw,78px)/1.05 'Playfair Display',serif;font-weight:400;margin:14px 0}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+.intro p{max-width:390px;font-size:11px;line-height:1.9;color:#817468}
+.note{background:#f0ebe3;border-left:2px solid #9a8068;padding:15px 18px;font-size:10px;line-height:1.8;color:#75695f;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 22px}
+.card{min-width:0}.photo{aspect-ratio:4/5;background:var(--warm);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s}
+.card:hover .photo img{transform:scale(1.035)}
+.info{padding:15px 0}.code{font-size:8px;letter-spacing:2px;color:var(--muted)}
+h2{font:25px 'Playfair Display',serif;font-weight:400;margin:8px 0}
+.desc{font-size:10px;line-height:1.8;color:#817468;min-height:38px}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.roles span{font-size:8px;letter-spacing:1px;border:1px solid var(--line);padding:6px 8px;color:#75695f}
+.status{font-size:8px;letter-spacing:1.2px;color:#725747;border-bottom:1px solid #b9a895;padding-bottom:4px;display:inline-block;margin-top:5px}
+footer{background:var(--espresso);color:var(--ivory);padding:28px 7%;display:flex;justify-content:space-between;gap:15px;font-size:8px;letter-spacing:2px}
+@media(max-width:800px){main{padding:40px 5% 65px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}.intro{display:block}.intro p{margin-top:18px}}
+@media(max-width:520px){header{height:70px;padding:0 5%}.brand{font-size:21px}nav{gap:12px;font-size:8px}.grid{grid-template-columns:1fr 1fr}h2{font-size:19px}.desc{font-size:9px}}
+</style></head>
+<body>
+<div class="announce">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
+<header><a class="brand" href="./index.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav><a href="./index.html#collections">COLLECTIONS</a><a href="./index.html#catalog">CATALOG</a><a href="./index.html#about">OUR STORY</a></nav></header>
+<main>
+<div class="kicker">JIÉ STUDIO · ACCESSORIES & FOOTWEAR</div>
+<div class="intro"><div><h1>Footwear<br>Collection 001</h1><div class="kicker">THE JIE ALLURE FOOTWEAR EDIT</div></div><p>A considered selection of everyday silhouettes, from polished platform loafers to contemporary lace-up styles. Explore the original visual references curated for the JIE ALLURE edit.</p></div>
+<div class="note"><strong>EDITORIAL REFERENCE COLLECTION</strong><br>Produk pada halaman ini merupakan referensi visual. Harga, ukuran, stok, marketplace, dan tautan affiliate belum diverifikasi. Tautan pembelian akan ditambahkan setelah listing produk yang tepat dikonfirmasi.</div>
+<section class="grid" id="footwearGrid" aria-live="polite"></section>
+</main>
+<footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
+<script>
+(async()=>{
+ const grid=document.getElementById('footwearGrid');
+ try{
+  const response=await fetch('./footwear-library.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Library unavailable');
+  const library=await response.json();
+  (library.products||[]).forEach(product=>{
+   const card=document.createElement('article');card.className='card';
+   const photo=document.createElement('div');photo.className='photo';
+   const img=document.createElement('img');img.src=product.image_path;img.alt=product.internal_name;img.loading='lazy';photo.append(img);
+   const info=document.createElement('div');info.className='info';
+   const code=document.createElement('div');code.className='code';code.textContent=product.code;
+   const title=document.createElement('h2');title.textContent=product.internal_name;
+   const desc=document.createElement('p');desc.className='desc';desc.textContent=product.visual_reference;
+   const roles=document.createElement('div');roles.className='roles';
+   (product.styling_role||[]).forEach(role=>{const tag=document.createElement('span');tag.textContent=role.replaceAll('-',' ');roles.append(tag)});
+   const status=document.createElement('span');status.className='status';status.textContent='VISUAL REFERENCE · IMAGE REGISTERED';
+   info.append(code,title,desc,roles,status);card.append(photo,info);grid.append(card);
+  });
+ }catch(error){const message=document.createElement('p');message.textContent='Katalog belum dapat dimuat. Silakan coba lagi.';grid.append(message);console.error(error)}
+})();
+</script></body></html>
