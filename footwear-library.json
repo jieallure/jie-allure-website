@@ -7,9 +7,9 @@
     {
       "code": "JA-SH-001",
       "source_image": "IMG_2955.JPG",
-      "internal_name": "Two-Tone White & Black Platform Loafer",
+      "internal_name": "White & Black Contrast Platform Loafer",
       "category": "shoes",
-      "visual_reference": "White upper with contrasting black sections and a thick black platform outsole.",
+      "visual_reference": "White loafer upper with a contrasting black toe/front section and thick black platform outsole; product photo shows a chunky raised sole.",
       "styling_role": [
         "preppy",
         "smart casual",
@@ -19,14 +19,15 @@
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false
+      "image_asset_uploaded": false,
+      "source_image_path": "source-photos/IMG_2955.JPG"
     },
     {
       "code": "JA-SH-002",
       "source_image": "IMG_2956.JPG",
-      "internal_name": "Black Glossy Platform Loafer",
+      "internal_name": "Black Patent Platform Loafer",
       "category": "shoes",
-      "visual_reference": "Black glossy upper, decorative metal detail across the vamp, and a substantial dark sole with raised heel.",
+      "visual_reference": "Glossy black patent upper, metal-accented strap across the vamp, and a thick black platform sole with raised heel.",
       "styling_role": [
         "polished",
         "dressy",
@@ -36,14 +37,15 @@
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false
+      "image_asset_uploaded": false,
+      "source_image_path": "source-photos/IMG_2956.JPG"
     },
     {
       "code": "JA-SH-003",
       "source_image": "IMG_2954.JPG",
-      "internal_name": "Black Matte Chunky Loafer",
+      "internal_name": "Black Matte Chunky Penny Loafer",
       "category": "shoes",
-      "visual_reference": "Matte black upper with a broad vamp strap and thick black platform outsole.",
+      "visual_reference": "Matte black upper with a broad penny-style vamp strap, visible contrast stitching, and thick black platform outsole.",
       "styling_role": [
         "minimal",
         "daily",
@@ -53,14 +55,15 @@
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false
+      "image_asset_uploaded": false,
+      "source_image_path": "source-photos/IMG_2954.JPG"
     },
     {
       "code": "JA-SH-004",
       "source_image": "IMG_2957.JPG",
-      "internal_name": "Black Classic Platform Loafer",
+      "internal_name": "Black Smooth Platform Loafer with Metal Accent",
       "category": "shoes",
-      "visual_reference": "Black smooth upper with a metal-accented vamp strap and a chunky sole with raised heel.",
+      "visual_reference": "Smooth black upper with a metal-accented vamp strap, contrast edge stitching, and a chunky black sole with raised heel.",
       "styling_role": [
         "classic",
         "office casual",
@@ -70,14 +73,15 @@
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false
+      "image_asset_uploaded": false,
+      "source_image_path": "source-photos/IMG_2957.JPG"
     },
     {
       "code": "JA-SH-005",
       "source_image": "IMG_2958.JPG",
-      "internal_name": "White Lace-Up Platform Shoe",
+      "internal_name": "White Lace-Up Platform Oxford",
       "category": "shoes",
-      "visual_reference": "White lace-up upper with metal lace detail and a thick black platform outsole.",
+      "visual_reference": "White lace-up upper with metal eyelet/lace accent and a thick black platform outsole.",
       "styling_role": [
         "casual",
         "contemporary",
@@ -87,7 +91,9 @@
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false
+      "image_asset_uploaded": false,
+      "source_image_path": "source-photos/IMG_2958.JPG"
     }
-  ]
+  ],
+  "asset_status": "Original JPGs inspected in the supplied ZIP; not yet committed as repository binary assets."
 }
