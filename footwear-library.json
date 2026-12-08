@@ -15,12 +15,13 @@
         "smart casual",
         "daily"
       ],
-      "status": "visual_reference_registered",
+      "status": "visual_reference_and_image_uploaded",
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false,
-      "source_image_path": "source-photos/IMG_2955.JPG"
+      "image_asset_uploaded": true,
+      "source_image_path": "source-photos/IMG_2955.JPG",
+      "image_path": "./assets/footwear/JA-SH-001_IMG_2955.JPG"
     },
     {
       "code": "JA-SH-002",
@@ -33,12 +34,13 @@
         "dressy",
         "smart casual"
       ],
-      "status": "visual_reference_registered",
+      "status": "visual_reference_and_image_uploaded",
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false,
-      "source_image_path": "source-photos/IMG_2956.JPG"
+      "image_asset_uploaded": true,
+      "source_image_path": "source-photos/IMG_2956.JPG",
+      "image_path": "./assets/footwear/JA-SH-002_IMG_2956.JPG"
     },
     {
       "code": "JA-SH-003",
@@ -51,12 +53,13 @@
         "daily",
         "street casual"
       ],
-      "status": "visual_reference_registered",
+      "status": "visual_reference_and_image_uploaded",
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false,
-      "source_image_path": "source-photos/IMG_2954.JPG"
+      "image_asset_uploaded": true,
+      "source_image_path": "source-photos/IMG_2954.JPG",
+      "image_path": "./assets/footwear/JA-SH-003_IMG_2954.JPG"
     },
     {
       "code": "JA-SH-004",
@@ -69,12 +72,13 @@
         "office casual",
         "smart casual"
       ],
-      "status": "visual_reference_registered",
+      "status": "visual_reference_and_image_uploaded",
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false,
-      "source_image_path": "source-photos/IMG_2957.JPG"
+      "image_asset_uploaded": true,
+      "source_image_path": "source-photos/IMG_2957.JPG",
+      "image_path": "./assets/footwear/JA-SH-004_IMG_2957.JPG"
     },
     {
       "code": "JA-SH-005",
@@ -87,13 +91,14 @@
         "contemporary",
         "street casual"
       ],
-      "status": "visual_reference_registered",
+      "status": "visual_reference_and_image_uploaded",
       "marketplace": null,
       "price_idr": null,
       "affiliate_url": null,
-      "image_asset_uploaded": false,
-      "source_image_path": "source-photos/IMG_2958.JPG"
+      "image_asset_uploaded": true,
+      "source_image_path": "source-photos/IMG_2958.JPG",
+      "image_path": "./assets/footwear/JA-SH-005_IMG_2958.JPG"
     }
   ],
-  "asset_status": "Original JPGs inspected in the supplied ZIP; not yet committed as repository binary assets."
+  "asset_status": "All five original JPG product photos extracted from the uploaded archive and committed to assets/footwear/."
 }
