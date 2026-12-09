@@ -26,7 +26,7 @@
       "description": "Jaket burgundy bergaya Korean military dengan kerah tinggi, resleting metal depan, kancing dekoratif statement, panel jahitan horizontal, dan detail manset.",
       "price_idr": 229000,
       "sizes": [],
-      "image_url": null,
+      "image_url": "./assets/calla-zip-jacket-burgundy-final.jpg",
       "status": "verification_pending",
       "last_verified": null,
       "verification_notes": "Listing Shopee dan tautan affiliate diterima dari pengguna. Screenshot affiliate menampilkan harga Rp229.000 dan Komisi XTRA 7,5% (belum dipastikan sebagai total komisi). Stok, varian, dan nilai komisi aktual tetap perlu diperiksa sebelum status verified.",
@@ -70,7 +70,21 @@
           "stock_status": "unknown",
           "checked_at": null
         }
-      }
+      },
+      "gallery": [
+        {
+          "src": "./assets/calla-zip-jacket-burgundy-final.jpg",
+          "label": "BURGUNDY"
+        },
+        {
+          "src": "./assets/calla-zip-jacket-black-final.jpg",
+          "label": "BLACK"
+        },
+        {
+          "src": "./assets/calla-zip-jacket-white-final.jpg",
+          "label": "WHITE"
+        }
+      ]
     },
     {
       "code": "JA-001-P",
@@ -81,7 +95,7 @@
       "description": "Celana jeans wanita/unisex model loose baggy wide-leg berwarna abu-abu muda, potongan panjang dan siluet longgar.",
       "price_idr": 109000,
       "sizes": [],
-      "image_url": null,
+      "image_url": "./assets/grey-baggy-jeans.webp",
       "status": "verification_pending",
       "last_verified": null,
       "verification_notes": "Tautan Shopee Affiliate diberikan pengguna. Screenshot listing menunjukkan MNSY Official Store, harga promo Rp109.000 (harga coret Rp200.000), label Mall | ORI, dan penjualan 10RB+. Harga promo dapat berubah; ukuran dan stok perlu diperiksa saat klik.",
@@ -124,7 +138,8 @@
           "stock_status": "unknown",
           "checked_at": null
         }
-      }
+      },
+      "gallery": []
     },
     {
       "code": "JA-002-T",
@@ -837,7 +852,7 @@
       "description": "Tas shoulder hitam dengan dua tali bahu, detail rantai metal silver, bukaan atas, dan pouch kecil serasi yang terlihat pada foto produk.",
       "price_idr": null,
       "sizes": [],
-      "image_url": null,
+      "image_url": "./assets/ashley-tote-black.webp",
       "status": "verification_pending",
       "last_verified": null,
       "verification_notes": "Foto produk diberikan pengguna dan tautan Shopee Affiliate diterima. Visual menunjukkan tas shoulder hitam dengan detail rantai metal silver serta pouch kecil serasi; nama listing resmi, harga, varian, stok, dan komisi belum diverifikasi.",
@@ -880,7 +895,21 @@
           "stock_status": "unknown",
           "checked_at": null
         }
-      }
+      },
+      "gallery": [
+        {
+          "src": "./assets/ashley-tote-black.webp",
+          "label": "BLACK"
+        },
+        {
+          "src": "./assets/ashley-tote-beige.webp",
+          "label": "BEIGE"
+        },
+        {
+          "src": "./assets/ashley-tote-brown.webp",
+          "label": "BROWN"
+        }
+      ]
     },
     {
       "code": "JA-016-B",
@@ -1053,7 +1082,7 @@
       "description": "Sepatu loafer platform hitam model penny loafer dengan upper glossy, jahitan kontras putih, dan sol tebal bergerigi. Listing menyebut tinggi platform 7 cm.",
       "price_idr": 149744,
       "sizes": [],
-      "image_url": null,
+      "image_url": "./assets/sk153-loafer-main.webp",
       "status": "verification_pending",
       "last_verified": null,
       "verification_notes": "Link Shopee Affiliate diberikan pengguna. Screenshot listing menunjukkan FINLYNFASHION, Mall | ORI, judul Findal Sepatu Loafers Platform Hitam Glossy 7cm SK-153, harga voucher Rp149.744, dan 28 terjual. Deskripsi teks pengguna menyebut PU leather matte, tetapi foto dan judul listing tampak glossy; material perlu dikonfirmasi pada deskripsi/varian toko. Harga voucher dapat berubah. Pengguna kemudian mengoreksi dan mengirim tautan https://s.shopee.co.id/3g5pMBm8sX sebagai link affiliate sepatu; tautan ini diprioritaskan menggantikan tautan sebelumnya.",
@@ -1096,7 +1125,8 @@
           "stock_status": "unknown",
           "checked_at": null
         }
-      }
+      },
+      "gallery": []
     }
   ]
 }
