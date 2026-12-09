@@ -22,7 +22,7 @@ h1{font:clamp(36px,5vw,56px)/1.05 'Playfair Display',serif;font-weight:400;margi
 .list{display:flex;flex-direction:column;gap:6px;max-height:620px;overflow:auto}.entry{width:100%;text-align:left;border:1px solid transparent;background:#faf8f3;padding:11px 12px;color:var(--ink)}.entry.active{border-color:var(--accent);background:#f0ebe3}.entry strong{display:block;font-size:12px;font-weight:600}.entry small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 14px;font-size:9px;letter-spacing:1.1px}.btn.secondary{background:transparent;color:var(--ink)}.btn.danger{border-color:#9b4d42;color:#9b4d42;background:transparent}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label{font-size:9px;letter-spacing:1.2px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:11px 12px;border-radius:0;min-width:0}textarea{min-height:82px;resize:vertical}.section-label{grid-column:1/-1;font:18px 'Playfair Display',serif;border-bottom:1px solid var(--line);padding:10px 0 5px;margin-top:5px}
-.preview{width:100%;max-height:220px;object-fit:contain;background:var(--sand);margin-top:8px;display:none}.help{font-size:10px;line-height:1.6;color:var(--muted)}.status{font-size:10px;color:var(--muted);min-height:18px;margin-top:10px}
+.preview{width:100%;max-height:260px;object-fit:contain;background:var(--sand);margin-top:8px;display:none}.preview-wrap{grid-column:1/-1;border:1px solid var(--line);padding:12px;margin-top:4px}.preview-wrap .help{margin-top:6px}.help{font-size:10px;line-height:1.6;color:var(--muted)}.status{font-size:10px;color:var(--muted);min-height:18px;margin-top:10px}
 .empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:12px}.footer-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:760px){main{padding:25px 4% 60px}.workspace{grid-template-columns:1fr}.list{max-height:220px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:24px}.panel{padding:14px}header{padding:15px 4%}}
 @media(max-width:420px){form{grid-template-columns:1fr}.field.full,.section-label{grid-column:1}.intro{display:block}.intro .actions{margin-top:14px}}
@@ -103,6 +103,15 @@ function renderEditor(){
   root.append(section('OUTFIT DETAILS'),field('LOOK ID (must match Lookbook)','id',draft.id),field('EDITION','edition',draft.edition),field('TITLE','title',draft.title),field('SOURCE','source',draft.source),field('EDITORIAL IMAGE PATH','editorial_image',draft.editorial_image,{full:true}),field('IMAGE STATUS','image_status',draft.image_status),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('ITEMS JSON','items',JSON.stringify(draft.items||[],null,2),{full:true,multiline:true,help:'Keep each outfit item as a JSON object; only use confirmed marketplace links.'}),field('MARKETPLACES JSON','marketplaces',JSON.stringify(draft.marketplaces||{},null,2),{full:true,multiline:true}));
  }
  $('editor').replaceChildren(root);$('editor').className='';
+ const imageKey=kind==='products'?'image_url':kind==='looks'?'image_url':'editorial_image';
+ const previewWrap=document.createElement('div');previewWrap.className='preview-wrap';
+ const previewLabel=document.createElement('label');previewLabel.textContent='IMAGE PREVIEW';
+ const preview=document.createElement('img');preview.className='preview';preview.alt='Content image preview';
+ const previewHelp=document.createElement('div');previewHelp.className='help';previewHelp.textContent='Preview mengikuti path gambar. Pastikan file gambar sudah tersedia di folder assets repositori.';
+ previewWrap.append(previewLabel,preview,previewHelp);root.append(previewWrap);
+ const imageInput=root.querySelector('[data-key="'+imageKey+'"]');
+ const updatePreview=()=>{const path=imageInput?.value.trim();preview.style.display=path?'block':'none';preview.src=path||'';preview.onerror=()=>{preview.style.display='none';previewHelp.textContent='Gambar belum dapat dimuat. Periksa path dan nama file.'};preview.onload=()=>{previewHelp.textContent='Image path loaded successfully.'}};
+ imageInput?.addEventListener('input',updatePreview);updatePreview();
 }
 function marketFields(root,key,obj={}){
  root.append(field('STORE NAME',key+'.store_name',obj.store_name),field('PRICE IDR',key+'.price_idr',obj.price_idr,{type:'number'}),field('AFFILIATE URL',key+'.affiliate_url',obj.affiliate_url,{full:true}),field('PRODUCT URL',key+'.product_url',obj.product_url,{full:true}),field('STOCK STATUS',key+'.stock_status',obj.stock_status||'unknown',{options:['unknown','in_stock','out_of_stock','preorder']}));
@@ -118,6 +127,13 @@ function readForm(){
  });
  if(kind==='products'&&(!next.code||!next.name))throw new Error('Product code and name are required.');
  if(kind!=='products'&&(!next.id||!next.title))throw new Error('ID and title are required.');
+ const identity=kind==='products'?next.code:next.id;
+ const duplicate=collection().some((item,index)=>(isNew||index!==selected)&&(kind==='products'?item.code:item.id)===identity);
+ if(duplicate)throw new Error('This code or ID already exists. Choose a unique value.');
+ const numericValues=kind==='products'?[next.price_idr,...Object.values(next.marketplaces||{}).map(x=>x.price_idr)]:[];
+ if(numericValues.some(v=>v!==null&&v!==''&&(!Number.isFinite(Number(v))||Number(v)<0)))throw new Error('Price must be a valid non-negative number.');
+ const urls=kind==='products'?Object.values(next.marketplaces||{}).flatMap(x=>[x.affiliate_url,x.product_url]):[];
+ for(const value of urls.filter(Boolean)){try{const parsed=new URL(value);if(!['http:','https:'].includes(parsed.protocol))throw new Error()}catch{throw new Error('Marketplace URLs must be valid http or https links.')}}
  return next;
 }
 function save(){
