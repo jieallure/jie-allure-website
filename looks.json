@@ -10,7 +10,9 @@
       "source": "FAHE",
       "description": "A coordinated cream set selected for a soft, refined everyday silhouette.",
       "image_url": "./assets/FAHE-cover.webp",
-      "publication_status": "ready"
+      "publication_status": "ready",
+      "id": "look-01",
+      "detail_url": "./outfit.html?look=look-01"
     },
     {
       "edition": "LOOK 02",
@@ -18,7 +20,9 @@
       "source": "JIE ALLURE EDIT",
       "description": "A grey blouse paired with cream trousers for a clean, understated look.",
       "image_url": null,
-      "publication_status": "visual_pending"
+      "publication_status": "visual_pending",
+      "id": "look-02",
+      "detail_url": "./outfit.html?look=look-02"
     },
     {
       "edition": "LOOK 03",
@@ -26,7 +30,9 @@
       "source": "JIE ALLURE EDIT",
       "description": "A burgundy top styled with the Tiana asymmetric ruffle plaid skirt.",
       "image_url": null,
-      "publication_status": "visual_pending"
+      "publication_status": "visual_pending",
+      "id": "look-03",
+      "detail_url": "./outfit.html?look=look-03"
     },
     {
       "edition": "LOOK 04",
@@ -34,7 +40,9 @@
       "source": "ESSI",
       "description": "An editorial look built around the ESSI Haze Jacket. The final lower-piece styling remains to be confirmed against the approved image.",
       "image_url": null,
-      "publication_status": "visual_pending"
+      "publication_status": "visual_pending",
+      "id": "look-04",
+      "detail_url": "./outfit.html?look=look-04"
     },
     {
       "edition": "LOOK 05",
@@ -42,7 +50,9 @@
       "source": "FAYANNA",
       "description": "The Dark Choco ruched dress, with long sleeves, a draped neckline and a flowing long silhouette.",
       "image_url": null,
-      "publication_status": "visual_pending"
+      "publication_status": "visual_pending",
+      "id": "look-05",
+      "detail_url": "./outfit.html?look=look-05"
     },
     {
       "id": "look-burgundy-city-edit",
