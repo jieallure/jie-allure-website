@@ -983,6 +983,51 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
  .modal-gallery>img{width:100%;height:min(36dvh,300px);min-height:0;max-height:300px;aspect-ratio:4/3;object-fit:contain;padding:14px}
  .gallery-arrow{width:30px;height:30px}
 }
+
+/* MOBILE TYPOGRAPHY REFINEMENT — balanced editorial hierarchy */
+@media(max-width:600px){
+  .catalog .section-heading{margin-bottom:24px}
+  .catalog .section-heading h2{
+    font-size:clamp(39px,10vw,45px);
+    line-height:1.08;
+    letter-spacing:-.035em;
+  }
+  .catalog .section-heading small{
+    font-size:9px;
+    letter-spacing:2.4px;
+  }
+  .catalog .filter-btn{
+    font-size:9px;
+    letter-spacing:1.15px;
+    padding:9px 11px;
+  }
+  .catalog .search-box{
+    font-size:14px;
+    min-height:44px;
+    padding:11px 2px;
+  }
+  .catalog .catalog-status{
+    font-size:10px;
+    line-height:1.6;
+    min-height:16px;
+  }
+  .catalog .no-results{
+    font-size:13px;
+    line-height:1.7;
+    padding:36px 18px;
+  }
+  .catalog-error{
+    grid-column:1/-1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+}
+@media(min-width:601px){
+  .catalog .section-heading h2{font-size:clamp(38px,4.2vw,52px)}
+}
+
 </style>
 </head>
 
@@ -1425,14 +1470,27 @@ async function loadCatalog() {
     const response=await fetch('./products.json',{cache:'no-store'});
     if(!response.ok) throw new Error('Catalog data could not be loaded');
     const data=await response.json();
-    catalogProducts=Array.isArray(data.products)?data.products.filter(product => product.image_url || productImages[product.code]):[];
+    catalogProducts=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && typeof product.image_url === 'string' && product.image_url.trim()):[];
     catalogStatus.textContent=catalogProducts.length
       ? catalogProducts.length + ' curated candidates · Shopee, TikTok Shop & Tokopedia · marketplace verification in progress'
       : 'New curated selections are being prepared.';
     renderCatalog();
   } catch(error) {
-    catalogStatus.textContent='Catalog data is temporarily unavailable. Please refresh the page.';
-    console.error(error);
+    catalogStatus.textContent='Katalog belum dapat dimuat.';
+    productGrid.replaceChildren();
+    const message=document.createElement('p');
+    message.className='no-results';
+    message.textContent='Koleksi belum bisa ditampilkan. Periksa koneksi, lalu coba muat ulang.';
+    const retry=document.createElement('button');
+    retry.type='button';
+    retry.className='filter-btn';
+    retry.textContent='COBA LAGI';
+    retry.addEventListener('click',loadCatalog);
+    const wrap=document.createElement('div');
+    wrap.className='catalog-error';
+    wrap.append(message,retry);
+    productGrid.append(wrap);
+    console.error('JIE ALLURE catalog loading failed:',error);
   }
 }
 
