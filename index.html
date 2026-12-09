@@ -1323,6 +1323,10 @@ function productCard(product) {
     photo.src = imageUrl;
     photo.alt = product.name + ' — JIE ALLURE';
     photo.loading = 'lazy';
+    photo.addEventListener('error', () => {
+      image.replaceChildren(placeholder);
+      image.append(tag);
+    }, {once:true});
     image.append(photo);
   } else {
     image.append(placeholder);
@@ -1512,6 +1516,16 @@ async function loadLookbook() {
         image.src = look.image_url;
         image.alt = look.title + ' — JIE ALLURE editorial look';
         image.loading = 'lazy';
+        image.addEventListener('error', () => {
+          const fallback = document.createElement('div');
+          fallback.className = 'look-placeholder';
+          const code = document.createElement('strong');
+          code.textContent = look.edition || 'JIE ALLURE';
+          const note = document.createElement('small');
+          note.textContent = 'EDITORIAL IMAGE BEING UPDATED';
+          fallback.append(code,note);
+          visual.replaceChildren(fallback);
+        }, {once:true});
         visual.append(image);
       } else {
         const placeholder = document.createElement('div');
