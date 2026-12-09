@@ -1191,24 +1191,7 @@ function getProductStatus(product) {
   return product.status === 'verified' ? 'CURATED & VERIFIED' : 'UNDER REVIEW';
 }
 
-const productImages = {
-  'JA-001-T':'./assets/calla-zip-jacket-burgundy-final.jpg',
-  'JA-001-P':'./assets/grey-baggy-jeans.webp',
-  'JA-015-B':'./assets/ashley-tote-black.webp',
-  'JA-019-S':'./assets/sk153-loafer-main.webp'
-};
-const productGalleries = {
-  'JA-001-T':[
-    {src:'./assets/calla-zip-jacket-burgundy-final.jpg',label:'BURGUNDY'},
-    {src:'./assets/calla-zip-jacket-black-final.jpg',label:'BLACK'},
-    {src:'./assets/calla-zip-jacket-white-final.jpg',label:'WHITE'}
-  ],
-  'JA-015-B':[
-    {src:'./assets/ashley-tote-black.webp',label:'BLACK'},
-    {src:'./assets/ashley-tote-beige.webp',label:'BEIGE'},
-    {src:'./assets/ashley-tote-brown.webp',label:'BROWN'}
-  ]
-};
+// Product images and galleries are managed in products.json.
 let activeGalleryImages=[];
 let activeGalleryIndex=0;
 
@@ -1227,7 +1210,7 @@ function productCard(product) {
   const note = document.createElement('small');
   note.textContent = 'EDITORIAL IMAGE PENDING';
   placeholder.append(code,note);
-  const imageUrl = product.image_url || productImages[product.code];
+  const imageUrl = product.image_url;
   if (imageUrl) {
     const photo = document.createElement('img');
     photo.src = imageUrl;
@@ -1304,9 +1287,9 @@ function moveModalGallery(direction){
 }
 function openProduct(product) {
   activeProduct = product;
-  activeGalleryImages = productGalleries[product.code] || [];
+  activeGalleryImages = Array.isArray(product.gallery) ? product.gallery.filter(item => item && item.src) : [];
   activeGalleryIndex = 0;
-  const detailImage = product.image_url || productImages[product.code];
+  const detailImage = product.image_url;
   if (activeGalleryImages.length) {
     modalGallery.classList.add('has-gallery');
     renderModalGallery();
