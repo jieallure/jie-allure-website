@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>JIE ALLURE Studio — Content Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#281b16;--espresso:#241812;--paper:#faf8f3;--sand:#eee7de;--line:#ded5ca;--muted:#8e8175;--accent:#8a6d58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:var(--espresso);color:#faf8f3;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font:24px 'Playfair Display',serif;letter-spacing:2px}.brand small{display:block;font:8px 'DM Sans';letter-spacing:3px;text-align:center;margin-top:3px}
+header a{color:inherit;text-decoration:none;font-size:10px;letter-spacing:1.4px}
+main{max-width:1280px;margin:auto;padding:34px 5% 80px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+h1{font:clamp(36px,5vw,56px)/1.05 'Playfair Display',serif;font-weight:400;margin:8px 0}.eyebrow{font-size:9px;letter-spacing:2.5px;color:var(--muted)}
+.notice{background:#f0ebe3;border-left:3px solid var(--accent);padding:14px 17px;font-size:12px;line-height:1.7;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{border:1px solid var(--line);padding:14px;background:#fffdfa}.stat b{display:block;font:28px 'Playfair Display',serif}.stat span{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:20px}.tab{background:none;border:0;padding:13px 16px;color:var(--muted);font-size:10px;letter-spacing:1.4px;white-space:nowrap}.tab.active{color:var(--ink);border-bottom:2px solid var(--ink)}
+.workspace{display:grid;grid-template-columns:minmax(220px, .8fr) minmax(0,1.7fr);gap:18px}
+.panel{background:#fffdfa;border:1px solid var(--line);padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h2{font:22px 'Playfair Display',serif;font-weight:400;margin:0}
+.list{display:flex;flex-direction:column;gap:6px;max-height:620px;overflow:auto}.entry{width:100%;text-align:left;border:1px solid transparent;background:#faf8f3;padding:11px 12px;color:var(--ink)}.entry.active{border-color:var(--accent);background:#f0ebe3}.entry strong{display:block;font-size:12px;font-weight:600}.entry small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 14px;font-size:9px;letter-spacing:1.1px}.btn.secondary{background:transparent;color:var(--ink)}.btn.danger{border-color:#9b4d42;color:#9b4d42;background:transparent}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label{font-size:9px;letter-spacing:1.2px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:11px 12px;border-radius:0;min-width:0}textarea{min-height:82px;resize:vertical}.section-label{grid-column:1/-1;font:18px 'Playfair Display',serif;border-bottom:1px solid var(--line);padding:10px 0 5px;margin-top:5px}
+.preview{width:100%;max-height:220px;object-fit:contain;background:var(--sand);margin-top:8px;display:none}.help{font-size:10px;line-height:1.6;color:var(--muted)}.status{font-size:10px;color:var(--muted);min-height:18px;margin-top:10px}
+.empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:12px}.footer-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:760px){main{padding:25px 4% 60px}.workspace{grid-template-columns:1fr}.list{max-height:220px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:24px}.panel{padding:14px}header{padding:15px 4%}}
+@media(max-width:420px){form{grid-template-columns:1fr}.field.full,.section-label{grid-column:1}.intro{display:block}.intro .actions{margin-top:14px}}
+</style></head>
+<body>
+<header><div class="brand">JIE ALLURE<small>STUDIO · CONTENT MANAGER</small></div><a href="./index.html">VIEW WEBSITE ↗</a></header>
+<main>
+<div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">RELOAD DATA</button></div></div>
+<div class="notice"><b>Catatan penyimpanan:</b> halaman ini bekerja di browser dan mengekspor file JSON. GitHub Pages tidak dapat menyimpan perubahan langsung ke repositori tanpa backend yang aman. Setelah mengedit, unduh JSON lalu unggah melalui GitHub. Jangan masukkan token atau password GitHub di halaman ini.</div>
+<div class="stats"><div class="stat"><b id="countProducts">—</b><span>PRODUCTS</span></div><div class="stat"><b id="countLooks">—</b><span>LOOKBOOK</span></div><div class="stat"><b id="countOutfits">—</b><span>OUTFITS</span></div></div>
+<div class="tabs"><button class="tab active" data-kind="products">PRODUCTS</button><button class="tab" data-kind="looks">LOOKBOOK</button><button class="tab" data-kind="outfits">OUTFITS</button></div>
+<div class="workspace"><section class="panel"><div class="panel-head"><h2 id="listTitle">Products</h2><button class="btn" id="add">+ ADD NEW</button></div><div class="list" id="entries"></div><div class="footer-actions"><button class="btn secondary" id="import">IMPORT JSON</button><button class="btn secondary" id="export">EXPORT JSON</button></div><input id="fileInput" type="file" accept="application/json,.json" hidden></section>
+<section class="panel"><div class="panel-head"><h2 id="formTitle">Select an entry</h2><div class="actions"><button class="btn danger" id="delete" disabled>DELETE</button></div></div><div id="editor" class="empty">Pilih item di sebelah kiri atau tekan ADD NEW.</div><div class="footer-actions" id="saveActions" hidden><button class="btn secondary" id="cancel">CANCEL</button><button class="btn" id="save">SAVE CHANGES</button></div><div class="status" id="status" role="status"></div></section></div>
+</main>
+<script>
+const FILES={products:'products.json',looks:'looks.json',outfits:'outfits.json'};
+const LABELS={products:'Products',looks:'Lookbook',outfits:'Outfits'};
+let stores={},kind='products',selected=-1,draft=null,isNew=false;
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+function setStatus(s){$('status').textContent=s}
+async function loadAll(){
+ setStatus('Loading content data…');
+ for(const [k,file] of Object.entries(FILES)){
+  const res=await fetch('./'+file+'?v='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error(file+' could not be loaded');
+  stores[k]=await res.json();
+ }
+ updateCounts();renderList();setStatus('Content data loaded.');
+}
+function collection(){return stores[kind][kind]}
+function entryName(x){return x.name||x.title||x.internal_name||x.code||x.id||'Untitled'}
+function renderList(){
+ $('listTitle').textContent=LABELS[kind];
+ $('entries').replaceChildren();
+ collection().forEach((item,i)=>{
+  const b=document.createElement('button');b.className='entry'+(i===selected?' active':'');
+  const title=document.createElement('strong');title.textContent=entryName(item);
+  const meta=document.createElement('small');meta.textContent=item.code||item.id||item.category||item.status||'CONTENT';
+  b.append(title,meta);b.addEventListener('click',()=>select(i));$('entries').append(b);
+ });
+ if(!collection().length){const p=document.createElement('div');p.className='empty';p.textContent='No entries yet.';$('entries').append(p)}
+}
+function updateCounts(){
+ $('countProducts').textContent=stores.products.products.length;
+ $('countLooks').textContent=stores.looks.looks.length;
+ $('countOutfits').textContent=stores.outfits.outfits.length;
+}
+function field(label,key,value='',opts={}){
+ const wrap=document.createElement('div');wrap.className='field'+(opts.full?' full':'');
+ const l=document.createElement('label');l.textContent=label;wrap.append(l);
+ let el;
+ if(opts.options){el=document.createElement('select');opts.options.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.append(o)});el.value=value??''}
+ else if(opts.multiline){el=document.createElement('textarea');el.value=value??''}
+ else{el=document.createElement('input');el.type=opts.type||'text';el.value=value??''}
+ el.dataset.key=key;el.dataset.type=opts.type||'text';wrap.append(el);
+ if(opts.help){const h=document.createElement('small');h.className='help';h.textContent=opts.help;wrap.append(h)}
+ return wrap;
+}
+function section(t){const e=document.createElement('div');e.className='section-label';e.textContent=t;return e}
+function select(i){selected=i;draft=clone(collection()[i]);isNew=false;renderList();renderEditor()}
+function newEntry(){
+ selected=-1;isNew=true;
+ if(kind==='products')draft={code:'',name:'',brand:'',category:'tops',category_label:'TOPS',description:'',price_idr:null,sizes:[],image_url:null,status:'verification_pending',last_verified:null,verification_notes:'',selection_criteria:[],marketplaces:{shopee:{store_name:null,product_url:null,affiliate_url:null,price_idr:null,commission_rate:null,store_rating:null,stock_status:'unknown',checked_at:null},tiktok_shop:{store_name:null,product_url:null,affiliate_url:null,price_idr:null,commission_rate:null,store_rating:null,stock_status:'unknown',checked_at:null},tokopedia:{store_name:null,product_url:null,affiliate_url:null,price_idr:null,commission_rate:null,store_rating:null,stock_status:'unknown',checked_at:null}},gallery:[]};
+ else if(kind==='looks')draft={id:'',edition:'',title:'',source:'',description:'',image_url:'',publication_status:'visual_pending',detail_url:''};
+ else draft={id:'',edition:'',title:'',source:'',description:'',editorial_image:'',image_status:'visual_pending',items:[],marketplaces:{shopee:{store_name:null,product_url:null,affiliate_url:null,price_idr:null,commission_rate:null,stock_status:'unknown',checked_at:null},tokopedia:{store_name:null,product_url:null,affiliate_url:null,price_idr:null,commission_rate:null,stock_status:'unknown',checked_at:null}}};
+ renderList();renderEditor();
+}
+function renderEditor(){
+ $('formTitle').textContent=isNew?'New '+LABELS[kind].slice(0,-1):entryName(draft);
+ $('delete').disabled=isNew||selected<0;$('saveActions').hidden=false;
+ const root=document.createElement('form');root.id='contentForm';root.addEventListener('submit',e=>e.preventDefault());
+ if(kind==='products'){
+  root.append(section('PRODUCT INFORMATION'),field('PRODUCT CODE','code',draft.code),field('PRODUCT NAME','name',draft.name),field('BRAND','brand',draft.brand),field('CATEGORY','category',draft.category,{options:['outerwear','tops','bottoms','dresses','bags','shoes']}),field('CATEGORY LABEL','category_label',draft.category_label),field('PRICE (IDR)','price_idr',draft.price_idr,{type:'number'}),field('STATUS','status',draft.status,{options:['verification_pending','verified','draft','archived']}),field('MAIN IMAGE PATH','image_url',draft.image_url,{full:true,help:'Example: ./assets/product-photo.jpg'}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('GALLERY JSON','gallery',JSON.stringify(draft.gallery||[],null,2),{full:true,multiline:true,help:'Array objects: [{"src":"./assets/variant.jpg","label":"BLACK"}]'}),field('VERIFICATION NOTES','verification_notes',draft.verification_notes,{full:true,multiline:true}),section('SHOPEE'),marketFields(root,'shopee',draft.marketplaces?.shopee),section('TIKTOK SHOP'),marketFields(root,'tiktok_shop',draft.marketplaces?.tiktok_shop),section('TOKOPEDIA'),marketFields(root,'tokopedia',draft.marketplaces?.tokopedia));
+ }else if(kind==='looks'){
+  root.append(section('LOOKBOOK DETAILS'),field('LOOK ID','id',draft.id),field('EDITION','edition',draft.edition),field('TITLE','title',draft.title),field('SOURCE / BRAND','source',draft.source),field('PUBLICATION STATUS','publication_status',draft.publication_status,{options:['visual_pending','ready','archived']}),field('EDITORIAL IMAGE PATH','image_url',draft.image_url,{full:true}),field('DETAIL PAGE URL','detail_url',draft.detail_url,{full:true}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}));
+ }else{
+  root.append(section('OUTFIT DETAILS'),field('LOOK ID (must match Lookbook)','id',draft.id),field('EDITION','edition',draft.edition),field('TITLE','title',draft.title),field('SOURCE','source',draft.source),field('EDITORIAL IMAGE PATH','editorial_image',draft.editorial_image,{full:true}),field('IMAGE STATUS','image_status',draft.image_status),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('ITEMS JSON','items',JSON.stringify(draft.items||[],null,2),{full:true,multiline:true,help:'Keep each outfit item as a JSON object; only use confirmed marketplace links.'}),field('MARKETPLACES JSON','marketplaces',JSON.stringify(draft.marketplaces||{},null,2),{full:true,multiline:true}));
+ }
+ $('editor').replaceChildren(root);$('editor').className='';
+}
+function marketFields(root,key,obj={}){
+ root.append(field('STORE NAME',key+'.store_name',obj.store_name),field('PRICE IDR',key+'.price_idr',obj.price_idr,{type:'number'}),field('AFFILIATE URL',key+'.affiliate_url',obj.affiliate_url,{full:true}),field('PRODUCT URL',key+'.product_url',obj.product_url,{full:true}),field('STOCK STATUS',key+'.stock_status',obj.stock_status||'unknown',{options:['unknown','in_stock','out_of_stock','preorder']}));
+}
+function readForm(){
+ const next=clone(draft);
+ $('contentForm').querySelectorAll('[data-key]').forEach(el=>{
+  const key=el.dataset.key,val=el.value.trim(),type=el.dataset.type;
+  if(kind==='products'&&key.startsWith('gallery')){try{next.gallery=JSON.parse(val||'[]')}catch{throw new Error('Gallery JSON format is invalid')}return}
+  if(kind==='outfits'&&(key==='items'||key==='marketplaces')){try{next[key]=JSON.parse(val|| (key==='items'?'[]':'{}'))}catch{throw new Error(key+' JSON format is invalid')}return}
+  if(key.includes('.')){const [group,prop]=key.split('.');next.marketplaces[group]??={};next.marketplaces[group][prop]=type==='number'?(val===''?null:Number(val)):(val||null);return}
+  next[key]=type==='number'?(val===''?null:Number(val)):val;
+ });
+ if(kind==='products'&&(!next.code||!next.name))throw new Error('Product code and name are required.');
+ if(kind!=='products'&&(!next.id||!next.title))throw new Error('ID and title are required.');
+ return next;
+}
+function save(){
+ try{
+  const next=readForm();
+  if(isNew){if(collection().some(x=>(x.code||x.id)===(next.code||next.id)))throw new Error('This code or ID already exists.');collection().push(next);selected=collection().length-1}
+  else collection()[selected]=next;
+  draft=clone(next);isNew=false;updateCounts();renderList();renderEditor();setStatus('Changes are ready. Export the JSON file to publish them.');
+ }catch(e){setStatus(e.message)}
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(stores[kind],null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=FILES[kind];a.click();URL.revokeObjectURL(url);
+ setStatus(FILES[kind]+' exported. Upload it to the repository to publish.');
+}
+function importData(file){
+ const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!Array.isArray(obj[kind]))throw new Error('Expected '+kind+' array not found.');stores[kind]=obj;selected=-1;draft=null;isNew=false;updateCounts();renderList();$('editor').textContent='Select an entry to edit.';setStatus('Imported into this browser session. Export again to save a copy.')}catch(e){setStatus(e.message)}};reader.readAsText(file);
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;selected=-1;draft=null;isNew=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderList();$('editor').className='empty';$('editor').textContent='Pilih item atau tekan ADD NEW.';$('formTitle').textContent='Select an entry';$('saveActions').hidden=true;$('delete').disabled=true;setStatus('Editing '+LABELS[kind]+'.')}));
+$('add').addEventListener('click',newEntry);$('save').addEventListener('click',save);$('cancel').addEventListener('click',()=>{draft=null;isNew=false;selected=-1;renderList();$('editor').className='empty';$('editor').textContent='Pilih item atau tekan ADD NEW.';$('saveActions').hidden=true;$('formTitle').textContent='Select an entry';$('delete').disabled=true});
+$('delete').addEventListener('click',()=>{if(selected<0||!confirm('Delete this entry from the current data session?'))return;collection().splice(selected,1);selected=-1;draft=null;renderList();updateCounts();$('editor').className='empty';$('editor').textContent='Entry deleted in this browser session. Export JSON to keep the change.';$('saveActions').hidden=true;$('delete').disabled=true});
+$('export').addEventListener('click',exportData);$('import').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''});
+$('reload').addEventListener('click',()=>loadAll().catch(e=>setStatus(e.message)));
+loadAll().catch(e=>setStatus('Unable to load content: '+e.message));
+</script></body></html>
