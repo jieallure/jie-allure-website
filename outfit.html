@@ -50,52 +50,105 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
 <script>
 (async function(){
  const id=new URLSearchParams(location.search).get('look')||'look-01';
+ const labels={shopee:'SHOPEE',tokopedia:'TOKOPEDIA'};
+ const makeShopLink=(href,label,secondary=false)=>{
+  const link=document.createElement(href?'a':'span');
+  link.className='shop-link'+(secondary?' secondary':'');
+  link.textContent=href?'SHOP VIA '+label+' ↗':label+' · LINK PENDING';
+  if(href){link.href=href;link.target='_blank';link.rel='sponsored noopener noreferrer';}
+  else link.setAttribute('aria-disabled','true');
+  return link;
+ };
  try{
   const res=await fetch('./outfits.json',{cache:'no-store'});
-  if(!res.ok) throw new Error('Look data unavailable');
+  if(!res.ok)throw new Error('Look data unavailable');
   const data=await res.json();
   const look=(data.outfits||[]).find(x=>x.id===id);
-  if(!look) throw new Error('Look not found');
+  if(!look)throw new Error('Look not found');
   document.title=look.title+' — JIE ALLURE';
-  document.querySelector('.crumb').innerHTML='<a href="./index.html">HOME</a> / <a href="./index.html#catalog">CATALOG</a> / '+look.edition;
-  document.querySelector('.eyebrow').textContent=look.edition+' · '+(look.source||'JIE ALLURE EDIT');
-  document.querySelector('h1').textContent=look.title;
-  document.querySelector('.lede').textContent=look.edition+' · JIE ALLURE EDIT';
-  document.querySelector('.product-hero .description').textContent=look.description;
+  const crumb=document.querySelector('.crumb');
+  crumb.replaceChildren();
+  const home=document.createElement('a');home.href='./index.html';home.textContent='HOME';
+  const sep1=document.createTextNode(' / ');
+  const catalog=document.createElement('a');catalog.href='./index.html#catalog';catalog.textContent='CATALOG';
+  crumb.append(home,sep1,catalog,document.createTextNode(' / '+(look.edition||'LOOK')));
+  document.querySelector('.eyebrow').textContent=(look.edition||'JIE ALLURE EDIT')+' · '+(look.source||'JIE ALLURE EDIT');
+  document.querySelector('h1').textContent=look.title||'JIE ALLURE LOOK';
+  document.querySelector('.lede').textContent=look.tagline||look.edition||'JIE ALLURE EDIT';
+  document.querySelector('.product-hero .description').textContent=look.description||'A curated JIE ALLURE editorial look.';
   const hero=document.getElementById('heroImage');
-  if(look.editorial_image){hero.src=look.editorial_image;hero.alt=look.title+' — JIE ALLURE editorial';}
-  else {hero.removeAttribute('src');hero.alt='Editorial image pending for '+look.title;hero.style.display='none';}
+  const gallery=Array.isArray(look.editorial_gallery)?look.editorial_gallery.filter(x=>x&&x.src):[];
+  if(!gallery.length&&look.editorial_image)gallery.push({src:look.editorial_image,label:'EDITORIAL'});
   const thumbs=document.querySelector('.thumbs');
-  if(!look.editorial_image) thumbs.style.display='none';
-  const actions=document.getElementById('lookShopActions');
-  actions.replaceChildren();
-  const labels={shopee:'SHOPEE',tokopedia:'TOKOPEDIA'};
+  thumbs.replaceChildren();
+  if(gallery.length){
+   hero.src=gallery[0].src;
+   hero.alt=(look.title||'JIE ALLURE')+' — '+(gallery[0].label||'editorial image');
+   hero.style.display='block';
+   gallery.slice(0,4).forEach((item,index)=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='thumb'+(index===0?' active':'');
+    button.setAttribute('aria-label','View '+(item.label||'image '+(index+1)));
+    const image=document.createElement('img');image.src=item.src;image.alt=item.label||look.title||'JIE ALLURE';
+    image.loading='lazy';button.append(image);
+    button.addEventListener('click',()=>{
+     hero.src=item.src;hero.alt=(look.title||'JIE ALLURE')+' — '+(item.label||'editorial image');
+     thumbs.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));
+     button.classList.add('active');
+    });
+    thumbs.append(button);
+   });
+   thumbs.style.display=gallery.length>1?'grid':'none';
+  }else{
+   hero.removeAttribute('src');hero.alt='Editorial image pending for '+(look.title||'this look');
+   hero.style.display='none';thumbs.style.display='none';
+  }
+  const actions=document.getElementById('lookShopActions');actions.replaceChildren();
   let active=0;
   Object.entries(labels).forEach(([key,label])=>{
    const listing=look.marketplaces?.[key]||{};
-   const href=listing.affiliate_url;
-   const link=document.createElement(href?'a':'span');
-   link.className='shop-link'+(key==='tokopedia'?' secondary':'');
-   link.textContent=href?'SHOP VIA '+label+' ↗':label+' · LINK PENDING';
-   if(href){link.href=href;link.target='_blank';link.rel='sponsored noopener noreferrer';active++;}
-   else link.setAttribute('aria-disabled','true');
+   const link=makeShopLink(listing.affiliate_url||listing.product_url,label,key==='tokopedia');
+   if(listing.affiliate_url||listing.product_url)active++;
    actions.append(link);
   });
   document.getElementById('lookShopNote').textContent=active
-   ? 'Tautan affiliate tersedia untuk marketplace yang ditampilkan. Harga dan stok mengikuti halaman marketplace.'
-   : 'Tautan pembelian akan diaktifkan setelah listing asli dan link affiliate diverifikasi.';
+   ?'Tautan marketplace tersedia. Harga dan stok mengikuti halaman marketplace.'
+   :'Tautan pembelian akan aktif setelah listing asli dan link affiliate diverifikasi.';
   const grid=document.getElementById('lookItemsGrid');grid.replaceChildren();
   (look.items||[]).forEach((item,i)=>{
    const card=document.createElement('article');card.className='item';
+   if(item.image_url){
+    const visual=document.createElement('div');visual.className='item-image';
+    const image=document.createElement('img');image.src=item.image_url;image.alt=item.name||'JIE ALLURE product';image.loading='lazy';
+    visual.append(image);card.append(visual);
+   }
    const body=document.createElement('div');body.className='item-body';
-   const index=document.createElement('div');index.className='item-index';index.textContent='ITEM '+String(i+1).padStart(2,'0')+' · '+(item.category||'FASHION');
-   const name=document.createElement('h3');name.textContent=item.name;
+   const index=document.createElement('div');index.className='item-index';
+   index.textContent='ITEM '+String(i+1).padStart(2,'0')+' · '+(item.category||'FASHION');
+   const name=document.createElement('h3');name.textContent=item.name||'Product details pending';
    const desc=document.createElement('p');desc.className='item-desc';desc.textContent=item.details||'Product details pending verification.';
-   const price=document.createElement('div');price.className='item-price';price.textContent=item.price_idr?'Rp '+Number(item.price_idr).toLocaleString('id-ID'):'Harga menunggu verifikasi';
-   const status=document.createElement('div');status.className='pending';status.textContent=item.status==='verified'?'PRODUK TERVERIFIKASI':'LISTING ASLI MENUNGGU VERIFIKASI';
-   body.append(index,name,desc,price,status);card.append(body);grid.append(card);
+   const price=document.createElement('div');price.className='item-price';
+   price.textContent=typeof item.price_idr==='number'?'Rp '+item.price_idr.toLocaleString('id-ID'):'Harga menunggu verifikasi';
+   const status=document.createElement('div');status.className='pending';
+   status.textContent=item.status==='verified'?'PRODUK TERVERIFIKASI':'LISTING ASLI MENUNGGU VERIFIKASI';
+   body.append(index,name,desc,price,status);
+   const itemLinks=document.createElement('div');itemLinks.className='shop-actions';
+   let itemLinkCount=0;
+   Object.entries(labels).forEach(([key,label])=>{
+    const listing=item.marketplaces?.[key]||{};
+    const href=listing.affiliate_url||listing.product_url||(key==='shopee'?item.affiliate_url:null)||(key==='tokopedia'?item.product_url:null);
+    if(href){itemLinks.append(makeShopLink(href,label,key==='tokopedia'));itemLinkCount++;}
+   });
+   if(itemLinkCount)body.append(itemLinks);
+   card.append(body);grid.append(card);
   });
- }catch(e){console.error(e);document.getElementById('lookShopNote').textContent='Data Look belum dapat dimuat. Silakan muat ulang halaman.';}
+  if(!(look.items||[]).length){
+   const empty=document.createElement('p');empty.textContent='Product details will be added soon.';grid.append(empty);
+  }
+ }catch(error){
+  console.error(error);
+  document.getElementById('lookShopNote').textContent='Data Look belum dapat dimuat. Silakan muat ulang halaman.';
+ }
 })();
 </script><script>document.querySelectorAll(".thumb[data-image]").forEach(button=>button.addEventListener("click",()=>{const hero=document.getElementById("heroImage");hero.src=button.dataset.image;hero.alt=button.dataset.alt;document.querySelectorAll(".thumb").forEach(item=>item.classList.remove("active"));button.classList.add("active")}));</script>
 </body></html>
