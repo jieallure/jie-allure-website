@@ -32,6 +32,18 @@ h2{font:25px 'Playfair Display',serif;font-weight:400;margin:8px 0}
 footer{background:var(--espresso);color:var(--ivory);padding:28px 7%;display:flex;justify-content:space-between;gap:15px;font-size:8px;letter-spacing:2px}
 @media(max-width:800px){main{padding:40px 5% 65px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}.intro{display:block}.intro p{margin-top:18px}}
 @media(max-width:520px){header{height:70px;padding:0 5%}.brand{font-size:21px}nav{gap:12px;font-size:8px}.grid{grid-template-columns:1fr 1fr}h2{font-size:19px}.desc{font-size:9px}}
+
+@media(max-width:520px){
+  .intro h1{font-size:clamp(39px,11vw,52px);line-height:1.04}
+  .intro p{font-size:11px;line-height:1.85}
+  .note{font-size:10px;line-height:1.85;padding:13px 14px}
+  .grid{gap:25px 12px}
+  .photo{aspect-ratio:4/5}
+  h2{font-size:18px;line-height:1.2}
+  .desc{font-size:10px;line-height:1.7}
+  .roles span{font-size:8px;padding:6px 7px}
+}
+
 </style></head>
 <body>
 <div class="announce">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
@@ -63,6 +75,19 @@ footer{background:var(--espresso);color:var(--ivory);padding:28px 7%;display:fle
    const status=document.createElement('span');status.className='status';status.textContent='VISUAL REFERENCE · IMAGE REGISTERED';
    info.append(code,title,desc,roles,status);card.append(photo,info);grid.append(card);
   });
- }catch(error){const message=document.createElement('p');message.textContent='Katalog belum dapat dimuat. Silakan coba lagi.';grid.append(message);console.error(error)}
+ }catch(error){
+  const wrap=document.createElement('div');
+  wrap.style.cssText='grid-column:1/-1;text-align:center;padding:35px 15px;color:#817468;font-size:12px;line-height:1.8';
+  const message=document.createElement('p');
+  message.textContent='Footwear library belum dapat dimuat. Periksa koneksi, lalu coba lagi.';
+  const retry=document.createElement('button');
+  retry.type='button';
+  retry.textContent='COBA LAGI';
+  retry.style.cssText='margin-top:14px;padding:11px 18px;border:1px solid #493326;background:transparent;color:#241812;font:10px DM Sans,sans-serif;letter-spacing:1.5px;cursor:pointer';
+  retry.addEventListener('click',()=>location.reload());
+  wrap.append(message,retry);
+  grid.append(wrap);
+  console.error('JIE ALLURE footwear library loading failed:',error);
+ }
 })();
 </script></body></html>
