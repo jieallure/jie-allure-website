@@ -1298,6 +1298,16 @@ function getProductStatus(product) {
   return product.status === 'verified' ? 'CURATED & VERIFIED' : 'UNDER REVIEW';
 }
 
+function safeMarketplaceUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  try {
+    const url = new URL(value, window.location.href);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
 // Product images and galleries are managed in products.json.
 let activeGalleryImages=[];
 let activeGalleryIndex=0;
@@ -1461,18 +1471,19 @@ function openProduct(product) {
   marketplaceLinks.replaceChildren();
   Object.entries(marketplaceLabels).forEach(([key,label])=>{
     const listing=product.marketplaces?.[key] || {};
-    if (!listing.affiliate_url && !listing.product_url) return;
-    const link=document.createElement(listing.affiliate_url || listing.product_url ? 'a' : 'div');
-    link.className='marketplace-link ' + (listing.affiliate_url || listing.product_url ? 'available' : 'unavailable');
-    if (link.tagName === 'A') {
-      link.href=listing.affiliate_url || listing.product_url;
-      link.target='_blank';
-      link.rel='noopener noreferrer sponsored';
-    }
+    const affiliateUrl=safeMarketplaceUrl(listing.affiliate_url);
+    const productUrl=safeMarketplaceUrl(listing.product_url);
+    const destination=affiliateUrl || productUrl;
+    if (!destination) return;
+    const link=document.createElement('a');
+    link.className='marketplace-link available';
+    link.href=destination;
+    link.target='_blank';
+    link.rel='noopener noreferrer sponsored';
     const name=document.createElement('span');
     name.textContent=label;
     const status=document.createElement('small');
-    status.textContent=listing.affiliate_url ? 'SHOP VIA AFFILIATE ↗' : listing.product_url ? 'PRODUCT LINK ↗' : 'LINK BELUM DIVERIFIKASI';
+    status.textContent=affiliateUrl ? 'SHOP VIA AFFILIATE ↗' : 'PRODUCT LINK ↗';
     link.append(name,status);
     marketplaceLinks.append(link);
   });
