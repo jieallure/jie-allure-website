@@ -57,14 +57,14 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 function setStatus(s){$('status').textContent=s}
 function setDbState(s){$('dbState').textContent=s}
 function toDbRow(k,x){
- if(k==='products')return {id:x.code,code:x.code,name:x.name,brand:x.brand||null,category:x.category||null,category_label:x.category_label||null,price_idr:x.price_idr??null,status:x.status||'verification_pending',image_url:x.image_url||null,description:x.description||null,gallery:x.gallery||[],marketplaces:x.marketplaces||{},verification_notes:x.verification_notes||null,is_published:false};
- if(k==='looks')return {id:x.id,edition:x.edition||null,title:x.title,source:x.source||null,publication_status:x.publication_status||'visual_pending',image_url:x.image_url||null,detail_url:x.detail_url||null,description:x.description||null,is_published:false};
- return {id:x.id,edition:x.edition||null,title:x.title,source:x.source||null,editorial_image:x.editorial_image||null,image_status:x.image_status||'visual_pending',description:x.description||null,items:x.items||[],marketplaces:x.marketplaces||{},is_published:false};
+ if(k==='products')return {id:x.code,code:x.code,name:x.name,brand:x.brand||null,category:x.category||null,category_label:x.category_label||null,price_idr:x.price_idr??null,status:x.status||'verification_pending',image_url:x.image_url||null,description:x.description||null,gallery:x.gallery||[],marketplaces:x.marketplaces||{},verification_notes:x.verification_notes||null,is_published:x.is_published===true};
+ if(k==='looks')return {id:x.id,edition:x.edition||null,title:x.title,source:x.source||null,publication_status:x.publication_status||'visual_pending',image_url:x.image_url||null,detail_url:x.detail_url||null,description:x.description||null,is_published:x.is_published===true};
+ return {id:x.id,edition:x.edition||null,title:x.title,source:x.source||null,editorial_image:x.editorial_image||null,image_status:x.image_status||'visual_pending',description:x.description||null,items:x.items||[],marketplaces:x.marketplaces||{},is_published:x.is_published===true};
 }
 function fromDbRow(k,r){
- if(k==='products')return {code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,sizes:[],image_url:r.image_url,status:r.status||'verification_pending',last_verified:null,verification_notes:r.verification_notes||'',selection_criteria:[],marketplaces:r.marketplaces||{},gallery:r.gallery||[]};
- if(k==='looks')return {id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,image_url:r.image_url,publication_status:r.publication_status,detail_url:r.detail_url};
- return {id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,editorial_image:r.editorial_image,image_status:r.image_status,items:r.items||[],marketplaces:r.marketplaces||{}};
+ if(k==='products')return {code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,sizes:[],image_url:r.image_url,status:r.status||'verification_pending',last_verified:null,verification_notes:r.verification_notes||'',selection_criteria:[],marketplaces:r.marketplaces||{},gallery:r.gallery||[],is_published:r.is_published===true};
+ if(k==='looks')return {id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,image_url:r.image_url,publication_status:r.publication_status,detail_url:r.detail_url,is_published:r.is_published===true};
+ return {id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,editorial_image:r.editorial_image,image_status:r.image_status,items:r.items||[],marketplaces:r.marketplaces||{},is_published:r.is_published===true};
 }
 async function refreshAuth(){
  const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;
@@ -74,7 +74,7 @@ async function refreshAuth(){
   $('dbHelp').textContent='Login aktif. User ID: '+currentUser.id+'. Jika belum terdaftar sebagai admin, jalankan SQL INSERT yang akan saya tampilkan setelah pemeriksaan akses.';
   const {data:admin,error}=await sb.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();
   if(error){dbReady=false;setDbState('Login berhasil, tetapi akses admin belum aktif.');$('dbHelp').textContent='Salin User ID ini lalu jalankan di Supabase SQL Editor: INSERT INTO public.admin_users (user_id) VALUES (\''+currentUser.id+'\') ON CONFLICT DO NOTHING; Setelah itu tekan LOAD DATABASE.';return}
-  if(!admin){dbReady=false;setDbState('Akun belum terdaftar sebagai admin.');return}
+  if(!admin){dbReady=false;setDbState('Akun belum terdaftar sebagai admin.');$('dbHelp').textContent='Login berhasil. Untuk mengaktifkan akun admin ini, salin dan jalankan SQL berikut di Supabase SQL Editor: INSERT INTO public.admin_users (user_id) VALUES (\''+currentUser.id+'\') ON CONFLICT DO NOTHING; Setelah berhasil, tekan LOAD DATABASE.';return}
   dbReady=true;setDbState('Terhubung sebagai admin.');$('dbHelp').textContent='Database aktif. Perubahan yang disimpan dari Studio akan dikirim ke Supabase.';
  }else{dbReady=false;$('dbLogout').hidden=true;$('dbReload').hidden=true;setDbState('Belum login.');}
 }
