@@ -30,7 +30,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;fle
 <body>
 <header><div class="brand">JIE ALLURE<small>STUDIO · CONTENT MANAGER</small></div><a href="./index.html">VIEW WEBSITE ↗</a></header>
 <main>
-<div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">RELOAD DATA</button><button class="btn secondary" id="exportAll">EXPORT ALL JSON</button></div></div>
+<div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">DISCARD LOCAL & RELOAD</button><button class="btn secondary" id="exportAll">EXPORT ALL JSON</button></div></div>
 <div class="notice"><b>Catatan penyimpanan:</b> halaman ini bekerja di browser dan mengekspor file JSON. GitHub Pages tidak dapat menyimpan perubahan langsung ke repositori tanpa backend yang aman. Setelah mengedit, unduh JSON lalu unggah melalui GitHub. Jangan masukkan token atau password GitHub di halaman ini.</div>
 <div class="stats"><div class="stat"><b id="countProducts">—</b><span>PRODUCTS</span></div><div class="stat"><b id="countLooks">—</b><span>LOOKBOOK</span></div><div class="stat"><b id="countOutfits">—</b><span>OUTFITS</span></div></div>
 <div class="tabs"><button class="tab active" data-kind="products">PRODUCTS</button><button class="tab" data-kind="looks">LOOKBOOK</button><button class="tab" data-kind="outfits">OUTFITS</button></div>
@@ -40,10 +40,13 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;fle
 <script>
 const FILES={products:'products.json',looks:'looks.json',outfits:'outfits.json'};
 const LABELS={products:'Products',looks:'Lookbook',outfits:'Outfits'};
+const LOCAL_KEY="jieallure-studio-local-v1";
 let stores={},kind='products',selected=-1,draft=null,isNew=false;
 const $=id=>document.getElementById(id);
 const clone=x=>JSON.parse(JSON.stringify(x));
 function setStatus(s){$('status').textContent=s}
+function saveLocalDraft(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify({saved_at:new Date().toISOString(),stores}));setStatus('Saved in this browser. Export JSON to publish changes to the website.')}catch(e){setStatus('Browser storage unavailable. Export JSON to keep your changes.')}}
+function restoreLocalDraft(){try{const raw=localStorage.getItem(LOCAL_KEY);if(!raw)return false;const backup=JSON.parse(raw);if(!backup.stores?.products?.products||!backup.stores?.looks?.looks||!backup.stores?.outfits?.outfits)return false;if(!confirm('A local Studio draft from '+new Date(backup.saved_at).toLocaleString()+' was found. Restore it? Choose Cancel to load the published repository data.'))return false;stores=backup.stores;return true}catch{return false}}
 async function loadAll(){
  setStatus('Loading content data…');
  for(const [k,file] of Object.entries(FILES)){
@@ -51,7 +54,7 @@ async function loadAll(){
   if(!res.ok)throw new Error(file+' could not be loaded');
   stores[k]=await res.json();
  }
- updateCounts();renderList();setStatus('Content data loaded.');
+ const restored=restoreLocalDraft();updateCounts();renderList();setStatus(restored?'Local draft restored. Export JSON to publish it.':'Published repository data loaded.');
 }
 function collection(){return stores[kind][kind]}
 function entryName(x){return x.name||x.title||x.internal_name||x.code||x.id||'Untitled'}
@@ -141,7 +144,7 @@ function save(){
   const next=readForm();
   if(isNew){if(collection().some(x=>(x.code||x.id)===(next.code||next.id)))throw new Error('This code or ID already exists.');collection().push(next);selected=collection().length-1}
   else collection()[selected]=next;
-  draft=clone(next);isNew=false;updateCounts();renderList();renderEditor();setStatus('Changes are ready. Export the JSON file to publish them.');
+  draft=clone(next);isNew=false;updateCounts();renderList();renderEditor();saveLocalDraft();
  }catch(e){setStatus(e.message)}
 }
 function downloadJson(data,filename){
@@ -151,12 +154,12 @@ function downloadJson(data,filename){
 function exportData(){downloadJson(stores[kind],FILES[kind]);setStatus(FILES[kind]+' exported. Upload it to the repository to publish.');}
 function exportAll(){for(const [key,file] of Object.entries(FILES))downloadJson(stores[key],file);setStatus('All three JSON files exported. Upload each file to the repository to publish.');}
 function importData(file){
- const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!Array.isArray(obj[kind]))throw new Error('Expected '+kind+' array not found.');stores[kind]=obj;selected=-1;draft=null;isNew=false;updateCounts();renderList();$('editor').textContent='Select an entry to edit.';setStatus('Imported into this browser session. Export again to save a copy.')}catch(e){setStatus(e.message)}};reader.readAsText(file);
+ const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!Array.isArray(obj[kind]))throw new Error('Expected '+kind+' array not found.');stores[kind]=obj;selected=-1;draft=null;isNew=false;updateCounts();renderList();$('editor').textContent='Select an entry to edit.';saveLocalDraft()}catch(e){setStatus(e.message)}};reader.readAsText(file);
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;selected=-1;draft=null;isNew=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderList();$('editor').className='empty';$('editor').textContent='Pilih item atau tekan ADD NEW.';$('formTitle').textContent='Select an entry';$('saveActions').hidden=true;$('delete').disabled=true;setStatus('Editing '+LABELS[kind]+'.')}));
 $('add').addEventListener('click',newEntry);$('save').addEventListener('click',save);$('cancel').addEventListener('click',()=>{draft=null;isNew=false;selected=-1;renderList();$('editor').className='empty';$('editor').textContent='Pilih item atau tekan ADD NEW.';$('saveActions').hidden=true;$('formTitle').textContent='Select an entry';$('delete').disabled=true});
-$('delete').addEventListener('click',()=>{if(selected<0||!confirm('Delete this entry from the current data session?'))return;collection().splice(selected,1);selected=-1;draft=null;renderList();updateCounts();$('editor').className='empty';$('editor').textContent='Entry deleted in this browser session. Export JSON to keep the change.';$('saveActions').hidden=true;$('delete').disabled=true});
+$('delete').addEventListener('click',()=>{if(selected<0||!confirm('Delete this entry from the current data session?'))return;collection().splice(selected,1);selected=-1;draft=null;renderList();updateCounts();saveLocalDraft();$('editor').className='empty';$('editor').textContent='Entry deleted in this browser draft. Export JSON to publish it.';$('saveActions').hidden=true;$('delete').disabled=true});
 $('export').addEventListener('click',exportData);$('exportAll').addEventListener('click',exportAll);$('import').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''});
-$('reload').addEventListener('click',()=>loadAll().catch(e=>setStatus(e.message)));
+$('reload').addEventListener('click',()=>{if(!confirm('Discard the saved local draft and reload published repository data?'))return;localStorage.removeItem(LOCAL_KEY);loadAll().catch(e=>setStatus(e.message))});
 loadAll().catch(e=>setStatus('Unable to load content: '+e.message));
 </script></body></html>
