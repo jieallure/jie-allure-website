@@ -984,6 +984,41 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
  .gallery-arrow{width:30px;height:30px}
 }
 
+
+/* MOBILE CATEGORY NAV — single-row horizontal swipe with clearer tap targets */
+@media(max-width:600px){
+  .catalog .filters{
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:10px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    width:100%;
+    padding:2px 1px 12px;
+    margin:0 0 18px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    scroll-snap-type:x proximity;
+  }
+  .catalog .filters::-webkit-scrollbar{display:none}
+  .catalog .filter-btn{
+    flex:0 0 auto;
+    white-space:nowrap;
+    min-height:42px;
+    padding:11px 15px;
+    font-size:10px;
+    letter-spacing:1.25px;
+    scroll-snap-align:start;
+  }
+  .catalog .search-box{
+    flex:0 0 100%;
+    width:100%;
+    margin:4px 0 0;
+    order:2;
+  }
+}
+
 /* MOBILE TYPOGRAPHY REFINEMENT — balanced editorial hierarchy */
 @media(max-width:600px){
   .catalog .section-heading{margin-bottom:24px}
