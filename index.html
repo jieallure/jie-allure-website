@@ -1063,6 +1063,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
   .catalog .section-heading h2{font-size:clamp(38px,4.2vw,52px)}
 }
 
+
+/* CATALOG EMPTY STATE — distinguish pending category assets from failed search */
+.catalog-empty-state{
+  grid-column:1/-1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:150px;
+  padding:26px 16px;
+  text-align:center;
+}
+.catalog-empty-state .no-results{
+  max-width:440px;
+  padding:14px 10px;
+  line-height:1.8;
+}
+.catalog-empty-state .filter-btn{
+  margin-top:4px;
+}
+@media(max-width:600px){
+  .catalog-empty-state{min-height:130px;padding:20px 12px}
+  .catalog-empty-state .no-results{font-size:12px}
+  .catalog-empty-state .filter-btn{font-size:9px;min-height:40px}
+}
+
 </style>
 </head>
 
@@ -1309,7 +1336,7 @@ function productCard(product) {
   info.className = 'product-info';
   const brand = document.createElement('span');
   brand.className = 'product-brand';
-  brand.textContent = product.brand;
+  brand.textContent = product.brand || 'JIE ALLURE SELECTION';
   const heading = document.createElement('h3');
   heading.textContent = product.name;
   const desc = document.createElement('p');
@@ -1342,10 +1369,32 @@ function renderCatalog() {
     return categoryMatch && searchMatch;
   });
   if (!matches.length) {
+    const emptyWrap = document.createElement('div');
+    emptyWrap.className = 'catalog-empty-state';
     const empty = document.createElement('p');
     empty.className = 'no-results';
-    empty.textContent = 'No curated pieces match this search yet.';
-    productGrid.append(empty);
+    const categoryName = filters.length
+      ? (document.querySelector('.filter-btn.active')?.textContent.trim() || 'collection')
+      : 'collection';
+    empty.textContent = term
+      ? 'No pieces match “' + searchInput.value.trim() + '”. Try another keyword.'
+      : filter !== 'all'
+        ? 'The ' + categoryName.toLowerCase() + ' edit is being prepared. Editorial product images will appear here soon.'
+        : 'New curated pieces are being prepared. Please revisit the archive soon.';
+    emptyWrap.append(empty);
+    if (filter !== 'all' || term) {
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'filter-btn';
+      reset.textContent = 'VIEW ALL ITEMS';
+      reset.addEventListener('click', () => {
+        filters.forEach(item => item.classList.toggle('active', item.dataset.filter === 'all'));
+        searchInput.value = '';
+        renderCatalog();
+      });
+      emptyWrap.append(reset);
+    }
+    productGrid.append(emptyWrap);
     return;
   }
   matches.forEach(product => productGrid.append(productCard(product)));
