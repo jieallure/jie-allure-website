@@ -102,7 +102,7 @@ async function removeEntry(k,item){
 $('sendMagic').addEventListener('click',async()=>{
  const email=$('adminEmail').value.trim();if(!email){setDbState('Masukkan email admin terlebih dahulu.');return}
  setDbState('Mengirim tautan login…');
- const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});
+ const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:'https://jieallure.github.io/jie-allure-website/studio.html'}});
  setDbState(error?'Gagal mengirim: '+error.message:'Tautan login dikirim. Buka email dan ikuti tautannya, lalu kembali ke Studio.');
 });
 $('dbReload').addEventListener('click',async()=>{try{await loadDatabase()}catch(e){setDbState('Gagal memuat database: '+e.message)}});
