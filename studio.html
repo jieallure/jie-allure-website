@@ -33,7 +33,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;fle
 <div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">DISCARD LOCAL & RELOAD</button><button class="btn secondary" id="exportAll">EXPORT ALL JSON</button></div></div>
 <div class="notice" id="dbPanel">
 <b>Supabase database</b><div id="dbState" style="margin:8px 0">Memeriksa koneksi…</div>
-<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
+<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn" id="dbSync" hidden>SYNC INITIAL CATALOG</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
 <div class="help" id="dbHelp" style="margin-top:8px">Masuk dengan email admin. Setelah login pertama, ID akun akan ditampilkan untuk didaftarkan ke tabel admin_users melalui SQL Editor. Jangan pernah memasukkan secret/service_role key.</div>
 </div>
 <div class="stats"><div class="stat"><b id="countProducts">—</b><span>PRODUCTS</span></div><div class="stat"><b id="countLooks">—</b><span>LOOKBOOK</span></div><div class="stat"><b id="countOutfits">—</b><span>OUTFITS</span></div></div>
@@ -70,7 +70,7 @@ async function refreshAuth(){
  const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;
  if(currentUser){
   $('dbLogout').hidden=false;
-  $('dbReload').hidden=false;
+  $('dbReload').hidden=false;$('dbSync').hidden=false;
   $('dbHelp').textContent='Login aktif. User ID: '+currentUser.id+'. Jika belum terdaftar sebagai admin, jalankan SQL INSERT yang akan saya tampilkan setelah pemeriksaan akses.';
   const {data:admin,error}=await sb.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();
   if(error){dbReady=false;setDbState('Login berhasil, tetapi akses admin belum aktif.');$('dbHelp').textContent='Salin User ID ini lalu jalankan di Supabase SQL Editor: INSERT INTO public.admin_users (user_id) VALUES (\''+currentUser.id+'\') ON CONFLICT DO NOTHING; Setelah itu tekan LOAD DATABASE.';return}
@@ -106,6 +106,22 @@ $('sendMagic').addEventListener('click',async()=>{
  setDbState(error?'Gagal mengirim: '+error.message:'Tautan login dikirim. Buka email dan ikuti tautannya, lalu kembali ke Studio.');
 });
 $('dbReload').addEventListener('click',async()=>{try{await loadDatabase()}catch(e){setDbState('Gagal memuat database: '+e.message)}});
+$('dbSync').addEventListener('click',async()=>{
+ if(!dbReady){setDbState('Login sebagai admin terlebih dahulu.');return}
+ const counts=Object.fromEntries(Object.keys(DB_TABLES).map(k=>[k,stores[k][k].length]));
+ const total=Object.values(counts).reduce((a,b)=>a+b,0);
+ if(!confirm('Kirim katalog awal dari file website ke Supabase?\n\nProducts: '+counts.products+'\nLookbook: '+counts.looks+'\nOutfits: '+counts.outfits+'\n\nData dengan ID yang sama akan diperbarui. Data lain di database tidak dihapus.'))return;
+ const button=$('dbSync');button.disabled=true;setDbState('Menyinkronkan '+total+' entri katalog…');
+ try{
+  for(const k of Object.keys(DB_TABLES)){
+   for(const item of stores[k][k]) await persistEntry(k,item);
+  }
+  setDbState('Sinkronisasi selesai · '+counts.products+' produk, '+counts.looks+' Lookbook, '+counts.outfits+' Outfits.');
+  setStatus('Initial catalog sync completed. Data awal sudah dikirim ke Supabase.');
+ }catch(e){setDbState('Sinkronisasi terhenti: '+e.message+' · Tekan SYNC INITIAL CATALOG lagi untuk melanjutkan.');}
+ finally{button.disabled=false;}
+});
+
 $('dbLogout').addEventListener('click',async()=>{await sb.auth.signOut();await refreshAuth();setStatus('Signed out.')});
 sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAuth(),0)});
 
