@@ -201,6 +201,7 @@ function marketFields(root,key,obj={}){
 }
 function readForm(){
  const next=clone(draft);
+ if(kind==='products'||kind==='outfits')next.marketplaces=next.marketplaces&&typeof next.marketplaces==='object'&&!Array.isArray(next.marketplaces)?next.marketplaces:{};
  $('contentForm').querySelectorAll('[data-key]').forEach(el=>{
   const key=el.dataset.key,val=el.value.trim(),type=el.dataset.type;
   if(kind==='products'&&key.startsWith('gallery')){try{next.gallery=JSON.parse(val||'[]')}catch{throw new Error('Gallery JSON format is invalid')}return}
