@@ -99,7 +99,8 @@
         "MAROON",
         "WHITE"
       ],
-      "fulfillment_note": "Pre-order; dikirim dalam 7 hari (sesuai screenshot listing)."
+      "fulfillment_note": "Pre-order; dikirim dalam 7 hari (sesuai screenshot listing).",
+      "is_published": true
     },
     {
       "code": "JA-001-P",
@@ -154,7 +155,8 @@
           "checked_at": null
         }
       },
-      "gallery": []
+      "gallery": [],
+      "is_published": true
     },
     {
       "code": "JA-002-T",
@@ -938,7 +940,8 @@
         "BROWN",
         "BEIGE"
       ],
-      "fulfillment_note": "Estimasi pengiriman 11–12 Desember; bebas pengembalian (sesuai screenshot)."
+      "fulfillment_note": "Estimasi pengiriman 11–12 Desember; bebas pengembalian (sesuai screenshot).",
+      "is_published": true
     },
     {
       "code": "JA-016-B",
@@ -1177,7 +1180,8 @@
         38,
         39,
         40
-      ]
+      ],
+      "is_published": true
     }
   ]
 }
