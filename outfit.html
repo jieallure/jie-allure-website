@@ -63,8 +63,8 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
   const res=await fetch('./outfits.json',{cache:'no-store'});
   if(!res.ok)throw new Error('Look data unavailable');
   const data=await res.json();
-  const look=(data.outfits||[]).find(x=>x.id===id);
-  if(!look)throw new Error('Look not found');
+  const look=(data.outfits||[]).find(x=>x.id===id && x.is_published===true);
+  if(!look)throw new Error('Look not found or not published yet.');
   document.title=look.title+' — JIE ALLURE';
   const crumb=document.querySelector('.crumb');
   crumb.replaceChildren();
