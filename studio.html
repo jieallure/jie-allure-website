@@ -271,7 +271,7 @@ async function save(){
  try{
   const next=readForm();
   if(kind==='products'&&next.is_published){
-   const hasAffiliateLink=Object.values(next.marketplaces||{}).some(m=>/^https?:\\/\\//i.test(m?.affiliate_url||''));
+   const hasAffiliateLink=Object.values(next.marketplaces||{}).some(m=>/^https?:\/\//i.test(m?.affiliate_url||''));
    if(!next.image_url||!next.price_idr||!hasAffiliateLink)throw new Error('A product needs a main image, a price, and at least one valid affiliate URL before it can be published.');
   }
   // Persist first: if Supabase rejects the write, keep the editor and local collection unchanged.
