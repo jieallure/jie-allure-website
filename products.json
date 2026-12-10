@@ -44,16 +44,17 @@
           "product_url": null,
           "affiliate_url": "https://s.shopee.co.id/1BOUL7m6c0",
           "price_idr": 208390,
-          "commission_rate": null,
+          "commission_rate": 7.5,
           "store_rating": null,
           "stock_status": "pre_order",
           "checked_at": null,
-          "commission_note": "Screenshot Shopee Affiliate menampilkan label Komisi XTRA 7,5%; total komisi belum diverifikasi.",
+          "commission_note": "Screenshot Shopee Affiliate: Komisi XTRA 7,5%; harga yang tampil Rp229.000. Harga voucher pada listing publik dapat berbeda dan berubah.",
           "product_rating": 5,
           "review_count": 37,
           "sold_count": 179,
           "price_note": "Harga voucher Rp208.390; harga pembanding Rp229.000.",
-          "fulfillment_note": "Pre-order; dikirim dalam 7 hari."
+          "fulfillment_note": "Pre-order; dikirim dalam 7 hari.",
+          "affiliate_evidence_price_idr": 229000
         },
         "tiktok_shop": {
           "store_name": null,
@@ -129,10 +130,12 @@
           "product_url": null,
           "affiliate_url": "https://s.shopee.co.id/9fN2SbT905",
           "price_idr": 101184,
-          "commission_rate": null,
+          "commission_rate": 11.5,
           "store_rating": 4.7,
           "stock_status": "unknown",
-          "checked_at": null
+          "checked_at": null,
+          "affiliate_evidence_price_idr": 109000,
+          "commission_note": "Screenshot Shopee Affiliate: Komisi XTRA 11,5%; harga yang tampil Rp109.000. Harga promo pada listing publik dapat berbeda dan berubah."
         },
         "tiktok_shop": {
           "store_name": null,
@@ -887,7 +890,7 @@
           "product_url": null,
           "affiliate_url": "https://s.shopee.co.id/50bCxKTGt5",
           "price_idr": 271078,
-          "commission_rate": null,
+          "commission_rate": 6.5,
           "store_rating": null,
           "stock_status": "unknown",
           "checked_at": null,
@@ -895,7 +898,9 @@
           "review_count": 10500,
           "sold_count_label": "10RB+",
           "fulfillment_note": "Estimasi pengiriman 11–12 Desember; bebas pengembalian (sesuai screenshot).",
-          "price_note": "Harga voucher Rp271.078; voucher diskon Rp83.261."
+          "price_note": "Harga voucher Rp271.078; voucher diskon Rp83.261.",
+          "affiliate_evidence_price_idr": 411900,
+          "commission_note": "Screenshot Shopee Affiliate: Komisi XTRA 6,5%; harga yang tampil Rp411.900. Harga voucher pada listing publik dapat berbeda dan berubah."
         },
         "tiktok_shop": {
           "store_name": null,
