@@ -45,7 +45,8 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;fle
 <script>
 const SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const supabaseAvailable=!!window.supabase?.createClient;
+const sb=supabaseAvailable?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
 let currentUser=null,dbReady=false;
 const DB_TABLES={products:'products',looks:'looks',outfits:'outfits'};
 const FILES={products:'products.json',looks:'looks.json',outfits:'outfits.json'};
@@ -68,6 +69,7 @@ function fromDbRow(k,r){
  return {id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,editorial_image:r.editorial_image,image_status:r.image_status,items:r.items||[],marketplaces:r.marketplaces||{},is_published:r.is_published===true};
 }
 async function refreshAuth(){
+ if(!sb){dbReady=false;currentUser=null;setDbState('Library Supabase tidak termuat.');$('dbHelp').textContent='Browser tidak berhasil memuat Supabase JS dari CDN. Coba buka Studio melalui Chrome dan nonaktifkan pemblokir konten untuk situs ini.';return}
  setDbState('Memeriksa sesi Supabase…');
  let sessionResult;
  try{sessionResult=await withTimeout(sb.auth.getSession(),'Supabase session check');}
@@ -105,6 +107,7 @@ async function removeEntry(k,item){
  if(error)throw error;
 }
 $('sendMagic').addEventListener('click',async()=>{
+ if(!sb){setDbState('Tidak dapat login: library Supabase tidak termuat.');return}
  const email=$('adminEmail').value.trim();if(!email){setDbState('Masukkan email admin terlebih dahulu.');return}
  const button=$('sendMagic');button.disabled=true;setDbState('Mengirim tautan login…');
  try{
@@ -130,7 +133,7 @@ $('dbSync').addEventListener('click',async()=>{
 });
 
 $('dbLogout').addEventListener('click',async()=>{await sb.auth.signOut();await refreshAuth();setStatus('Signed out.')});
-sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAuth(),0)});
+if(sb)sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAuth(),0)});
 
 function saveLocalDraft(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify({saved_at:new Date().toISOString(),stores}));setStatus('Saved in this browser. Export JSON to publish changes to the website.')}catch(e){setStatus('Browser storage unavailable. Export JSON to keep your changes.')}}
 function restoreLocalDraft(){try{const raw=localStorage.getItem(LOCAL_KEY);if(!raw)return false;const backup=JSON.parse(raw);if(!backup.stores?.products?.products||!backup.stores?.looks?.looks||!backup.stores?.outfits?.outfits)return false;if(!confirm('A local Studio draft from '+new Date(backup.saved_at).toLocaleString()+' was found. Restore it? Choose Cancel to load the published repository data.'))return false;stores=backup.stores;return true}catch{return false}}
@@ -297,6 +300,6 @@ $('reload').addEventListener('click',()=>{if(!confirm('Discard the saved local d
 // Start catalogue loading and Supabase authentication checks independently.
 // A failed or slow catalogue request must never leave the database status stuck at its initial message.
 loadAll().catch(e=>{setStatus('Unable to load content: '+e.message);if(!stores.products)setDbState('Katalog gagal dimuat: '+e.message)});
-if(!window.supabase?.createClient){setDbState('Supabase client library did not load.');$('dbHelp').textContent='Library Supabase dari CDN tidak tersedia. Muat ulang halaman atau coba browser/jaringan lain.';}
+if(!sb){setDbState('Library Supabase tidak termuat.');$('dbHelp').textContent='Browser tidak berhasil memuat Supabase JS dari CDN. Coba buka Studio melalui Chrome dan nonaktifkan pemblokir konten untuk situs ini.';}
 else{refreshAuth().catch(e=>{dbReady=false;setDbState('Pemeriksaan Supabase gagal: '+e.message);$('dbHelp').textContent='Koneksi Supabase gagal diperiksa. Muat ulang halaman dan kirim pesan error ini jika berulang.'})}
 </script></body></html>
