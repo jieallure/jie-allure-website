@@ -29,7 +29,6 @@
           "product_url": null,
           "affiliate_url": null,
           "price_idr": null,
-          "commission_rate": null,
           "stock_status": "unknown",
           "checked_at": null
         },
@@ -38,7 +37,6 @@
           "product_url": null,
           "affiliate_url": null,
           "price_idr": null,
-          "commission_rate": null,
           "stock_status": "unknown",
           "checked_at": null
         }
