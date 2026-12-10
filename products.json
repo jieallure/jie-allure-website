@@ -148,7 +148,12 @@
           "checked_at": null
         }
       },
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "./assets/grey-baggy-jeans.webp",
+          "label": "PRODUCT VIEW"
+        }
+      ],
       "is_published": true
     },
     {
@@ -1111,7 +1116,12 @@
           "checked_at": null
         }
       },
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "./assets/sk153-loafer-main.webp",
+          "label": "BLACK"
+        }
+      ],
       "product_rating": 4.9,
       "review_count": 8,
       "sold_count_label": "30 terjual",
