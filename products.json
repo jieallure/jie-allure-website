@@ -1104,17 +1104,17 @@
     },
     {
       "code": "JA-019-S",
-      "name": "Glossy Platform Loafers SK-153",
+      "name": "Findal Glossy Platform Loafers SK-153",
       "brand": "FINLYNFASHION",
       "category": "shoes",
       "category_label": "SHOES",
-      "description": "Sepatu loafer platform hitam model penny loafer dengan upper glossy, jahitan kontras putih, dan sol tebal bergerigi. Listing menyebut tinggi platform 7 cm.",
-      "price_idr": 149744,
+      "description": "Sepatu loafers platform glossy model SK-153 dari FINLYNFASHION, tinggi platform 7 cm. Listing menampilkan pilihan warna hitam dan putih serta ukuran 36–40.",
+      "price_idr": 142104,
       "sizes": [],
       "image_url": "./assets/sk153-loafer-main.webp",
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Link Shopee Affiliate diberikan pengguna. Screenshot listing menunjukkan FINLYNFASHION, Mall | ORI, judul Findal Sepatu Loafers Platform Hitam Glossy 7cm SK-153, harga voucher Rp149.744, dan 28 terjual. Deskripsi teks pengguna menyebut PU leather matte, tetapi foto dan judul listing tampak glossy; material perlu dikonfirmasi pada deskripsi/varian toko. Harga voucher dapat berubah. Pengguna kemudian mengoreksi dan mengirim tautan https://s.shopee.co.id/3g5pMBm8sX sebagai link affiliate sepatu; tautan ini diprioritaskan menggantikan tautan sebelumnya.",
+      "verification_notes": "Screenshot listing Shopee terbaru dari pengguna menampilkan judul “FINLYNFASHION Findal Sepatu Loafers Platform Hitam Glossy 7cm Kerja Kondangan SK-153”, harga voucher Rp142.104, diskon 7% (hemat Rp10.696), 30 terjual, rating 4,9 dari 8 penilaian, pilihan warna hitam/putih dalam beberapa model, ukuran yang terlihat 36–40, estimasi pengiriman 12–13 Desember dan bebas pengembalian. Stok tiap varian dan komisi affiliate belum terlihat/terverifikasi. Status tetap verification_pending.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
@@ -1128,11 +1128,16 @@
           "store_name": "FINLYNFASHION",
           "product_url": null,
           "affiliate_url": "https://s.shopee.co.id/3g5pMBm8sX",
-          "price_idr": 149744,
+          "price_idr": 142104,
           "commission_rate": null,
           "store_rating": null,
           "stock_status": "unknown",
-          "checked_at": null
+          "checked_at": null,
+          "product_rating": 4.9,
+          "review_count": 8,
+          "sold_count_label": "30 terjual",
+          "fulfillment_note": "Estimasi pengiriman 12–13 Desember; bebas pengembalian (sesuai screenshot).",
+          "price_note": "Harga voucher Rp142.104; diskon 7% (hemat Rp10.696)."
         },
         "tiktok_shop": {
           "store_name": null,
@@ -1155,7 +1160,24 @@
           "checked_at": null
         }
       },
-      "gallery": []
+      "gallery": [],
+      "product_rating": 4.9,
+      "review_count": 8,
+      "sold_count_label": "30 terjual",
+      "available_colors": [
+        "BLACK",
+        "WHITE",
+        "BLACK GLOSSY",
+        "BLACK LOAFER",
+        "WHITE PLATFORM"
+      ],
+      "available_sizes": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
     }
   ]
 }
