@@ -1117,12 +1117,12 @@
       "category": "shoes",
       "category_label": "SHOES",
       "description": "Sepatu loafers platform glossy model SK-153 dari FINLYNFASHION, tinggi platform 7 cm. Listing menampilkan pilihan warna hitam dan putih serta ukuran 36–40.",
-      "price_idr": 142104,
+      "price_idr": 155800,
       "sizes": [],
       "image_url": "./assets/sk153-loafer-main.webp",
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Screenshot listing Shopee terbaru dari pengguna menampilkan judul “FINLYNFASHION Findal Sepatu Loafers Platform Hitam Glossy 7cm Kerja Kondangan SK-153”, harga voucher Rp142.104, diskon 7% (hemat Rp10.696), 30 terjual, rating 4,9 dari 8 penilaian, pilihan warna hitam/putih dalam beberapa model, ukuran yang terlihat 36–40, estimasi pengiriman 12–13 Desember dan bebas pengembalian. Stok tiap varian dan komisi affiliate belum terlihat/terverifikasi. Status tetap verification_pending.",
+      "verification_notes": "Screenshot Shopee Affiliate terbaru dari pengguna menampilkan judul “FINLYNFASHION Findal Sepatu Loafers Platform Hitam Glossy 7cm Kerja Kondangan SK-153”, harga Rp155.800, Komisi XTRA 10,5%, rating 4,9, 30 terjual, 21 kali dipromosikan, 5 variasi warna/model, dan rentang ukuran 35–41. Data harga dan komisi adalah bukti pada saat screenshot; harga/komisi/stok dapat berubah. Status tetap verification_pending sampai tautan affiliate dan ketersediaan varian diperiksa kembali.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
@@ -1136,8 +1136,8 @@
           "store_name": "FINLYNFASHION",
           "product_url": null,
           "affiliate_url": "https://s.shopee.co.id/3g5pMBm8sX",
-          "price_idr": 142104,
-          "commission_rate": null,
+          "price_idr": 155800,
+          "commission_rate": 10.5,
           "store_rating": null,
           "stock_status": "unknown",
           "checked_at": null,
@@ -1145,7 +1145,18 @@
           "review_count": 8,
           "sold_count_label": "30 terjual",
           "fulfillment_note": "Estimasi pengiriman 12–13 Desember; bebas pengembalian (sesuai screenshot).",
-          "price_note": "Harga voucher Rp142.104; diskon 7% (hemat Rp10.696)."
+          "price_note": "Harga yang tampil pada screenshot affiliate Rp155.800.",
+          "affiliate_evidence_price_idr": 155800,
+          "commission_note": "Screenshot Shopee Affiliate terbaru menampilkan Komisi XTRA 10,5%.",
+          "available_sizes": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
         },
         "tiktok_shop": {
           "store_name": null,
@@ -1180,11 +1191,13 @@
         "WHITE PLATFORM"
       ],
       "available_sizes": [
+        35,
         36,
         37,
         38,
         39,
-        40
+        40,
+        41
       ],
       "is_published": true
     }
