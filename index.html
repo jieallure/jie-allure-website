@@ -1289,7 +1289,8 @@ const PUBLIC_SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
 const publicSupabase=window.supabase?.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY);
 async function readPublishedRows(table){
  if(!publicSupabase) throw new Error('Supabase client unavailable');
- const {data,error}=await publicSupabase.from(table).select('*').eq('is_published',true);
+ const query=publicSupabase.from(table).select('*').eq('is_published',true);
+ const {data,error}=table==='products'?await query.eq('status','verified'):table==='looks'?await query.eq('publication_status','ready'):await query;
  if(error) throw error;
  return data||[];
 }
@@ -1534,7 +1535,7 @@ async function loadLookbook() {
       const response=await fetch('./looks.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Lookbook data could not be loaded');
       const data=await response.json();
-      looks=data.looks||[];
+      looks=(data.looks||[]).filter(look => look && look.is_published===true && look.publication_status==='ready');
     }
     grid.replaceChildren();
     looks.filter(look => look.image_url && look.publication_status === 'ready').forEach(look => {
@@ -1598,7 +1599,7 @@ async function loadCatalog() {
       const response=await fetch('./products.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Catalog data could not be loaded');
       const data=await response.json();
-      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && typeof product.image_url === 'string' && product.image_url.trim()):[];
+      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && product.is_published===true && product.status==='verified' && typeof product.image_url === 'string' && product.image_url.trim()):[];
     }
     catalogProducts=products;
     catalogStatus.textContent=catalogProducts.length
