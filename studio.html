@@ -33,7 +33,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;fle
 <div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">DISCARD LOCAL & RELOAD</button><button class="btn secondary" id="exportAll">EXPORT ALL JSON</button></div></div>
 <div class="notice" id="dbPanel">
 <b>Supabase database</b><div id="dbState" style="margin:8px 0">Memeriksa koneksi…</div>
-<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn" id="dbSync" hidden>SYNC INITIAL CATALOG</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
+<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn" id="dbSync" hidden>SYNC INITIAL CATALOG</button><button class="btn secondary" id="dbRestore" hidden>RESTORE MISSING METADATA</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
 <div class="help" id="dbHelp" style="margin-top:8px">Masuk dengan email admin. Setelah login pertama, ID akun akan ditampilkan untuk didaftarkan ke tabel admin_users melalui SQL Editor. Jangan pernah memasukkan secret/service_role key.</div>
 </div>
 <div class="stats"><div class="stat"><b id="countProducts">—</b><span>PRODUCTS</span></div><div class="stat"><b id="countLooks">—</b><span>LOOKBOOK</span></div><div class="stat"><b id="countOutfits">—</b><span>OUTFITS</span></div></div>
@@ -83,7 +83,7 @@ async function refreshAuth(){
  const {data:{session}}=sessionResult;currentUser=session?.user||null;
  if(currentUser){
   $('dbLogout').hidden=false;
-  $('dbReload').hidden=false;$('dbSync').hidden=false;
+  $('dbReload').hidden=false;$('dbSync').hidden=false;$('dbRestore').hidden=false;
   $('dbHelp').textContent='Login aktif. User ID: '+currentUser.id+'. Jika belum terdaftar sebagai admin, jalankan SQL INSERT yang akan saya tampilkan setelah pemeriksaan akses.';
   const {data:admin,error}=await sb.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();
   if(error){dbReady=false;setDbState('Login berhasil, tetapi akses admin belum aktif.');$('dbHelp').textContent='Salin User ID ini lalu jalankan di Supabase SQL Editor: INSERT INTO public.admin_users (user_id) VALUES (\''+currentUser.id+'\') ON CONFLICT DO NOTHING; Setelah itu tekan LOAD DATABASE.';return}
@@ -122,6 +122,38 @@ $('sendMagic').addEventListener('click',async()=>{
  }catch(e){setDbState('Gagal mengirim: '+e.message)}finally{button.disabled=false}
 });
 $('dbReload').addEventListener('click',async()=>{try{await loadDatabase()}catch(e){setDbState('Gagal memuat database: '+e.message)}});
+$('dbRestore').addEventListener('click',async()=>{
+ if(!dbReady){setDbState('Login sebagai admin terlebih dahulu.');return}
+ const button=$('dbRestore');
+ if(!confirm('Pulihkan metadata yang kosong dari katalog products.json? Harga utama, marketplace, tautan affiliate, status verifikasi, gambar utama, dan catatan verifikasi yang sudah ada TIDAK akan ditimpa.'))return;
+ button.disabled=true;setDbState('Memeriksa metadata katalog…');
+ try{
+  const response=await fetch('./products.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('products.json tidak dapat dimuat.');
+  const source=await response.json();
+  const sourceByCode=new Map((source.products||[]).map(item=>[item.code,item]));
+  const fillable=['description','sizes','gallery','selection_criteria','last_verified','available_colors','available_sizes','list_price_idr','product_rating','review_count','sold_count','sold_count_label','fulfillment_note'];
+  let updated=0,unchanged=0;
+  for(const current of stores.products.products){
+   const original=sourceByCode.get(current.code);
+   if(!original){unchanged++;continue}
+   const next=clone(current);let changed=false;
+   for(const key of fillable){
+    const value=next[key];
+    const missing=value==null||value===''||(Array.isArray(value)&&value.length===0);
+    const sourceValue=original[key];
+    const sourceHasValue=sourceValue!=null&&sourceValue!==''&&!(Array.isArray(sourceValue)&&sourceValue.length===0);
+    if(missing&&sourceHasValue){next[key]=clone(sourceValue);changed=true}
+   }
+   if(changed){await persistEntry('products',next);const index=stores.products.products.findIndex(item=>item.code===next.code);if(index>=0)stores.products.products[index]=next;updated++}
+   else unchanged++;
+  }
+  updateCounts();renderList();saveLocalDraft();
+  setDbState('Pemulihan metadata selesai · '+updated+' produk diperbarui; '+unchanged+' tidak berubah.');
+  setStatus('Metadata kosong dipulihkan dari katalog. Harga, marketplace, status, gambar utama, dan catatan yang sudah ada tetap dipertahankan.');
+ }catch(e){setDbState('Pemulihan metadata gagal: '+e.message)}
+ finally{button.disabled=false}
+});
 $('dbSync').addEventListener('click',async()=>{
  if(!dbReady){setDbState('Login sebagai admin terlebih dahulu.');return}
  const counts=Object.fromEntries(Object.keys(DB_TABLES).map(k=>[k,stores[k][k].length]));
