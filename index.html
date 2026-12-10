@@ -1290,7 +1290,7 @@ const publicSupabase=window.supabase?.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SU
 async function readPublishedRows(table){
  if(!publicSupabase) throw new Error('Supabase client unavailable');
  const query=publicSupabase.from(table).select('*').eq('is_published',true);
- const {data,error}=table==='products'?await query.eq('status','verified'):table==='looks'?await query.eq('publication_status','ready'):await query;
+ const {data,error}=table==='looks'?await query.eq('publication_status','ready'):await query;
  if(error) throw error;
  return data||[];
 }
@@ -1480,7 +1480,12 @@ function openProduct(product) {
     modalMeta.append(row);
   });
   marketplaceLinks.replaceChildren();
-  Object.entries(marketplaceLabels).forEach(([key,label])=>{
+  if(product.status !== 'verified') {
+    const notice=document.createElement('p');
+    notice.className='marketplace-pending-note';
+    notice.textContent='Produk sedang diperiksa. Tautan pembelian akan diaktifkan setelah harga, varian, stok, dan tautan affiliate diverifikasi.';
+    marketplaceLinks.append(notice);
+  } else Object.entries(marketplaceLabels).forEach(([key,label])=>{
     const listing=product.marketplaces?.[key] || {};
     const affiliateUrl=safeMarketplaceUrl(listing.affiliate_url);
     const productUrl=safeMarketplaceUrl(listing.product_url);
@@ -1599,7 +1604,7 @@ async function loadCatalog() {
       const response=await fetch('./products.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Catalog data could not be loaded');
       const data=await response.json();
-      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && product.is_published===true && product.status==='verified' && typeof product.image_url === 'string' && product.image_url.trim()):[];
+      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && product.is_published===true && typeof product.image_url === 'string' && product.image_url.trim()):[];
     }
     catalogProducts=products;
     catalogStatus.textContent=catalogProducts.length
