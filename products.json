@@ -24,12 +24,12 @@
       "category": "outerwear",
       "category_label": "OUTERWEAR",
       "description": "Jaket burgundy bergaya Korean military dengan kerah tinggi, resleting metal depan, kancing dekoratif statement, panel jahitan horizontal, dan detail manset.",
-      "price_idr": 229000,
+      "price_idr": 208390,
       "sizes": [],
       "image_url": "./assets/calla-zip-jacket-burgundy-final.jpg",
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Listing Shopee dan tautan affiliate diterima dari pengguna. Screenshot affiliate menampilkan harga Rp229.000 dan Komisi XTRA 7,5% (belum dipastikan sebagai total komisi). Stok, varian, dan nilai komisi aktual tetap perlu diperiksa sebelum status verified.",
+      "verification_notes": "Screenshot Shopee terbaru dari pengguna menampilkan judul “SORINBYHER Calla Zip Jacket | Atasan Wanita Lengan Panjang Zipper Statement Button Korean Style”, harga voucher Rp208.390 (diskon 9%, hemat Rp20.610; harga pembanding Rp229.000), 179 terjual, rating produk 5 dari 37 penilaian, dan opsi warna hitam, maroon, putih. Listing menampilkan Pre-Order dengan estimasi dikirim dalam 7 hari. Harga voucher dan estimasi pengiriman dapat berubah. Stok/ukuran tiap varian dan komisi affiliate belum terlihat/terverifikasi; status tetap verification_pending.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
@@ -43,12 +43,17 @@
           "store_name": "SORINBYHER",
           "product_url": null,
           "affiliate_url": "https://s.shopee.co.id/1BOUL7m6c0",
-          "price_idr": 229000,
+          "price_idr": 208390,
           "commission_rate": null,
           "store_rating": null,
-          "stock_status": "unknown",
+          "stock_status": "pre_order",
           "checked_at": null,
-          "commission_note": "Screenshot Shopee Affiliate menampilkan label Komisi XTRA 7,5%; total komisi belum diverifikasi."
+          "commission_note": "Screenshot Shopee Affiliate menampilkan label Komisi XTRA 7,5%; total komisi belum diverifikasi.",
+          "product_rating": 5,
+          "review_count": 37,
+          "sold_count": 179,
+          "price_note": "Harga voucher Rp208.390; harga pembanding Rp229.000.",
+          "fulfillment_note": "Pre-order; dikirim dalam 7 hari."
         },
         "tiktok_shop": {
           "store_name": null,
@@ -84,7 +89,17 @@
           "src": "./assets/calla-zip-jacket-white-final.jpg",
           "label": "WHITE"
         }
-      ]
+      ],
+      "list_price_idr": 229000,
+      "product_rating": 5,
+      "review_count": 37,
+      "sold_count": 179,
+      "available_colors": [
+        "BLACK",
+        "MAROON",
+        "WHITE"
+      ],
+      "fulfillment_note": "Pre-order; dikirim dalam 7 hari (sesuai screenshot listing)."
     },
     {
       "code": "JA-001-P",
