@@ -224,10 +224,16 @@ function readForm(){
 async function save(){
  try{
   const next=readForm();
-  if(isNew){if(collection().some(x=>(x.code||x.id)===(next.code||next.id)))throw new Error('This code or ID already exists.');collection().push(next);selected=collection().length-1}
+  if(kind==='products'&&next.is_published){
+   const hasAffiliateLink=Object.values(next.marketplaces||{}).some(m=>/^https?:\\/\\//i.test(m?.affiliate_url||''));
+   if(!next.image_url||!next.price_idr||!hasAffiliateLink)throw new Error('A product needs a main image, a price, and at least one valid affiliate URL before it can be published.');
+  }
+  // Persist first: if Supabase rejects the write, keep the editor and local collection unchanged.
+  if(dbReady)await persistEntry(kind,next);
+  if(isNew){collection().push(next);selected=collection().length-1;}
   else collection()[selected]=next;
   draft=clone(next);isNew=false;updateCounts();renderList();renderEditor();saveLocalDraft();
-  if(dbReady){await persistEntry(kind,next);setStatus('Saved to Supabase successfully.');}
+  if(dbReady)setStatus('Saved to Supabase successfully.');
   else setStatus('Saved as local draft only. Login as an authorized admin to sync to Supabase.');
  }catch(e){setStatus('Save failed: '+e.message)}
 }
