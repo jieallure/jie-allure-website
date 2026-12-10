@@ -1283,6 +1283,15 @@ const marketplaceLinks = document.getElementById('marketplaceLinks');
 let catalogProducts = [];
 let activeProduct = null;
 
+const PUBLIC_SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
+const PUBLIC_SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
+const publicSupabase=window.supabase?.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY);
+async function readPublishedRows(table){
+ if(!publicSupabase) throw new Error('Supabase client unavailable');
+ const {data,error}=await publicSupabase.from(table).select('*').eq('is_published',true);
+ if(error) throw error;
+ return data||[];
+}
 const marketplaceLabels = {
   shopee: 'Shopee Indonesia',
   tiktok_shop: 'TikTok Shop Indonesia',
@@ -1513,52 +1522,51 @@ async function loadLookbook() {
   const grid = document.getElementById('lookbookGrid');
   if (!grid) return;
   try {
-    const response = await fetch('./looks.json', {cache:'no-store'});
-    if (!response.ok) throw new Error('Lookbook data could not be loaded');
-    const data = await response.json();
+    let looks=[];
+    try {
+      const rows=await readPublishedRows('looks');
+      looks=rows.map(r=>({id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,image_url:r.image_url,publication_status:r.publication_status,detail_url:r.detail_url}));
+    } catch(dbError) {
+      console.warn('Supabase Lookbook unavailable; using published JSON fallback.',dbError);
+    }
+    if(!looks.length){
+      const response=await fetch('./looks.json',{cache:'no-store'});
+      if(!response.ok) throw new Error('Lookbook data could not be loaded');
+      const data=await response.json();
+      looks=data.looks||[];
+    }
     grid.replaceChildren();
-    (data.looks || []).filter(look => look.image_url && look.publication_status === 'ready').forEach(look => {
+    looks.filter(look => look.image_url && look.publication_status === 'ready').forEach(look => {
       const card = document.createElement('article');
       card.className = 'look-card';
       const visual = document.createElement('div');
       visual.className = 'look-visual';
-      if (look.image_url) {
-        const image = document.createElement('img');
-        image.src = look.image_url;
-        image.alt = look.title + ' — JIE ALLURE editorial look';
-        image.loading = 'lazy';
-        image.addEventListener('error', () => {
-          const fallback = document.createElement('div');
-          fallback.className = 'look-placeholder';
-          const code = document.createElement('strong');
-          code.textContent = look.edition || 'JIE ALLURE';
-          const note = document.createElement('small');
-          note.textContent = 'EDITORIAL IMAGE BEING UPDATED';
-          fallback.append(code,note);
-          visual.replaceChildren(fallback);
-        }, {once:true});
-        visual.append(image);
-      } else {
-        const placeholder = document.createElement('div');
-        placeholder.className = 'look-placeholder';
+      const image = document.createElement('img');
+      image.src = look.image_url;
+      image.alt = look.title + ' — JIE ALLURE editorial look';
+      image.loading = 'lazy';
+      image.addEventListener('error', () => {
+        const fallback = document.createElement('div');
+        fallback.className = 'look-placeholder';
         const code = document.createElement('strong');
-        code.textContent = look.edition;
+        code.textContent = look.edition || 'JIE ALLURE';
         const note = document.createElement('small');
-        note.textContent = 'EDITORIAL IMAGE TO BE ADDED';
-        placeholder.append(code,note);
-        visual.append(placeholder);
-      }
+        note.textContent = 'EDITORIAL IMAGE BEING UPDATED';
+        fallback.append(code,note);
+        visual.replaceChildren(fallback);
+      }, {once:true});
+      visual.append(image);
       const caption = document.createElement('div');
       caption.className = 'look-caption';
       const number = document.createElement('small');
-      number.textContent = look.edition + ' · ' + look.source;
+      number.textContent = (look.edition||'') + ' · ' + (look.source||'JIE ALLURE');
       const title = document.createElement('h3');
-      title.textContent = look.title;
+      title.textContent = look.title||'Untitled look';
       const description = document.createElement('p');
-      description.textContent = look.description;
+      description.textContent = look.description||'';
       const status = document.createElement('span');
       status.className = 'look-status';
-      status.textContent = look.publication_status === 'ready' ? 'EDITORIAL LOOK' : 'VISUAL ASSET PENDING';
+      status.textContent = 'EDITORIAL LOOK';
       caption.append(number,title,description,status);
       const detailLink = document.createElement('a');
       detailLink.className = 'look-status';
@@ -1576,12 +1584,24 @@ async function loadLookbook() {
 
 async function loadCatalog() {
   try {
-    const response=await fetch('./products.json',{cache:'no-store'});
-    if(!response.ok) throw new Error('Catalog data could not be loaded');
-    const data=await response.json();
-    catalogProducts=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && typeof product.image_url === 'string' && product.image_url.trim()):[];
+    let products=[];
+    let source='JSON';
+    try {
+      const rows=await readPublishedRows('products');
+      products=rows.map(r=>({code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:r.image_url,description:r.description,gallery:r.gallery||[],marketplaces:r.marketplaces||{},sizes:[]}));
+      if(products.length) source='SUPABASE';
+    } catch(dbError) {
+      console.warn('Supabase catalog unavailable; using published JSON fallback.',dbError);
+    }
+    if(!products.length){
+      const response=await fetch('./products.json',{cache:'no-store'});
+      if(!response.ok) throw new Error('Catalog data could not be loaded');
+      const data=await response.json();
+      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && typeof product.image_url === 'string' && product.image_url.trim()):[];
+    }
+    catalogProducts=products;
     catalogStatus.textContent=catalogProducts.length
-      ? catalogProducts.length + ' curated candidates · Shopee, TikTok Shop & Tokopedia · marketplace verification in progress'
+      ? catalogProducts.length + ' curated selections · ' + (source==='SUPABASE'?'LIVE DATABASE':'CURRENT CATALOG') + ' · marketplace verification in progress'
       : 'New curated selections are being prepared.';
     renderCatalog();
   } catch(error) {
