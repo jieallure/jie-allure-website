@@ -56,6 +56,7 @@ const $=id=>document.getElementById(id);
 const clone=x=>JSON.parse(JSON.stringify(x));
 function setStatus(s){$('status').textContent=s}
 function setDbState(s){$('dbState').textContent=s}
+function withTimeout(promise,label,ms=12000){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out after '+Math.round(ms/1000)+' seconds. Check connection and reload.')),ms))])}
 function toDbRow(k,x){
  if(k==='products')return {id:x.code,code:x.code,name:x.name,brand:x.brand||null,category:x.category||null,category_label:x.category_label||null,price_idr:x.price_idr??null,status:x.status||'verification_pending',image_url:x.image_url||null,description:x.description||null,gallery:x.gallery||[],marketplaces:x.marketplaces||{},verification_notes:x.verification_notes||null,is_published:x.is_published===true};
  if(k==='looks')return {id:x.id,edition:x.edition||null,title:x.title,source:x.source||null,publication_status:x.publication_status||'visual_pending',image_url:x.image_url||null,detail_url:x.detail_url||null,description:x.description||null,is_published:x.is_published===true};
@@ -67,7 +68,11 @@ function fromDbRow(k,r){
  return {id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,editorial_image:r.editorial_image,image_status:r.image_status,items:r.items||[],marketplaces:r.marketplaces||{},is_published:r.is_published===true};
 }
 async function refreshAuth(){
- const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;
+ setDbState('Memeriksa sesi Supabase…');
+ let sessionResult;
+ try{sessionResult=await withTimeout(sb.auth.getSession(),'Supabase session check');}
+ catch(e){dbReady=false;currentUser=null;setDbState('Koneksi Supabase belum terverifikasi: '+e.message);$('dbHelp').textContent='Pemeriksaan sesi tidak selesai. Pastikan koneksi internet aktif, lalu muat ulang halaman. Jika berulang, kirim teks error ini.';return}
+ const {data:{session}}=sessionResult;currentUser=session?.user||null;
  if(currentUser){
   $('dbLogout').hidden=false;
   $('dbReload').hidden=false;$('dbSync').hidden=false;
@@ -101,9 +106,11 @@ async function removeEntry(k,item){
 }
 $('sendMagic').addEventListener('click',async()=>{
  const email=$('adminEmail').value.trim();if(!email){setDbState('Masukkan email admin terlebih dahulu.');return}
- setDbState('Mengirim tautan login…');
- const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:'https://jieallure.github.io/jie-allure-website/studio.html'}});
- setDbState(error?'Gagal mengirim: '+error.message:'Tautan login dikirim. Buka email dan ikuti tautannya, lalu kembali ke Studio.');
+ const button=$('sendMagic');button.disabled=true;setDbState('Mengirim tautan login…');
+ try{
+  const {error}=await withTimeout(sb.auth.signInWithOtp({email,options:{emailRedirectTo:'https://jieallure.github.io/jie-allure-website/studio.html'}}),'Magic Link request',15000);
+  setDbState(error?'Gagal mengirim: '+error.message:'Tautan login dikirim. Buka email dan ikuti tautannya, lalu kembali ke Studio.');
+ }catch(e){setDbState('Gagal mengirim: '+e.message)}finally{button.disabled=false}
 });
 $('dbReload').addEventListener('click',async()=>{try{await loadDatabase()}catch(e){setDbState('Gagal memuat database: '+e.message)}});
 $('dbSync').addEventListener('click',async()=>{
@@ -287,5 +294,9 @@ $('add').addEventListener('click',newEntry);$('save').addEventListener('click',s
 $('delete').addEventListener('click',async()=>{if(selected<0||!confirm('Delete this entry from the current data session?'))return;const target=clone(collection()[selected]);try{await removeEntry(kind,target);collection().splice(selected,1);selected=-1;draft=null;renderList();updateCounts();saveLocalDraft();$('editor').className='empty';$('editor').textContent='Entry deleted.';$('saveActions').hidden=true;$('delete').disabled=true;setStatus(dbReady?'Deleted from Supabase.':'Deleted from local draft only.')}catch(e){setStatus('Delete failed: '+e.message)}});
 $('export').addEventListener('click',exportData);$('exportAll').addEventListener('click',exportAll);$('import').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''});
 $('reload').addEventListener('click',()=>{if(!confirm('Discard the saved local draft and reload published repository data?'))return;localStorage.removeItem(LOCAL_KEY);loadAll().catch(e=>setStatus(e.message))});
-loadAll().then(refreshAuth).catch(e=>setStatus('Unable to load content: '+e.message));
+// Start catalogue loading and Supabase authentication checks independently.
+// A failed or slow catalogue request must never leave the database status stuck at its initial message.
+loadAll().catch(e=>{setStatus('Unable to load content: '+e.message);if(!stores.products)setDbState('Katalog gagal dimuat: '+e.message)});
+if(!window.supabase?.createClient){setDbState('Supabase client library did not load.');$('dbHelp').textContent='Library Supabase dari CDN tidak tersedia. Muat ulang halaman atau coba browser/jaringan lain.';}
+else{refreshAuth().catch(e=>{dbReady=false;setDbState('Pemeriksaan Supabase gagal: '+e.message);$('dbHelp').textContent='Koneksi Supabase gagal diperiksa. Muat ulang halaman dan kirim pesan error ini jika berulang.'})}
 </script></body></html>
