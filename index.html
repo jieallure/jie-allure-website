@@ -1595,7 +1595,7 @@ async function loadCatalog() {
     let source='JSON';
     try {
       const rows=await readPublishedRows('products');
-      products=rows.map(r=>({code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:r.image_url,description:r.description,gallery:r.gallery||[],marketplaces:r.marketplaces||{},sizes:[]}));
+      products=rows.filter(r=>r.is_published===true && typeof r.image_url==='string' && r.image_url.trim()).map(r=>({code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:r.image_url,description:r.description,gallery:r.gallery||[],marketplaces:r.marketplaces||{},sizes:r.sizes||[]}));
       if(products.length) source='SUPABASE';
     } catch(dbError) {
       console.warn('Supabase catalog unavailable; using published JSON fallback.',dbError);
