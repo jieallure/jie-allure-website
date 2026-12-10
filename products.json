@@ -860,17 +860,17 @@
     },
     {
       "code": "JA-015-B",
-      "name": "Black Chain-Handle Shoulder Bag Set",
+      "name": "Ashley Gaudi 2-in-1 Tote Bag",
       "brand": "HUSEN",
       "category": "bags",
       "category_label": "BAGS",
-      "description": "Tas shoulder hitam dengan dua tali bahu, detail rantai metal silver, bukaan atas, dan pouch kecil serasi yang terlihat pada foto produk.",
-      "price_idr": null,
+      "description": "Tote bag wanita 2-in-1 model Ashley Gaudi dari HUSEN, dilengkapi pouch gratis; dapat digunakan sebagai tote bag maupun shoulder bag.",
+      "price_idr": 271078,
       "sizes": [],
       "image_url": "./assets/ashley-tote-black.webp",
       "status": "verification_pending",
       "last_verified": null,
-      "verification_notes": "Foto produk diberikan pengguna dan tautan Shopee Affiliate diterima. Visual menunjukkan tas shoulder hitam dengan detail rantai metal silver serta pouch kecil serasi; nama listing resmi, harga, varian, stok, dan komisi belum diverifikasi.",
+      "verification_notes": "Screenshot listing Shopee terbaru dari pengguna menampilkan judul “[FREE POUCH] HUSEN Totebag Wanita Ashley Gaudi 2in1 Tas Wanita Tas Selempang Shoulder Bag Tas Kerja Pouch”, harga voucher Rp271.078, voucher diskon Rp83.261, 10RB+ terjual, rating 4,9 dari sekitar 10,5RB penilaian, serta varian warna hitam, cokelat, dan beige. Estimasi pengiriman 11–12 Desember dan bebas pengembalian terlihat pada listing. Komisi affiliate dan stok tiap varian belum terlihat/terverifikasi; harga dan estimasi pengiriman dapat berubah. Status tetap verification_pending.",
       "selection_criteria": [
         "visual_quality",
         "competitive_price",
@@ -884,11 +884,16 @@
           "store_name": "HUSEN",
           "product_url": null,
           "affiliate_url": "https://s.shopee.co.id/50bCxKTGt5",
-          "price_idr": null,
+          "price_idr": 271078,
           "commission_rate": null,
           "store_rating": null,
           "stock_status": "unknown",
-          "checked_at": null
+          "checked_at": null,
+          "product_rating": 4.9,
+          "review_count": 10500,
+          "sold_count_label": "10RB+",
+          "fulfillment_note": "Estimasi pengiriman 11–12 Desember; bebas pengembalian (sesuai screenshot).",
+          "price_note": "Harga voucher Rp271.078; voucher diskon Rp83.261."
         },
         "tiktok_shop": {
           "store_name": null,
@@ -924,7 +929,16 @@
           "src": "./assets/ashley-tote-brown.webp",
           "label": "BROWN"
         }
-      ]
+      ],
+      "product_rating": 4.9,
+      "review_count": 10500,
+      "sold_count_label": "10RB+",
+      "available_colors": [
+        "BLACK",
+        "BROWN",
+        "BEIGE"
+      ],
+      "fulfillment_note": "Estimasi pengiriman 11–12 Desember; bebas pengembalian (sesuai screenshot)."
     },
     {
       "code": "JA-016-B",
