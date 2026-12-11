@@ -234,21 +234,28 @@ function renderEditor(){
  }else{
   root.append(section('OUTFIT DETAILS'),field('LOOK ID (must match Lookbook)','id',draft.id),field('EDITION','edition',draft.edition),field('TITLE','title',draft.title),field('SOURCE','source',draft.source),field('EDITORIAL IMAGE PATH','editorial_image',draft.editorial_image,{full:true}),field('IMAGE STATUS','image_status',draft.image_status),field('PUBLISH ON WEBSITE','is_published',draft.is_published?'yes':'no',{options:['no','yes'],help:'Publishing an outfit is separate from publishing its Lookbook entry.'}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('ITEMS JSON','items',JSON.stringify(draft.items||[],null,2),{full:true,multiline:true,help:'Keep each outfit item as a JSON object; only use confirmed marketplace links.'}),field('MARKETPLACES JSON','marketplaces',JSON.stringify(draft.marketplaces||{},null,2),{full:true,multiline:true}));
  }
- // FINAL FORM SANITIZER — keep marketplace controls after core product information.
- if(kind==='products'){
-  const groups=[...root.querySelectorAll('.marketplace-group')];
-  groups.forEach(group=>root.append(group));
-  // Remove accidental duplicate/debug placeholders rendered as literal "undefined".
-  root.querySelectorAll('*').forEach(node=>{
-   if(node.children.length===0 && node.textContent.trim().toLowerCase()==='undefined')node.remove();
-  });
-  // Marketplace headings are rendered by marketFields(); remove their duplicate outer labels.
-  root.querySelectorAll('.section-label').forEach(node=>{
-   const t=node.textContent.trim().toUpperCase();
-   if(['SHOPEE','TIKTOK SHOP','TOKOPEDIA'].includes(t))node.remove();
-  });
- }
- $('editor').replaceChildren(root);$('editor').className='';
+ // Marketplace editor layout: core product fields first, then full-width marketplace groups.
+  if(kind==='products'){
+   const groups=[...root.querySelectorAll('.marketplace-group')];
+   groups.forEach(group=>{
+    group.style.gridColumn='1 / -1';
+    group.style.display='grid';
+    group.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+    group.style.gap='12px';
+    group.style.width='100%';
+    const heading=group.querySelector('.section-label');
+    if(heading)heading.style.gridColumn='1 / -1';
+    root.append(group);
+   });
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   const stray=[];
+   while(walker.nextNode())if(walker.currentNode.nodeValue.trim()==='undefined')stray.push(walker.currentNode);
+   stray.forEach(node=>node.remove());
+   root.querySelectorAll(':scope > .section-label').forEach(node=>{
+    if(['SHOPEE','TIKTOK SHOP','TOKOPEDIA'].includes(node.textContent.trim().toUpperCase()))node.remove();
+   });
+  }
+  $('editor').replaceChildren(root);$('editor').className='';
  const imageKey=kind==='products'?'image_url':kind==='looks'?'image_url':'editorial_image';
  const previewWrap=document.createElement('div');previewWrap.className='preview-wrap';
  const previewLabel=document.createElement('label');previewLabel.textContent='IMAGE PREVIEW';
