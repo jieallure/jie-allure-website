@@ -203,6 +203,7 @@ function updateCounts(){
  $('countOutfits').textContent=stores.outfits.outfits.length;
 }
 function field(label,key,value='',opts={}){
+ if(value===undefined||value===null||value==='undefined'||value==='null')value='';
  const wrap=document.createElement('div');wrap.className='field'+(opts.full?' full':'');
  const l=document.createElement('label');l.textContent=label;wrap.append(l);
  let el;
