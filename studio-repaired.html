@@ -21,7 +21,7 @@ h1{font:clamp(36px,5vw,56px)/1.05 'Playfair Display',serif;font-weight:400;margi
 .panel{background:#fffdfa;border:1px solid var(--line);padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h2{font:22px 'Playfair Display',serif;font-weight:400;margin:0}
 .list{display:flex;flex-direction:column;gap:6px;max-height:620px;overflow:auto}.entry{width:100%;text-align:left;border:1px solid transparent;background:#faf8f3;padding:11px 12px;color:var(--ink)}.entry.active{border-color:var(--accent);background:#f0ebe3}.entry strong{display:block;font-size:12px;font-weight:600}.entry small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 14px;font-size:9px;letter-spacing:1.1px}.btn.secondary{background:transparent;color:var(--ink)}.btn.danger{border-color:#9b4d42;color:#9b4d42;background:transparent}
-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label{font-size:9px;letter-spacing:1.2px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:11px 12px;border-radius:0;min-width:0}textarea{min-height:82px;resize:vertical}.section-label{grid-column:1/-1;font:18px 'Playfair Display',serif;border-bottom:1px solid var(--line);padding:10px 0 5px;margin-top:5px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.marketplace-group{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}.marketplace-group>.section-label{grid-column:1/-1}.marketplace-group>.field.full{grid-column:1/-1}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label{font-size:9px;letter-spacing:1.2px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:11px 12px;border-radius:0;min-width:0}textarea{min-height:82px;resize:vertical}.section-label{grid-column:1/-1;font:18px 'Playfair Display',serif;border-bottom:1px solid var(--line);padding:10px 0 5px;margin-top:5px}
 .preview{width:100%;max-height:260px;object-fit:contain;background:var(--sand);margin-top:8px;display:none}.preview-wrap{grid-column:1/-1;border:1px solid var(--line);padding:12px;margin-top:4px}.preview-wrap .help{margin-top:6px}.help{font-size:10px;line-height:1.6;color:var(--muted)}.status{font-size:10px;color:var(--muted);min-height:18px;margin-top:10px}
 .empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:12px}.footer-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:760px){main{padding:25px 4% 60px}.workspace{grid-template-columns:1fr}.list{max-height:220px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:24px}.panel{padding:14px}header{padding:15px 4%}}
@@ -229,9 +229,9 @@ function renderEditor(){
  const root=document.createElement('form');root.id='contentForm';root.addEventListener('submit',e=>e.preventDefault());
  if(kind==='products'){
   root.append(section('PRODUCT INFORMATION'),field('PRODUCT CODE','code',draft.code),field('PRODUCT NAME','name',draft.name),field('BRAND','brand',draft.brand),field('CATEGORY','category',draft.category,{options:['outerwear','tops','bottoms','dresses','bags','shoes']}),field('CATEGORY LABEL','category_label',draft.category_label),field('PRICE (IDR)','price_idr',draft.price_idr,{type:'number'}),field('STATUS','status',draft.status,{options:['verification_pending','verified','draft','archived']}),field('PUBLISH ON WEBSITE','is_published',draft.is_published?'yes':'no',{options:['no','yes'],help:'Only choose yes after the product photo, price and affiliate link have been checked.'}),field('MAIN IMAGE PATH','image_url',draft.image_url,{full:true,help:'Example: ./assets/product-photo.jpg'}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('GALLERY JSON','gallery',JSON.stringify(draft.gallery||[],null,2),{full:true,multiline:true,help:'Array objects: [{"src":"./assets/variant.jpg","label":"BLACK"}]'}),field('VERIFICATION NOTES','verification_notes',draft.verification_notes,{full:true,multiline:true}));
-  marketFields(root,'shopee',draft.marketplaces?.shopee);
-  marketFields(root,'tiktok_shop',draft.marketplaces?.tiktok_shop);
-  marketFields(root,'tokopedia',draft.marketplaces?.tokopedia);
+  root.append(marketFields('shopee',draft.marketplaces?.shopee));
+  root.append(marketFields('tiktok_shop',draft.marketplaces?.tiktok_shop));
+  root.append(marketFields('tokopedia',draft.marketplaces?.tokopedia));
  }else if(kind==='looks'){
   root.append(section('LOOKBOOK DETAILS'),field('LOOK ID','id',draft.id),field('EDITION','edition',draft.edition),field('TITLE','title',draft.title),field('SOURCE / BRAND','source',draft.source),field('PUBLICATION STATUS','publication_status',draft.publication_status,{options:['visual_pending','ready','archived']}),field('PUBLISH ON WEBSITE','is_published',draft.is_published?'yes':'no',{options:['no','yes'],help:'Only publish when the look image and details are approved.'}),field('EDITORIAL IMAGE PATH','image_url',draft.image_url,{full:true}),field('DETAIL PAGE URL','detail_url',draft.detail_url,{full:true}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}));
  }else{
@@ -305,15 +305,14 @@ function renderEditor(){
  uploadButton.addEventListener('click',()=>uploadSelected(false));
  galleryButton.addEventListener('click',()=>uploadSelected(true));
 }
-function marketFields(root,key,obj={}){
+function marketFields(key,obj={}){
  const labels={shopee:'SHOPEE',tiktok_shop:'TIKTOK SHOP',tokopedia:'TOKOPEDIA'};
- // Normalize absent and legacy values before binding them to form controls.
  const data=obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{};
  const clean=value=>(value===undefined||value===null||value==='undefined'||value==='null')?'':String(value);
  const group=document.createElement('div');group.className='marketplace-group';
- const heading=document.createElement('div');heading.className='section-label';heading.textContent=labels[key]||key.toUpperCase();group.append(heading);
- group.append(field('STORE NAME',key+'.store_name',clean(data.store_name)),field('AFFILIATE URL',key+'.affiliate_url',clean(data.affiliate_url),{full:true}),field('PRODUCT URL',key+'.product_url',clean(data.product_url),{full:true}),field('STOCK STATUS',key+'.stock_status',clean(data.stock_status)||'unknown',{options:['unknown','in_stock','out_of_stock','preorder']}));
- root.append(group);
+ const heading=document.createElement('div');heading.className='section-label';heading.textContent=labels[key]||String(key||'').toUpperCase();group.append(heading);
+ group.append(field('STORE NAME',key+'.store_name',clean(data.store_name)),field('AFFILIATE URL',key+'.affiliate_url',clean(data.affiliate_url),{full:true}),field('PRODUCT URL',key+'.product_url',clean(data.product_url),{full:true}),field('STOCK STATUS',key+'.stock_status',clean(data.stock_status)||'unknown'));
+ return group;
 }
 function readForm(){
  const next=clone(draft);
