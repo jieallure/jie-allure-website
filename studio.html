@@ -283,9 +283,12 @@ function renderEditor(){
 }
 function marketFields(root,key,obj={}){
  const labels={shopee:'SHOPEE',tiktok_shop:'TIKTOK SHOP',tokopedia:'TOKOPEDIA'};
+ // Normalize absent and legacy values before binding them to form controls.
+ const data=obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{};
+ const clean=value=>(value===undefined||value===null||value==='undefined'||value==='null')?'':String(value);
  const group=document.createElement('div');group.className='marketplace-group';
  const heading=document.createElement('div');heading.className='section-label';heading.textContent=labels[key]||key.toUpperCase();group.append(heading);
- group.append(field('STORE NAME',key+'.store_name',obj.store_name),field('AFFILIATE URL',key+'.affiliate_url',obj.affiliate_url,{full:true}),field('PRODUCT URL',key+'.product_url',obj.product_url,{full:true}),field('STOCK STATUS',key+'.stock_status',obj.stock_status||'unknown',{options:['unknown','in_stock','out_of_stock','preorder']}));
+ group.append(field('STORE NAME',key+'.store_name',clean(data.store_name)),field('AFFILIATE URL',key+'.affiliate_url',clean(data.affiliate_url),{full:true}),field('PRODUCT URL',key+'.product_url',clean(data.product_url),{full:true}),field('STOCK STATUS',key+'.stock_status',clean(data.stock_status)||'unknown',{options:['unknown','in_stock','out_of_stock','preorder']}));
  root.append(group);
 }
 function readForm(){
