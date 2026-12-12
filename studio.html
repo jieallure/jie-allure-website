@@ -52,7 +52,7 @@ const DB_TABLES={products:'products',looks:'looks',outfits:'outfits'};
 const FILES={products:'products.json',looks:'looks.json',outfits:'outfits.json'};
 const LABELS={products:'Products',looks:'Lookbook',outfits:'Outfits'};
 const LOCAL_KEY="jieallure-studio-local-v1";
-let stores={},kind='products',selected=-1,draft=null,isNew=false;
+let stores={},repositoryStores={},kind='products',selected=-1,draft=null,isNew=false;
 let databaseSnapshotLoaded=false;
 const $=id=>document.getElementById(id);
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -159,7 +159,7 @@ $('dbRestore').addEventListener('click',async()=>{
 });
 $('dbSync').addEventListener('click',async()=>{
  if(!dbReady){setDbState('Login sebagai admin terlebih dahulu.');return}
- const counts=Object.fromEntries(Object.keys(DB_TABLES).map(k=>[k,stores[k][k].length]));
+ const counts=Object.fromEntries(Object.keys(DB_TABLES).map(k=>[k,repositoryStores[k]?.[k]?.length||0]));
  const total=Object.values(counts).reduce((a,b)=>a+b,0);
  if(!confirm('Tambahkan hanya entri katalog yang belum ada di Supabase?\n\nProducts: '+counts.products+'\nLookbook: '+counts.looks+'\nOutfits: '+counts.outfits+'\n\nEntri dengan ID yang sudah ada akan dilewati dan TIDAK ditimpa. Untuk melengkapi metadata kosong, gunakan RESTORE MISSING METADATA.'))return;
  const button=$('dbSync');button.disabled=true;setDbState('Memeriksa '+total+' entri katalog…');
@@ -169,7 +169,7 @@ $('dbSync').addEventListener('click',async()=>{
    const {data,error}=await sb.from(DB_TABLES[k]).select('id');
    if(error)throw error;
    const existing=new Set((data||[]).map(row=>row.id));
-   for(const item of stores[k][k]){
+   for(const item of (repositoryStores[k]?.[k]||[])){
     const identity=k==='products'?item.code:item.id;
     if(existing.has(identity)){skipped++;continue;}
     await persistEntry(k,item);existing.add(identity);inserted++;
@@ -193,6 +193,7 @@ async function loadAll(){
   const res=await fetch('./'+file+'?v='+Date.now(),{cache:'no-store'});
   if(!res.ok)throw new Error(file+' could not be loaded');
   stores[k]=await res.json();
+  repositoryStores[k]=clone(stores[k]);
  }
  const restored=restoreLocalDraft();updateCounts();renderList();setStatus(restored?'Local draft restored. Export JSON to publish it.':'Published repository data loaded.');
 }
