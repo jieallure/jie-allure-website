@@ -1599,7 +1599,11 @@ async function loadCatalog() {
     let source='JSON';
     try {
       const rows=await readPublishedRows('products');
-      products=rows.filter(r=>typeof r.image_url==='string' && r.image_url.trim()).map(r=>({code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:r.image_url,description:r.description,gallery:r.gallery||[],marketplaces:r.marketplaces||{},sizes:r.sizes||[]}));
+      products=rows.map(r=>{
+        const gallery=Array.isArray(r.gallery)?r.gallery.filter(item=>item&&typeof item==='object'&&typeof item.src==='string'&&item.src.trim()):[];
+        const mainImage=typeof r.image_url==='string'&&r.image_url.trim()?r.image_url:(gallery[0]?.src||'');
+        return {code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:mainImage,description:r.description||'',gallery,marketplaces:r.marketplaces||{},sizes:Array.isArray(r.sizes)?r.sizes:[]};
+      });
       if(products.length) source='SUPABASE';
     } catch(dbError) {
       console.warn('Supabase catalog unavailable; using published JSON fallback.',dbError);
@@ -1608,7 +1612,10 @@ async function loadCatalog() {
       const response=await fetch('./products.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Catalog data could not be loaded');
       const data=await response.json();
-      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && typeof product.image_url === 'string' && product.image_url.trim()):[];
+      products=Array.isArray(data.products)?data.products.filter(product=>product&&typeof product==='object').map(product=>{
+        const gallery=Array.isArray(product.gallery)?product.gallery.filter(item=>item&&typeof item==='object'&&typeof item.src==='string'&&item.src.trim()):[];
+        return {...product,image_url:typeof product.image_url==='string'&&product.image_url.trim()?product.image_url:(gallery[0]?.src||'')};
+      }):[];
     }
     catalogProducts=products;
     const verifiedCount=catalogProducts.filter(product=>product.status==='verified').length;
