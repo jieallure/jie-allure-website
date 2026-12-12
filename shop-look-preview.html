@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Burgundy City Edit — JIE ALLURE curated affiliate look.">
+<title>Burgundy City Edit — JIE ALLURE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#281b16;--brown:#634536;--paper:#faf8f3;--sand:#eee7de;--line:#ded5ca;--muted:#8e8175}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}
+.announcement{background:var(--ink);color:#f8f3eb;text-align:center;padding:10px;font-size:9px;letter-spacing:2.5px}
+header{height:76px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:25px 'Playfair Display',serif;letter-spacing:3px}.brand small{display:block;text-align:center;font:8px 'DM Sans';letter-spacing:4px;margin-top:4px}
+nav{display:flex;gap:25px;font-size:9px;letter-spacing:1.5px}
+main{max-width:1200px;margin:auto;padding:30px 5vw 85px}.crumb{font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-bottom:28px}
+.intro{display:grid;grid-template-columns:1.05fr .95fr;gap:6%;align-items:center}
+.eyebrow{font-size:9px;letter-spacing:3px;color:var(--muted)}
+h1{font:clamp(45px,6vw,76px)/1.02 'Playfair Display';font-weight:400;margin:18px 0}
+.lede{font:italic 18px/1.7 'Playfair Display';color:#76685c}
+.copy{font-size:11px;line-height:2;color:#786b60;max-width:500px;margin-top:17px}
+.look-visual{background:linear-gradient(145deg,#e7ddd2,#cbb9a8);aspect-ratio:4/5;display:grid;place-items:center;padding:28px;text-align:center}
+.look-visual strong{font:clamp(36px,5vw,62px) 'Playfair Display';font-weight:400;letter-spacing:3px;color:#493326}
+.look-visual span{display:block;font-size:8px;letter-spacing:2px;margin-top:15px;color:#725747}
+
+.look-gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.look-gallery figure{margin:0;position:relative;background:linear-gradient(145deg,#e7ddd2,#cbb9a8);min-height:250px;overflow:hidden}
+.look-gallery figure:first-child{grid-row:span 2;min-height:510px}
+.look-gallery img{width:100%;height:100%;min-height:250px;object-fit:cover;display:block}
+.look-gallery figure:first-child img{min-height:510px}
+.photo-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;color:#493326;font:italic 20px 'Playfair Display'}
+.photo-fallback small{display:block;font:8px 'DM Sans';letter-spacing:1.5px;margin-top:9px}
+@media(max-width:760px){.look-gallery{grid-template-columns:1fr 1fr}.look-gallery figure:first-child{grid-column:1/-1;grid-row:auto;min-height:390px}.look-gallery figure:first-child img{min-height:390px}.look-gallery figure{min-height:210px}.look-gallery img{min-height:210px}}
+.section{margin-top:76px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}
+h2{font:38px 'Playfair Display';font-weight:400;margin:8px 0 0}.section-head p{font-size:10px;line-height:1.8;color:var(--muted);max-width:350px}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.product{background:#fffdfa;border:1px solid var(--line);display:grid;grid-template-columns:.85fr 1.15fr;min-width:0}
+.product-art{background:var(--sand);display:grid;place-items:center;min-height:250px;padding:15px;text-align:center;color:var(--brown)}
+.shoe-gallery{background:#f7f5f0;display:flex;align-items:center;justify-content:center;padding:10px;min-width:0}.shoe-gallery img{display:block;width:100%;height:100%;min-height:250px;max-height:360px;object-fit:contain;background:#fff}.jacket-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px;background:#f7f5f0;align-items:start;min-width:0}.jacket-gallery figure{margin:0;min-width:0;background:#f5f0e8}.jacket-gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}.jacket-gallery figcaption{padding:7px 3px;text-align:center;font-size:8px;letter-spacing:1px;color:#786b60}@media(max-width:520px){.jacket-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px}.jacket-gallery figcaption{font-size:7px;letter-spacing:.5px}}\n.bag-gallery{background:#f7f5f0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px;align-content:start}.bag-gallery figure{margin:0;min-width:0;background:#fff}.bag-gallery figure:first-child{grid-column:1/-1}.bag-gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}.bag-gallery figcaption{font-size:8px;letter-spacing:1px;text-align:center;padding:5px;color:#786b60}.bag-gallery .bag-main img{aspect-ratio:1.2/1}
+.color-options{display:flex;align-items:center;gap:7px;margin:8px 0 2px}.color-dot{width:15px;height:15px;border-radius:50%;border:1px solid #b9afa5;display:inline-block}.color-label{font-size:8px;color:var(--muted);letter-spacing:.5px}
+.product-art b{font:clamp(21px,3vw,34px) 'Playfair Display';font-weight:400}
+.product-art small{display:block;font-size:8px;letter-spacing:1.5px;margin-top:10px}
+.product-body{padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.product-index{font-size:8px;letter-spacing:2px;color:var(--muted)}
+h3{font:25px/1.15 'Playfair Display';font-weight:400;margin:10px 0}
+.brand-name{font-size:9px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
+.desc{font-size:10px;line-height:1.8;color:#786b60;margin:12px 0}.jeans-variants{width:100%;margin:2px 0 12px}.variant-title{font-size:8px;letter-spacing:1.5px;color:var(--muted)}.variant-list{display:flex;flex-wrap:wrap;gap:9px 12px;margin:10px 0}.variant{display:flex;align-items:center;gap:5px;font-size:8px;color:#6f6258}.variant i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #bdb5ac}.jeans-variants small{font-size:8px;line-height:1.5;color:var(--muted)}
+.price{font:21px 'Playfair Display';margin-top:auto;padding-top:8px}
+.price-note{font-size:8px;color:var(--muted);line-height:1.6;margin-top:4px}
+.shop{display:inline-block;background:var(--ink);color:white;padding:13px 18px;margin-top:17px;font-size:8px;letter-spacing:1.4px}
+.shop:hover{background:var(--brown)}
+.status{font-size:8px;letter-spacing:1px;color:#806a58;margin-top:10px}
+.note{background:#f0ebe3;padding:25px 28px;margin-top:30px;font-size:10px;line-height:1.9;color:#786b60}
+.disclosure{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;font-size:9px;line-height:1.9;color:var(--muted)}
+.back{display:inline-block;margin-top:28px;font-size:9px;letter-spacing:1.5px;border-bottom:1px solid;padding-bottom:6px}
+footer{background:var(--ink);color:#eee7dc;padding:28px 6vw;display:flex;justify-content:space-between;font-size:8px;letter-spacing:2px}
+@media(max-width:760px){header{padding:0 5vw}nav{gap:12px;font-size:8px}.brand{font-size:21px}main{padding:22px 5vw 65px}.intro{grid-template-columns:1fr;gap:24px}.look-visual{aspect-ratio:5/4}.section{margin-top:55px}.section-head{display:block}.section-head p{margin-top:12px}.product-grid{grid-template-columns:1fr}.product{grid-template-columns:.8fr 1.2fr}.product-art{min-height:220px}.product-body{padding:17px}h3{font-size:22px}footer{flex-direction:column;gap:12px}}
+@media(max-width:390px){.product{grid-template-columns:1fr}.product-art{min-height:180px}}
+
+/* JIE ALLURE — visual-first product page */
+main{max-width:none;width:100%;padding:22px 4.5vw 90px}
+.announcement{padding:7px;font-size:8px;letter-spacing:2px}
+header{height:68px;padding:0 4.5vw}
+.brand{font-size:23px}
+nav{gap:22px;font-size:8px}
+.crumb{font-size:8px;margin-bottom:18px}
+.intro{grid-template-columns:.72fr 1.28fr;gap:4%;align-items:center}
+.intro>div:first-child .copy{display:none}
+.eyebrow{font-size:8px;letter-spacing:2.5px}
+h1{font-size:clamp(48px,5.6vw,82px);margin:12px 0}
+.lede{font-size:16px;line-height:1.5}
+.look-gallery{gap:8px}
+.look-gallery figure:first-child{min-height:560px}
+.look-gallery figure:first-child img{min-height:560px}
+.look-gallery figure,.look-gallery img{min-height:276px}
+.section{margin-top:62px}
+.section-head{margin-bottom:18px}
+.section-head p{display:none}
+h2{font-size:34px}
+.product-grid{grid-template-columns:1fr;gap:18px}
+.product{grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);border:0;background:#f4f0e9}
+.product-body{padding:clamp(22px,3vw,42px);justify-content:center}
+.product-index{font-size:8px}
+h3{font-size:clamp(25px,3vw,36px);margin:8px 0}
+.desc,.price-note,.status{display:none}
+.brand-name{font-size:8px}
+.price{font-size:22px;padding-top:18px}
+.shop{margin-top:14px;padding:14px 20px}
+.jacket-gallery{padding:14px;gap:9px}
+.jacket-gallery figure{background:#eee7dc}
+.jacket-gallery img{aspect-ratio:4/5;object-fit:contain}
+.jacket-gallery figcaption{font-size:8px;letter-spacing:1.3px}
+.shoe-gallery{padding:14px;min-height:440px}
+.shoe-gallery img{min-height:410px;max-height:620px}
+.bag-gallery{padding:14px;gap:9px}
+.note{display:none}
+.disclosure{font-size:8px;margin-top:26px}
+.back{font-size:8px}
+footer{padding:24px 4.5vw}
+@media(max-width:760px){
+main{padding:18px 4vw 60px}
+header{height:62px;padding:0 4vw}
+.brand{font-size:19px}
+nav{gap:10px;font-size:7px}
+nav a:last-child{display:none}
+.intro{grid-template-columns:1fr;gap:18px}
+.intro>div:first-child{padding:4px 1px}
+h1{font-size:52px;margin:8px 0}
+.lede{font-size:14px}
+.look-gallery{grid-template-columns:1fr 1fr;gap:6px}
+.look-gallery figure:first-child{grid-column:1/-1;grid-row:auto;min-height:460px}
+.look-gallery figure:first-child img{min-height:460px}
+.look-gallery figure{min-height:220px}
+.look-gallery img{min-height:220px}
+.section{margin-top:48px}
+h2{font-size:30px}
+.product{grid-template-columns:1fr}
+.jacket-gallery{padding:8px;gap:5px}
+.jacket-gallery img{aspect-ratio:1/1}
+.product-body{padding:18px 20px 22px}
+h3{font-size:27px}
+.shoe-gallery{min-height:320px}
+.shoe-gallery img{min-height:300px;max-height:420px}
+}
+
+
+ 
+/* JIE ALLURE 2.0 — cohesive product editorial */
+:root{--paper:#f8f5ef;--ink:#261a14;--line:#e7dfd5;--muted:#948577}
+body{-webkit-font-smoothing:antialiased}
+header{border:0;background:rgba(248,245,239,.96);backdrop-filter:blur(12px)}
+.announcement{font-size:8px;letter-spacing:2.2px}
+.crumb{letter-spacing:1.3px}
+.intro{gap:5%;padding:8px 0}
+h1{letter-spacing:-.035em;text-wrap:balance}
+.lede{max-width:440px}
+.look-gallery{gap:10px}
+.look-gallery figure{background:#eee8df}
+.look-gallery img{transition:transform .8s cubic-bezier(.2,.65,.3,1)}
+.look-gallery figure:hover img{transform:scale(1.025)}
+.section{scroll-margin-top:82px}
+.section-head h2{letter-spacing:-.025em}
+.product-grid{gap:22px}
+.product{border:0;background:#f1ede6;transition:transform .25s ease}
+.product:hover{transform:translateY(-3px)}
+.product-art,.shoe-gallery,.jacket-gallery,.bag-gallery{background:#eee9e1}
+.product-body{padding:clamp(22px,2.8vw,38px)}
+h3{letter-spacing:-.02em}
+.shop{transition:background .2s ease,transform .2s ease}
+.shop:hover{background:#634536;transform:translateY(-1px)}
+.note{background:#f1ede6}
+.back{transition:opacity .2s}
+.back:hover{opacity:.65}
+:focus-visible{outline:2px solid #8b6c55;outline-offset:4px}
+@media(min-width:1100px){
+ main{padding-left:5vw;padding-right:5vw}
+ .look-gallery{gap:12px}
+ .section{margin-top:76px}
+}
+@media(max-width:760px){
+ header{height:64px}
+ nav{align-items:center}
+ .intro{gap:14px}
+ .look-gallery{gap:7px}
+ .look-gallery figure:first-child{min-height:430px}
+ .look-gallery figure:first-child img{min-height:430px}
+ .section{scroll-margin-top:68px}
+ .product-grid{gap:14px}
+ .product{grid-template-columns:1fr}
+ .product-body{padding:20px}
+ .price{padding-top:10px}
+ .shop{margin-top:12px}
+}
+@media(max-width:420px){
+ main{padding-left:4vw;padding-right:4vw}
+ h1{font-size:46px}
+ .look-gallery figure:first-child{min-height:370px}
+ .look-gallery figure:first-child img{min-height:370px}
+ .look-gallery figure,.look-gallery img{min-height:185px}
+ .product-body{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* SINGLE-FRAME SWIPE GALLERIES — match the scale of other product images */
+.product-carousel{
+  position:relative;
+  min-width:0;
+  width:100%;
+  min-height:250px;
+  height:100%;
+  overflow:hidden;
+  background:#f7f5f0;
+}
+.product-carousel-track{
+  display:flex;
+  width:100%;
+  height:100%;
+  min-height:250px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.product-carousel-track::-webkit-scrollbar{display:none}
+.product-carousel-track figure{
+  flex:0 0 100%;
+  width:100%;
+  min-width:100%;
+  min-height:250px;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  scroll-snap-align:start;
+  background:#fff;
+}
+.product-carousel-track img{
+  display:block;
+  width:100%;
+  height:clamp(250px,34vw,430px);
+  min-height:0;
+  object-fit:contain;
+  padding:10px;
+  background:#fff;
+}
+.product-carousel-track figcaption{
+  flex:0 0 auto;
+  padding:8px 4px 10px;
+  text-align:center;
+  font-size:8px;
+  letter-spacing:1.5px;
+  color:#786b60;
+  background:#f7f5f0;
+}
+.swipe-hint{
+  position:absolute;
+  right:10px;
+  bottom:34px;
+  padding:6px 8px;
+  background:rgba(250,248,243,.88);
+  color:#786b60;
+  font-size:7px;
+  letter-spacing:1px;
+  pointer-events:none;
+}
+@media(max-width:760px){
+ .product-carousel,.product-carousel-track,.product-carousel-track figure{min-height:220px}
+ .product-carousel-track img{height:clamp(220px,42vw,340px)}
+}
+@media(max-width:390px){
+ .product-carousel,.product-carousel-track,.product-carousel-track figure{min-height:260px}
+ .product-carousel-track img{height:300px}
+}
+</style>
+<style>body{font-size:16px}.product-body p{font-size:16px;line-height:1.6}.product-body h3{font-size:25px}.color-dot{width:25px;height:25px}</style><script>if(new URLSearchParams(location.search).get('look')==='look-01')location.replace('./outfit.html?look=look-01');</script></head>
+<body>
+<div class="announcement">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
+<header><a class="brand" href="./redesign-preview.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav><a href="./redesign-preview.html#collections">COLLECTIONS</a><a href="./redesign-preview.html#catalog">CATALOG</a><a href="./redesign-preview.html#about">OUR STORY</a></nav></header>
+<main>
+<div class="crumb"><a href="./redesign-preview.html">HOME</a> / <a href="./redesign-preview.html#collections">LOOKBOOK</a> / BURGUNDY CITY EDIT</div>
+<section class="intro">
+<div><div class="eyebrow">THE ORIGINAL PRODUCT SET · JIE ALLURE</div><h1>Burgundy<br><em>City Edit.</em></h1><div class="lede">A confident statement in burgundy, soft grey and polished black.</div><p class="copy">Satu look editorial yang dirangkai dari empat produk pilihan: Calla Zip Jacket, Grey Baggy Jeans, platform loafers hitam, dan tas shoulder HUSEN sebagai aksesori pelengkap. Setiap item memiliki tombol Shopee Affiliate tersendiri.</p></div>
+<div class="look-gallery" aria-label="Burgundy City Edit editorial photo gallery">
+<figure><img src="./assets/burgundy-city-edit-detail.jpg" alt="Jie mengenakan Calla Zip Jacket burgundy, tampak depan dan detail" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="photo-fallback">BURGUNDY CITY EDIT<small>FRONT · DETAIL PHOTO</small></div></figure>
+<figure><img src="./assets/burgundy-city-edit-three-quarter.jpg" alt="Jie mengenakan Burgundy City Edit dari sudut tiga perempat" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="photo-fallback">THREE-QUARTER<small>EDITORIAL PORTRAIT</small></div></figure>
+<figure><img src="./assets/burgundy-city-edit-full-body.jpg" alt="Jie mengenakan outfit Burgundy City Edit lengkap" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="photo-fallback">FULL LOOK<small>FULL-BODY EDITORIAL</small></div></figure>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow">SHOP THE OUTFIT</div><h2>Complete the Look</h2></div><p>Empat item dalam satu styling. Pilih produk yang ingin dibuka; harga yang tercantum merupakan catatan dari screenshot dan dapat berubah di marketplace.</p></div>
+<div class="product-grid">
+<article class="product"><div class="product-carousel" aria-label="Calla Zip Jacket, geser untuk melihat pilihan warna"><div class="product-carousel-track"><figure><img src="./assets/calla-zip-jacket-burgundy-final.jpg" alt="Calla Zip Jacket warna burgundy" loading="lazy"><figcaption>BURGUNDY</figcaption></figure><figure><img src="./assets/calla-zip-jacket-black-final.jpg" alt="Calla Zip Jacket warna hitam" loading="lazy"><figcaption>BLACK</figcaption></figure><figure><img src="./assets/calla-zip-jacket-white-final.jpg" alt="Calla Zip Jacket warna putih" loading="lazy"><figcaption>WHITE</figcaption></figure></div><span class="swipe-hint">SWIPE TO VIEW COLORS</span></div><div class="product-body"><div class="product-index">ITEM 01 · OUTERWEAR</div><h3>Calla Zip Jacket</h3><div class="brand-name">SORINBYHER</div><div class="color-options" aria-label="Warna yang terlihat pada foto toko"><span class="color-dot" style="background:#702b36" title="Burgundy"></span><span class="color-dot" style="background:#4a211c" title="Cokelat tua"></span><span class="color-dot" style="background:#f4f0e8" title="Putih"></span><span class="color-dot" style="background:#171717" title="Hitam"></span><span class="color-label">BURGUNDY · DARK COGNAC · WHITE · BLACK</span></div><p class="desc">Jaket bergaya military dengan kerah tegak, ritsleting metal depan, deretan kancing dekoratif, panel jahitan horizontal, dan detail manset. Tersedia dalam tiga warna editorial yang ditampilkan di katalog ini: burgundy, hitam, dan putih. Ketiganya memakai siluet military jacket, kerah tegak, ritsleting metal depan, deretan kancing dekoratif, dan detail manset. Pastikan pilihan warna dan stok dikonfirmasi pada halaman Shopee.</p><div class="price">Rp229.000</div><div class="price-note">Harga pada screenshot affiliate; cek harga terkini di Shopee.</div><a class="shop" href="https://s.shopee.co.id/1BOUL7m6c0" target="_blank" rel="sponsored noopener noreferrer">SHOP VIA SHOPEE ↗</a><div class="status">LINK AFFILIATE DARI PENGGUNA</div></div></article>
+<article class="product"><div class="shoe-gallery"><img src="./assets/grey-baggy-jeans.webp" alt="Foto produk asli Grey Baggy Jeans dari MNSY, tampak depan, belakang, dan tiga perempat" loading="lazy"></div><div class="product-body"><div class="product-index">ITEM 02 · BOTTOMS</div><h3>Grey Baggy Jeans</h3><div class="brand-name">MNSY OFFICIAL STORE</div><p class="desc">Satu model jeans wide-leg dengan potongan loose dan high-waist. Foto yang dikirim menunjukkan pilihan warna berbeda untuk model yang sama; pilih warna langsung pada halaman produk Shopee.</p><div class="jeans-variants"><span class="variant-title">COLOR VARIANTS</span><div class="variant-list"><span class="variant"><i style="background:#a9c4d9"></i>Light Blue</span><span class="variant"><i style="background:#315579"></i>Blue Denim</span><span class="variant"><i style="background:#172f4b"></i>Dark Blue</span><span class="variant"><i style="background:#171717"></i>Black</span><span class="variant"><i style="background:#c9c8c5"></i>Light Grey</span></div><small>Warna ditampilkan sebagai referensi visual. Ketersediaan varian mengikuti listing toko.</small></div><div class="price">Rp109.000</div><div class="price-note">Harga promo pada screenshot; cek harga terkini di Shopee.</div><a class="shop" href="https://s.shopee.co.id/9fN2SbT905" target="_blank" rel="sponsored noopener noreferrer">SHOP VIA SHOPEE ↗</a><div class="status">SATU LISTING · PILIH VARIAN WARNA DI SHOPEE</div></div></article>
+<article class="product"><div class="shoe-gallery"><img src="./assets/sk153-loafer-main.webp" alt="FINLYNFASHION Glossy Platform Loafers SK-153 hitam glossy, strap penny, jahitan tepi kontras, dan sol platform tebal" loading="lazy"></div><div class="product-body"><div class="product-index">ITEM 03 · SHOES</div><h3>Glossy Platform Loafers SK-153</h3><div class="brand-name">FINLYNFASHION</div><div class="color-options" aria-label="Warna produk sesuai foto toko"><span class="color-dot" style="background:#111" title="Black glossy"></span><span class="color-label">BLACK GLOSSY · SIZE 35–41</span></div><p class="desc">Loafer platform SK-153 dari FINLYNFASHION. Foto produk toko yang kamu kirim menampilkan model hitam glossy dengan strap penny, jahitan tepi kontras, dan sol platform tebal bergerigi. Ukuran yang tercantum pada foto: 35–41. Tidak ada varian warna putih yang ditampilkan pada foto produk yang menjadi acuan, jadi katalog tidak lagi mencantumkannya.</p><div class="price">Rp149.744</div><div class="price-note">Harga voucher pada screenshot; cek harga terkini di Shopee.</div><a class="shop" href="https://s.shopee.co.id/3g5pMBm8sX" target="_blank" rel="sponsored noopener noreferrer">SHOP VIA SHOPEE ↗</a><div class="status">SATU LISTING · PILIH VARIAN DI SHOPEE</div></div></article>
+<article class="product"><div class="product-carousel" aria-label="HUSEN Ashley Tote Bag, geser untuk melihat pilihan warna"><div class="product-carousel-track"><figure><img src="./assets/ashley-tote-black.webp" alt="HUSEN Ashley Tote Bag warna hitam dengan handle rantai perak dan pouch" loading="lazy"><figcaption>BLACK</figcaption></figure><figure><img src="./assets/ashley-tote-cream.webp" alt="HUSEN Ashley Tote Bag warna cream dengan handle rantai perak dan pouch" loading="lazy"><figcaption>CREAM</figcaption></figure><figure><img src="./assets/ashley-tote-brown.webp" alt="HUSEN Ashley Tote Bag warna cognac dengan handle rantai perak dan pouch" loading="lazy"><figcaption>COGNAC</figcaption></figure></div><span class="swipe-hint">SWIPE TO VIEW COLORS</span></div><div class="product-body"><div class="product-index">ITEM 04 · ACCESSORY</div><h3>HUSEN GAUDI Ashley Tote Bag</h3><div class="brand-name">HUSEN</div><div class="color-options" aria-label="Pilihan warna sesuai foto produk toko"><span class="color-dot" style="background:#171717" title="Black"></span><span class="color-dot" style="background:#f2e9df" title="Cream"></span><span class="color-dot" style="background:#b87345" title="Cognac"></span><span class="color-label">BLACK · CREAM · COGNAC</span></div><p class="desc">HUSEN GAUDI Ashley Tote Bag. Mengikuti foto produk toko: satu model tas dengan tiga pilihan warna Black, Cream, dan Cognac. Detail bentuk tas, handle, aksen rantai, serta pouch mengikuti tampilan listing asli. Varian warna dipilih langsung pada satu halaman produk Shopee.</p><div class="price">Rp299.025</div><div class="price-note">Harga pada screenshot; cek harga terkini di Shopee.</div><a class="shop" href="https://s.shopee.co.id/50bCxKTGt5" target="_blank" rel="sponsored noopener noreferrer">SHOP VIA SHOPEE ↗</a><div class="status">SATU LISTING · PILIH VARIAN DI SHOPEE</div></div></article>
+</div>
+<div class="note"><strong>Styling direction</strong><br>Calla Zip Jacket burgundy sebagai fokus utama; Grey Baggy Jeans memberi kontras kasual; black platform loafers menambah struktur; HUSEN tote bag menjadi aksesori pelengkap. Foto editorial Jie yang disetujui telah dipasang pada galeri halaman ini. Warna burgundy dipertahankan sebagai fokus utama; varian warna lain ditampilkan sebagai referensi pilihan dari foto toko.</div>
+<p class="disclosure">JIE ALLURE may earn a commission from eligible purchases made through these Shopee Affiliate links. Harga, varian, stok, dan ketersediaan dapat berubah; konfirmasi akhir dilakukan pada halaman Shopee. Tautan Tokopedia belum diberikan untuk empat produk ini, sehingga tidak ditampilkan sebagai tombol aktif.</p>
+<a class="back" href="./redesign-preview.html#collections">← BACK TO LOOKBOOK</a>
+</section>
+</main>
+<footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
+</body></html>
