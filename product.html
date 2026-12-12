@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Product details — JIE ALLURE curated fashion archive.">
 <title>Product Detail — JIE ALLURE</title>
+<meta property="og:site_name" content="JIE ALLURE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JIE ALLURE — Editorial Fashion">
+<meta property="og:description" content="Kurasi fashion dan inspirasi outfit JIE ALLURE.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
@@ -67,6 +72,16 @@ async function getProduct(){
 }
 function render(p){
  document.title=(p.name||'Product')+' — JIE ALLURE';
+ const seoUrl=new URL('https://jieallure.github.io/jie-allure-website/product.html');
+ seoUrl.searchParams.set('code',p.code||code);
+ const seoCanonical=document.createElement('link');
+ seoCanonical.rel='canonical';seoCanonical.href=seoUrl.href;
+ document.head.append(seoCanonical);
+ const seoDescription=String(p.description||('Detail '+p.name+' dalam kurasi fashion JIE ALLURE.')).replace(/\s+/g,' ').trim().slice(0,160);
+ document.querySelector('meta[name="description"]').content=seoDescription;
+ document.querySelector('meta[property="og:title"]').content=document.title;
+ document.querySelector('meta[property="og:description"]').content=seoDescription;
+
  const raw=[{src:p.image_url,label:'MAIN'},...(Array.isArray(p.gallery)?p.gallery:[])],seen=new Set();
  const gallery=raw.filter(item=>{if(!item||typeof item!=='object')return false;const src=safeUrl(item.src);if(!src||seen.has(src))return false;seen.add(src);return true}).map(item=>({...item,src:safeUrl(item.src)}));
  const mainImage=gallery[0]?.src||'',colors=Array.isArray(p.available_colors)?p.available_colors:[],sizes=Array.isArray(p.sizes)?p.sizes:[],rating=Number(p.product_rating),verified=p.status==='verified',affiliateEntries=Object.entries(p.marketplaces||{}).filter(([key,m])=>safeUrl(m?.affiliate_url)),hasAffiliateLink=affiliateEntries.length>0;
