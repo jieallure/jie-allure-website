@@ -80,9 +80,9 @@ function render(p){
  if(p.sold_count){const el=document.createElement('span');el.textContent=Number(p.sold_count).toLocaleString('id-ID')+' terjual';tags.append(el)}
  if(p.fulfillment_note){const el=document.createElement('span');el.textContent=p.fulfillment_note;tags.append(el)}
  const links=$('marketplaces'),labels={shopee:'Shopee',tiktok_shop:'TikTok Shop',tokopedia:'Tokopedia'};
- Object.entries(labels).forEach(([key,label])=>{const m=p.marketplaces?.[key]||{},url=verified?(safeUrl(m.affiliate_url)||safeUrl(m.product_url)):'';if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.innerHTML='<span>'+label+'</span><strong>LIHAT PRODUK ↗</strong>';links.append(a)});
- if(!links.children.length){$('notice').textContent=hasAffiliateLink?'Link affiliate sudah tersimpan ('+affiliateEntries.map(([key])=>labels[key]||key).join(', ')+'), tetapi tombol pembelian belum ditampilkan sampai detail produk diverifikasi. Harga, stok, varian, dan komisi masih perlu diperiksa.':'Link affiliate belum ditambahkan. Tautan pembelian akan ditampilkan setelah link disimpan dan detail produk diverifikasi.';}
- else $('notice').textContent='JIE ALLURE dapat menerima komisi dari pembelian yang memenuhi syarat melalui tautan affiliate. Harga dan stok dapat berubah di marketplace.';
+ affiliateEntries.forEach(([key,m])=>{const url=safeUrl(m.affiliate_url);if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.innerHTML='<span>'+(labels[key]||key)+'</span><strong>LIHAT PRODUK ↗</strong>';links.append(a)});
+ if(!links.children.length){$('notice').textContent='Link affiliate belum ditambahkan. Tautan pembelian akan muncul setelah link affiliate disimpan.';}
+ else $('notice').textContent=(verified?'Detail produk telah diverifikasi. ':'Detail produk masih menunggu verifikasi harga, stok, varian, dan komisi. ')+'Link affiliate tersedia dan dapat dibuka. Harga dan stok dapat berubah di marketplace. JIE ALLURE dapat menerima komisi dari pembelian yang memenuhi syarat.';
 }
 getProduct().then(render).catch(error=>{$('content').className='empty';$('content').textContent=error.message});
 </script>
