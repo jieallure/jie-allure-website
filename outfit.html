@@ -47,6 +47,7 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
 <p class="disclosure">JIE ALLURE may earn a commission from eligible purchases made through affiliate links. Prices, size availability, and product links will be displayed only after the exact marketplace listings have been checked.</p>
 <a class="back" href="./index.html#catalog">← BACK TO CATALOG</a>
 </section></main><footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
+<script src="./supabase-config.js"></script>
 <script>
 (async function(){
  const id=new URLSearchParams(location.search).get('look')||'look-01';
@@ -60,10 +61,39 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
   return link;
  };
  try{
-  const res=await fetch('./outfits.json',{cache:'no-store'});
-  if(!res.ok)throw new Error('Look data unavailable');
-  const data=await res.json();
-  const look=(data.outfits||[]).find(x=>x.id===id && x.is_published===true);
+  let look=null;
+  let databaseAvailable=false;
+  try{
+   const config=window.JIE_ALLURE_SUPABASE;
+   if(!config)throw new Error('Supabase configuration unavailable');
+   const endpoint=new URL('/rest/v1/outfits',config.url);
+   endpoint.searchParams.set('select','*');
+   endpoint.searchParams.set('id','eq.'+id);
+   endpoint.searchParams.set('is_published','eq.true');
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),8000);
+   let rows;
+   try{
+    const response=await fetch(endpoint,{headers:{apikey:config.publishableKey},cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw new Error('Supabase outfit request failed');
+    rows=await response.json();
+    if(!Array.isArray(rows))throw new Error('Invalid outfit response');
+   }finally{clearTimeout(timer);}
+   databaseAvailable=true;
+   const row=rows.find(x=>x.id===id&&x.is_published===true);
+   if(row){
+    const extra=row.extra_data&&typeof row.extra_data==='object'&&!Array.isArray(row.extra_data)?row.extra_data:{};
+    look={...extra,...row,items:Array.isArray(row.items)?row.items:[],marketplaces:row.marketplaces&&typeof row.marketplaces==='object'?row.marketplaces:{}};
+   }
+  }catch(dbError){
+   console.warn('Supabase outfit unavailable; using published JSON fallback.',dbError);
+  }
+  if(!databaseAvailable){
+   const res=await fetch('./outfits.json',{cache:'no-store'});
+   if(!res.ok)throw new Error('Look data unavailable');
+   const data=await res.json();
+   look=(data.outfits||[]).find(x=>x.id===id && x.is_published===true);
+  }
   if(!look)throw new Error('Look not found or not published yet.');
   document.title=look.title+' — JIE ALLURE';
   const crumb=document.querySelector('.crumb');
