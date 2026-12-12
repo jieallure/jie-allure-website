@@ -72,11 +72,11 @@
   </div>
 </section>
 
-<section class="section" id="collections">
+<section class="section" id="collections" aria-labelledby="collectionsHeading">
   <div class="section-heading">
     <div>
       <small>CURATED SELECTION</small>
-      <h1>Explore the Edit</h1>
+      <h1 id="collectionsHeading">Explore the Edit</h1>
     </div>
     <p>
 
@@ -92,12 +92,12 @@
   </div>
 </section>
 
-<section class="section catalog" id="catalog">
+<section class="section catalog" id="catalog" aria-labelledby="catalogHeading">
 
   <div class="section-heading">
     <div>
       <small>THE JIE ALLURE ARCHIVE</small>
-      <h2>Curated Collections</h2>
+      <h2 id="catalogHeading">Curated Collections</h2>
     </div>
     <p>
 
@@ -109,7 +109,7 @@
     <p class="affiliate-note">JIE ALLURE may earn a commission when you shop through eligible affiliate links. Prices and availability are confirmed on the marketplace.</p>
   </div>
 
-  <div class="filters" aria-label="Catalog filters">
+  <div class="filters" role="group" aria-label="Catalog filters">
     <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">ALL ITEMS</button>
     <button class="filter-btn" data-filter="outerwear" type="button" aria-pressed="false">OUTERWEAR</button>
     <button class="filter-btn" data-filter="tops" type="button" aria-pressed="false">TOPS</button>
@@ -121,10 +121,10 @@
   </div>
 
   <div class="catalog-status" id="catalogStatus" role="status">Loading curated selections...</div>
-  <div class="product-grid" id="productGrid" aria-live="polite"></div>
+  <div class="product-grid" id="productGrid"></div>
 </section>
 
-<section class="manifesto" id="about">
+<section class="manifesto" id="about" aria-labelledby="aboutHeading">
 
   <div class="manifesto-image">
     <img
@@ -137,7 +137,7 @@
 
   <div class="manifesto-content">
     <small>THE JIE ALLURE PHILOSOPHY</small>
-    <h2>Less, but<br><em>more meaningful.</em></h2>
+    <h2 id="aboutHeading">Less, but<br><em>more meaningful.</em></h2>
     <p>
       Thoughtfully selected pieces.
       Personal style, expressed with intention.
@@ -146,9 +146,9 @@
 
 </section>
 
-<section class="newsletter">
+<section class="newsletter" aria-labelledby="newsletterHeading">
   <small>STAY IN THE EDIT</small>
-  <h2>A little more inspiration.</h2>
+  <h2 id="newsletterHeading">A little more inspiration.</h2>
   <p>Discover new collections, styling ideas, and editorial stories.</p>
 
   <form class="newsletter-form" id="newsletterForm">
@@ -166,7 +166,7 @@
       <p>EDITORIAL FASHION & STYLE PLATFORM</p>
     </div>
 
-    <div class="footer-links">
+    <div class="footer-links" role="navigation" aria-label="Footer navigation">
       <a href="#home">HOME</a>
       <a href="#collections">COLLECTIONS</a>
       <a href="#catalog">CATALOG</a>
@@ -358,6 +358,8 @@ function productCard(product) {
   card.append(image,info);
   card.setAttribute('tabindex','0');
   card.setAttribute('role','button');
+  card.setAttribute('aria-haspopup','dialog');
+  card.setAttribute('aria-controls','productModal');
   card.setAttribute('aria-label','Lihat detail ' + product.name);
   card.addEventListener('click',()=>openProduct(product));
   card.addEventListener('keydown',event=>{
@@ -486,6 +488,7 @@ function openProduct(product) {
   });
   modal.classList.add('open');
   document.getElementById('closeModal').focus();
+  document.querySelectorAll('body > header, body > main, body > footer, body > .top-note, body > .skip-link').forEach(el=>{el.inert=true;});
   document.body.style.overflow='hidden';
 }
 
@@ -629,6 +632,7 @@ async function loadCatalog() {
 function closeModal() {
   if(!modal.classList.contains('open'))return;
   modal.classList.remove('open');
+  document.querySelectorAll('body > header, body > main, body > footer, body > .top-note, body > .skip-link').forEach(el=>{el.inert=false;});
   if(modalReturnFocus?.isConnected)modalReturnFocus.focus();
   document.body.style.overflow='';
 }
