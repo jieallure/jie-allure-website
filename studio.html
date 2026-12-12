@@ -68,7 +68,7 @@ function toDbRow(k,x){
   return {
    id:x.id||x.code,code:x.code||x.id,name:x.name||'',brand:x.brand||null,
    category:x.category||null,category_label:x.category_label||null,
-   price_idr:Number.isFinite(Number(x.price_idr))&&x.price_idr!==''?Number(x.price_idr):null,
+   price_idr:x.price_idr!=null&&x.price_idr!==''&&Number.isFinite(Number(x.price_idr))?Number(x.price_idr):null,
    status:x.status||'verification_pending',image_url:x.image_url||null,
    description:x.description||null,gallery:Array.isArray(x.gallery)?x.gallery:[],
    marketplaces:x.marketplaces&&typeof x.marketplaces==='object'?x.marketplaces:{},
