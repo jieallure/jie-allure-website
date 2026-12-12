@@ -258,7 +258,14 @@ h3{letter-spacing:-.02em}
  .product-carousel-track img{height:300px}
 }
 </style>
-<style>body{font-size:16px}.product-body p{font-size:16px;line-height:1.6}.product-body h3{font-size:25px}.color-dot{width:25px;height:25px}</style><script>if(new URLSearchParams(location.search).get('look')==='look-01')location.replace('./outfit.html?look=look-01');</script></head>
+<style>body{font-size:16px}.product-body p{font-size:16px;line-height:1.6}.product-body h3{font-size:25px}.color-dot{width:25px;height:25px}</style><script>if(new URLSearchParams(location.search).get('look')==='look-01')location.replace('./outfit.html?look=look-01');</script><style>
+.look-gallery{display:flex!important;gap:0!important;padding:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.look-gallery::-webkit-scrollbar{display:none}
+.look-gallery figure,.look-gallery figure:first-child{flex:0 0 50%;min-width:0;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;scroll-snap-align:start;aspect-ratio:2/3}
+.look-gallery img,.look-gallery figure:first-child img{width:100%;height:100%;min-height:0!important;object-fit:contain;display:block;border-radius:0!important;transform:none!important}
+.product-carousel-track{gap:0!important;padding:0!important;cursor:grab}.product-carousel-track figure{border:0!important;border-radius:0!important;margin:0!important}
+@media(max-width:760px){.look-gallery figure,.look-gallery figure:first-child{flex-basis:100%}}
+</style></head>
 <body>
 <div class="announcement">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
 <header><a class="brand" href="./redesign-preview.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav><a href="./redesign-preview.html#collections">COLLECTIONS</a><a href="./redesign-preview.html#catalog">CATALOG</a><a href="./redesign-preview.html#about">OUR STORY</a></nav></header>
@@ -286,4 +293,4 @@ h3{letter-spacing:-.02em}
 </section>
 </main>
 <footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
-</body></html>
+<script>document.querySelectorAll('.look-gallery,.product-carousel-track').forEach(track=>{let start=0,scroll=0,drag=false;track.addEventListener('dragstart',e=>e.preventDefault());track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;start=e.clientX;scroll=track.scrollLeft;drag=true;track.setPointerCapture(e.pointerId);track.style.scrollSnapType='none';track.style.scrollBehavior='auto';track.style.cursor='grabbing';});track.addEventListener('pointermove',e=>{if(drag)track.scrollLeft=scroll+start-e.clientX;});const end=()=>{if(!drag)return;drag=false;track.style.scrollSnapType='';track.style.scrollBehavior='';track.style.cursor='';};track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);track.addEventListener('lostpointercapture',end);track.tabIndex=0;track.setAttribute('aria-label','Galeri foto, geser untuk melihat foto berikutnya');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(track.firstElementChild?.clientWidth||track.clientWidth),behavior:'smooth'});}});});</script></body></html>
