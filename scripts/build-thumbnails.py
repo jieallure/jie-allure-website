@@ -37,3 +37,16 @@ for source in sorted(root.iterdir()):
         print(f"Skipped {source}: {exc}")
 Path("thumbnail-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 print(f"Generated thumbnails for {len(manifest)} images")
+
+# Embed the generated mapping in the deployment copy, not the repository.
+page = Path("index.html")
+html = page.read_text(encoding="utf-8")
+marker = "/* THUMBNAIL_MANIFEST_START */ {} /* THUMBNAIL_MANIFEST_END */"
+if marker in html:
+    html = html.replace(marker, "/* THUMBNAIL_MANIFEST_START */ " + json.dumps(manifest).replace("<", "\\u003c") + " /* THUMBNAIL_MANIFEST_END */", 1)
+key = "./assets/burgundy-city-edit-three-quarter.jpg"
+variants = manifest.get(key, [])
+if variants:
+    srcset = ", ".join(f"{v['src']} {v['width']}w" for v in variants)
+    html = html.replace(f'src="{key}" data-editorial-thumbnail="true"', f'src="{key}" srcset="{srcset}" sizes="(max-width: 850px) 50vw, 40vw" onerror="this.removeAttribute(\'srcset\');this.onerror=null;"', 1)
+page.write_text(html, encoding="utf-8")
