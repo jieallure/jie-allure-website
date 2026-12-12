@@ -59,16 +59,39 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 function setStatus(s){$('status').textContent=s}
 function setDbState(s){$('dbState').textContent=s}
 function withTimeout(promise,label,ms=12000){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out after '+Math.round(ms/1000)+' seconds. Check connection and reload.')),ms))])}
-// The canonical Supabase schema stores each complete catalog object in data JSONB.
-// Keep the entire object intact so Studio never drops fields it does not render in the form.
+// Products use the existing flattened Supabase schema. Preserve non-column catalog fields in extra_data.
 function toDbRow(k,x){
+ const now=new Date().toISOString();
+ if(k==='products'){
+  const extra={...x};
+  ['id','code','name','brand','category','category_label','price_idr','status','image_url','description','gallery','marketplaces','verification_notes','created_at','updated_at','is_published'].forEach(key=>delete extra[key]);
+  return {
+   id:x.id||x.code,code:x.code||x.id,name:x.name||'',brand:x.brand||null,
+   category:x.category||null,category_label:x.category_label||null,
+   price_idr:Number.isFinite(Number(x.price_idr))&&x.price_idr!==''?Number(x.price_idr):null,
+   status:x.status||'verification_pending',image_url:x.image_url||null,
+   description:x.description||null,gallery:Array.isArray(x.gallery)?x.gallery:[],
+   marketplaces:x.marketplaces&&typeof x.marketplaces==='object'?x.marketplaces:{},
+   verification_notes:x.verification_notes||null,created_at:x.created_at||now,
+   updated_at:now,is_published:x.is_published===true,extra_data:extra
+  };
+ }
+ // Looks and outfits retain their existing adapter until their live column layouts are confirmed.
  const id=k==='products'?x.code:x.id;
- const publicationStatus=k==='products'?(x.status||'verification_pending'):(k==='looks'?(x.publication_status||'visual_pending'):(x.image_status||'visual_pending'));
- return {id,data:x,publication_status:publicationStatus,is_published:x.is_published===true,updated_at:new Date().toISOString()};
+ const publicationStatus=k==='looks'?(x.publication_status||'visual_pending'):(x.image_status||'visual_pending');
+ return {id,data:x,publication_status:publicationStatus,is_published:x.is_published===true,updated_at:now};
 }
 function fromDbRow(k,r){
+ if(k==='products'){
+  const extra=r.extra_data&&typeof r.extra_data==='object'&&!Array.isArray(r.extra_data)?r.extra_data:{};
+  return {...extra,id:r.id,code:r.code||r.id,name:r.name||'',brand:r.brand||null,category:r.category||null,
+   category_label:r.category_label||null,price_idr:r.price_idr,image_url:r.image_url||null,
+   description:r.description||'',gallery:Array.isArray(r.gallery)?r.gallery:[],
+   marketplaces:r.marketplaces&&typeof r.marketplaces==='object'?r.marketplaces:{},
+   verification_notes:r.verification_notes||null,status:r.status||'verification_pending',
+   is_published:r.is_published===true,created_at:r.created_at,updated_at:r.updated_at};
+ }
  const data=r.data&&typeof r.data==='object'&&!Array.isArray(r.data)?r.data:{};
- if(k==='products')return {...data,code:data.code||r.id,status:r.publication_status||data.status||'verification_pending',is_published:r.is_published===true};
  if(k==='looks')return {...data,id:r.id,publication_status:r.publication_status||data.publication_status||'visual_pending',is_published:r.is_published===true};
  return {...data,id:r.id,image_status:r.publication_status||data.image_status||'visual_pending',is_published:r.is_published===true};
 }
