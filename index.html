@@ -1369,7 +1369,7 @@ function productCard(product) {
   desc.textContent = product.description;
   const price = document.createElement('p');
   price.className = 'product-price';
-  price.textContent = product.price_idr == null ? 'Harga menunggu verifikasi' : formatRupiah(product.price_idr);
+  price.textContent = product.status !== 'verified' || product.price_idr == null ? 'Harga menunggu verifikasi' : formatRupiah(product.price_idr);
   const state = document.createElement('span');
   state.className = 'product-state';
   state.textContent = getProductStatus(product);
@@ -1469,7 +1469,7 @@ function openProduct(product) {
   const details = [
     ['Brand',product.brand],
     ['Category',product.category_label],
-    ['Price',formatRupiah(product.price_idr)],
+    ['Price',product.status === 'verified' ? formatRupiah(product.price_idr) : 'Menunggu verifikasi'],
     ...(product.sizes?.length ? [['Sizes',product.sizes.join(', ')]] : [])
   ];
   details.forEach(([label,value])=>{
@@ -1609,8 +1609,10 @@ async function loadCatalog() {
       products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && product.is_published===true && typeof product.image_url === 'string' && product.image_url.trim()):[];
     }
     catalogProducts=products;
+    const verifiedCount=catalogProducts.filter(product=>product.status==='verified').length;
+    const reviewCount=catalogProducts.length-verifiedCount;
     catalogStatus.textContent=catalogProducts.length
-      ? catalogProducts.length + ' curated selections · ' + (source==='SUPABASE'?'LIVE DATABASE':'CURRENT CATALOG') + ' · marketplace verification in progress'
+      ? catalogProducts.length + ' pieces shown · ' + verifiedCount + ' verified · ' + reviewCount + ' under review · ' + (source==='SUPABASE'?'LIVE DATABASE':'CURRENT CATALOG')
       : 'New curated selections are being prepared.';
     renderCatalog();
   } catch(error) {
