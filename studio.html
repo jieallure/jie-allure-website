@@ -33,7 +33,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.marketplace-group{grid
 <div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">DISCARD LOCAL & RELOAD</button><button class="btn secondary" id="exportAll">EXPORT ALL JSON</button></div></div>
 <div class="notice" id="dbPanel">
 <b>Supabase database</b><div id="dbState" style="margin:8px 0">Memeriksa koneksi…</div>
-<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn" id="dbSync" hidden>SYNC INITIAL CATALOG</button><button class="btn secondary" id="dbRestore" hidden>RESTORE MISSING METADATA</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
+<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn" id="dbSync" hidden>SYNC MISSING RECORDS</button><button class="btn secondary" id="dbRestore" hidden>RESTORE MISSING METADATA</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
 <div class="help" id="dbHelp" style="margin-top:8px">Masuk dengan email admin. Setelah login pertama, ID akun akan ditampilkan untuk didaftarkan ke tabel admin_users melalui SQL Editor. Jangan pernah memasukkan secret/service_role key.</div>
 </div>
 <div class="stats"><div class="stat"><b id="countProducts">—</b><span>PRODUCTS</span></div><div class="stat"><b id="countLooks">—</b><span>LOOKBOOK</span></div><div class="stat"><b id="countOutfits">—</b><span>OUTFITS</span></div></div>
@@ -158,15 +158,23 @@ $('dbSync').addEventListener('click',async()=>{
  if(!dbReady){setDbState('Login sebagai admin terlebih dahulu.');return}
  const counts=Object.fromEntries(Object.keys(DB_TABLES).map(k=>[k,stores[k][k].length]));
  const total=Object.values(counts).reduce((a,b)=>a+b,0);
- if(!confirm('Kirim katalog awal dari file website ke Supabase?\n\nProducts: '+counts.products+'\nLookbook: '+counts.looks+'\nOutfits: '+counts.outfits+'\n\nData dengan ID yang sama akan diperbarui. Data lain di database tidak dihapus.'))return;
- const button=$('dbSync');button.disabled=true;setDbState('Menyinkronkan '+total+' entri katalog…');
+ if(!confirm('Tambahkan hanya entri katalog yang belum ada di Supabase?\n\nProducts: '+counts.products+'\nLookbook: '+counts.looks+'\nOutfits: '+counts.outfits+'\n\nEntri dengan ID yang sudah ada akan dilewati dan TIDAK ditimpa. Untuk melengkapi metadata kosong, gunakan RESTORE MISSING METADATA.'))return;
+ const button=$('dbSync');button.disabled=true;setDbState('Memeriksa '+total+' entri katalog…');
+ let inserted=0,skipped=0;
  try{
   for(const k of Object.keys(DB_TABLES)){
-   for(const item of stores[k][k]) await persistEntry(k,item);
+   const {data,error}=await sb.from(DB_TABLES[k]).select('id');
+   if(error)throw error;
+   const existing=new Set((data||[]).map(row=>row.id));
+   for(const item of stores[k][k]){
+    const identity=k==='products'?item.code:item.id;
+    if(existing.has(identity)){skipped++;continue;}
+    await persistEntry(k,item);existing.add(identity);inserted++;
+   }
   }
-  setDbState('Sinkronisasi selesai · '+counts.products+' produk, '+counts.looks+' Lookbook, '+counts.outfits+' Outfits.');
-  setStatus('Initial catalog sync completed. Data awal sudah dikirim ke Supabase.');
- }catch(e){setDbState('Sinkronisasi terhenti: '+e.message+' · Tekan SYNC INITIAL CATALOG lagi untuk melanjutkan.');}
+  setDbState('Sinkronisasi aman selesai · '+inserted+' entri baru ditambahkan, '+skipped+' entri lama dilewati.');
+  setStatus('Missing catalog records added. Existing Supabase records were not overwritten.');
+ }catch(e){setDbState('Sinkronisasi terhenti: '+e.message+' · Entri yang sudah ditambahkan tetap tersimpan; jalankan lagi untuk melanjutkan.');}
  finally{button.disabled=false;}
 });
 
