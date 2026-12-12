@@ -9,7 +9,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"></noscript>
 
 <style>
 :root {
@@ -1378,6 +1379,7 @@ function productCard(product) {
     photo.src = imageUrl;
     photo.alt = product.name + ' — JIE ALLURE';
     photo.loading = 'lazy';
+    photo.decoding = 'async';
     photo.addEventListener('error', () => {
       image.replaceChildren(placeholder);
       image.append(tag);
@@ -1581,6 +1583,7 @@ async function loadLookbook() {
       image.src = look.image_url;
       image.alt = look.title + ' — JIE ALLURE editorial look';
       image.loading = 'lazy';
+      image.decoding = 'async';
       image.addEventListener('error', () => {
         const fallback = document.createElement('div');
         fallback.className = 'look-placeholder';
