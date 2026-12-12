@@ -24,7 +24,7 @@ main{max-width:1180px;margin:0 auto;padding:56px 5vw 80px}
 .meta{border-top:1px solid var(--line);margin:28px 0}.meta div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:10px}.meta span{color:var(--muted)}
 .status{display:inline-block;border:1px solid var(--line);padding:8px 11px;font-size:9px;letter-spacing:1.3px;margin:10px 0}
 .marketplaces{display:grid;gap:9px;margin-top:22px}.marketplaces a{display:flex;justify-content:space-between;padding:14px;border:1px solid var(--line);font-size:10px;letter-spacing:1px}.marketplaces a:hover{background:var(--sand)}
-.note{font-size:10px;line-height:1.8;color:var(--muted);margin-top:15px}
+.note{font-size:10px;line-height:1.8;color:var(--muted);margin-top:15px}.detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}.detail-tags span{border:1px solid var(--line);padding:7px 9px;font-size:9px;letter-spacing:.6px;color:var(--muted)}.marketplaces a:focus-visible,.thumb:focus-visible{outline:2px solid var(--brown);outline-offset:3}
 .empty{padding:80px 20px;text-align:center;color:var(--muted);line-height:2}
 footer{background:var(--ink);color:var(--paper);padding:28px 6vw;display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.5px}
 @media(max-width:700px){header{height:auto;min-height:68px;padding:14px 5vw}header nav{gap:12px;font-size:8px}.layout{grid-template-columns:1fr;gap:15px;margin-top:18px}main{padding:32px 5vw 55px}.info{padding:10px 0}footer{gap:15px;flex-wrap:wrap}}
@@ -64,22 +64,25 @@ async function getProduct(){
  return product;
 }
 function render(p){
- document.title=p.name+' — JIE ALLURE';
- const gallery=[{src:p.image_url,label:'MAIN'},...(Array.isArray(p.gallery)?p.gallery:[])].filter(x=>x&&safeUrl(x.src));
- const mainImage=gallery[0]?.src||'';
+ document.title=(p.name||'Product')+' — JIE ALLURE';
+ const raw=[{src:p.image_url,label:'MAIN'},...(Array.isArray(p.gallery)?p.gallery:[])],seen=new Set();
+ const gallery=raw.filter(item=>{if(!item||typeof item!=='object')return false;const src=safeUrl(item.src);if(!src||seen.has(src))return false;seen.add(src);return true}).map(item=>({...item,src:safeUrl(item.src)}));
+ const mainImage=gallery[0]?.src||'',colors=Array.isArray(p.available_colors)?p.available_colors:[],sizes=Array.isArray(p.sizes)?p.sizes:[],rating=Number(p.product_rating),verified=p.status==='verified';
  $('content').className='layout';
- $('content').innerHTML='<div class="gallery"><img class="hero" id="hero" alt=""><div class="thumbs" id="thumbs"></div></div><div class="info"><div class="eyebrow">'+esc(p.code)+' · '+esc(p.category_label||p.category||'COLLECTION')+'</div><h1>'+esc(p.name)+'</h1><div class="brandline">'+esc(p.brand||'JIE ALLURE SELECTION')+'</div><div class="price">'+esc(money(p.price_idr))+(p.status==='verified'?'':' · belum diverifikasi')+'</div><p class="description">'+esc(p.description||'Product details will be updated after verification.')+'</p><div class="meta"><div><span>Category</span><strong>'+esc(p.category_label||p.category||'—')+'</strong></div><div><span>Sizes</span><strong>'+esc(Array.isArray(p.sizes)&&p.sizes.length?p.sizes.join(', '):'See marketplace listing')+'</strong></div><div><span>Availability</span><strong>'+esc(p.status==='verified'?'Verified listing':'Under review')+'</strong></div></div><span class="status">'+(p.status==='verified'?'CURATED & VERIFIED':'VERIFICATION PENDING')+'</span><div class="marketplaces" id="marketplaces"></div><p class="note" id="notice"></p></div>';
+ $('content').innerHTML='<div class="gallery"><img class="hero" id="hero" alt=""><div class="thumbs" id="thumbs" aria-label="Product image gallery"></div></div><div class="info"><div class="eyebrow">'+esc(p.code)+' · '+esc(p.category_label||p.category||'COLLECTION')+'</div><h1>'+esc(p.name)+'</h1><div class="brandline">'+esc(p.brand||'JIE ALLURE SELECTION')+'</div><div class="price">'+esc(money(p.price_idr))+' · '+(verified?'terverifikasi':'belum diverifikasi')+'</div><p class="description">'+esc(p.description||'Detail produk akan diperbarui setelah verifikasi.')+'</p><div class="detail-tags" id="detailTags"></div><div class="meta"><div><span>Kategori</span><strong>'+esc(p.category_label||p.category||'—')+'</strong></div><div><span>Ukuran</span><strong>'+esc(sizes.length?sizes.join(', '):'Periksa di marketplace')+'</strong></div><div><span>Status listing</span><strong>'+esc(verified?'Terverifikasi':'Menunggu verifikasi')+'</strong></div></div><span class="status">'+(verified?'CURATED & VERIFIED':'VERIFICATION PENDING')+'</span><div class="marketplaces" id="marketplaces"></div><p class="note" id="notice"></p></div>';
  const hero=$('hero'),thumbs=$('thumbs');
- if(mainImage){hero.src=mainImage;hero.alt=p.name+' — JIE ALLURE';}
- else{hero.style.display='none';}
- gallery.forEach((item,index)=>{const src=safeUrl(item.src);if(!src)return;const b=document.createElement('button');b.className='thumb';b.type='button';const im=document.createElement('img');im.src=src;im.alt=item.label||p.name;b.append(im);b.addEventListener('click',()=>{hero.src=src;hero.alt=p.name+' — '+(item.label||'PRODUCT VIEW')});thumbs.append(b)});
- const links=$('marketplaces');
- if(p.status==='verified'){
-  const labels={shopee:'Shopee',tiktok_shop:'TikTok Shop',tokopedia:'Tokopedia'};
-  Object.entries(labels).forEach(([key,label])=>{const m=p.marketplaces?.[key]||{},url=safeUrl(m.affiliate_url)||safeUrl(m.product_url);if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.innerHTML='<span>'+label+'</span><strong>VIEW PRODUCT ↗</strong>';links.append(a)});
- }
- if(!links.children.length){$('notice').textContent='Tautan pembelian belum ditampilkan. Produk atau tautan marketplace masih dalam proses verifikasi. Periksa kembali ketersediaan, harga, dan varian di marketplace setelah tautan diaktifkan.';}
- else $('notice').textContent='JIE ALLURE may earn a commission from eligible purchases made through affiliate links. Prices and stock may change on the marketplace.';
+ if(mainImage){hero.src=mainImage;hero.alt=(p.name||'Produk')+' — JIE ALLURE';}
+ else{hero.style.display='none';const msg=document.createElement('p');msg.className='note';msg.textContent='Foto produk belum tersedia.';$('content').querySelector('.gallery').prepend(msg);}
+ gallery.forEach((item,index)=>{const b=document.createElement('button');b.className='thumb';b.type='button';b.setAttribute('aria-label','Lihat foto '+(index+1));const im=document.createElement('img');im.src=item.src;im.alt=item.label||p.name||'Foto produk';im.loading='lazy';b.append(im);b.addEventListener('click',()=>{hero.src=item.src;hero.alt=(p.name||'Produk')+' — '+(item.label||'PRODUCT VIEW')});thumbs.append(b)});
+ const tags=$('detailTags');
+ if(colors.length){const el=document.createElement('span');el.textContent='Warna: '+colors.join(' · ');tags.append(el)}
+ if(Number.isFinite(rating)&&rating>0){const el=document.createElement('span');el.textContent='Rating: '+rating.toLocaleString('id-ID')+(p.review_count?' ('+Number(p.review_count).toLocaleString('id-ID')+' ulasan)':'');tags.append(el)}
+ if(p.sold_count){const el=document.createElement('span');el.textContent=Number(p.sold_count).toLocaleString('id-ID')+' terjual';tags.append(el)}
+ if(p.fulfillment_note){const el=document.createElement('span');el.textContent=p.fulfillment_note;tags.append(el)}
+ const links=$('marketplaces'),labels={shopee:'Shopee',tiktok_shop:'TikTok Shop',tokopedia:'Tokopedia'};
+ Object.entries(labels).forEach(([key,label])=>{const m=p.marketplaces?.[key]||{},url=verified?(safeUrl(m.affiliate_url)||safeUrl(m.product_url)):'';if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.innerHTML='<span>'+label+'</span><strong>LIHAT PRODUK ↗</strong>';links.append(a)});
+ if(!links.children.length){$('notice').textContent='Tautan pembelian belum ditampilkan karena listing atau tautan affiliate belum terverifikasi. Periksa harga, stok, dan varian langsung di marketplace setelah tautan diaktifkan.';}
+ else $('notice').textContent='JIE ALLURE dapat menerima komisi dari pembelian yang memenuhi syarat melalui tautan affiliate. Harga dan stok dapat berubah di marketplace.';
 }
 getProduct().then(render).catch(error=>{$('content').className='empty';$('content').textContent=error.message});
 </script>
