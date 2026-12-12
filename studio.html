@@ -59,41 +59,44 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 function setStatus(s){$('status').textContent=s}
 function setDbState(s){$('dbState').textContent=s}
 function withTimeout(promise,label,ms=12000){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out after '+Math.round(ms/1000)+' seconds. Check connection and reload.')),ms))])}
-// Products use the existing flattened Supabase schema. Preserve non-column catalog fields in extra_data.
+// Map Studio catalog objects to the existing flattened Supabase tables; keep other fields in extra_data.
 function toDbRow(k,x){
  const now=new Date().toISOString();
  if(k==='products'){
   const extra={...x};
   ['id','code','name','brand','category','category_label','price_idr','status','image_url','description','gallery','marketplaces','verification_notes','created_at','updated_at','is_published'].forEach(key=>delete extra[key]);
-  return {
-   id:x.id||x.code,code:x.code||x.id,name:x.name||'',brand:x.brand||null,
-   category:x.category||null,category_label:x.category_label||null,
+  return {id:x.id||x.code,code:x.code||x.id,name:x.name||'',brand:x.brand||null,category:x.category||null,category_label:x.category_label||null,
    price_idr:x.price_idr!=null&&x.price_idr!==''&&Number.isFinite(Number(x.price_idr))?Number(x.price_idr):null,
-   status:x.status||'verification_pending',image_url:x.image_url||null,
-   description:x.description||null,gallery:Array.isArray(x.gallery)?x.gallery:[],
-   marketplaces:x.marketplaces&&typeof x.marketplaces==='object'?x.marketplaces:{},
-   verification_notes:x.verification_notes||null,created_at:x.created_at||now,
-   updated_at:now,is_published:x.is_published===true,extra_data:extra
-  };
+   status:x.status||'verification_pending',image_url:x.image_url||null,description:x.description||null,
+   gallery:Array.isArray(x.gallery)?x.gallery:[],marketplaces:x.marketplaces&&typeof x.marketplaces==='object'?x.marketplaces:{},
+   verification_notes:x.verification_notes||null,created_at:x.created_at||now,updated_at:now,is_published:x.is_published===true,extra_data:extra};
  }
- // Looks and outfits retain their existing adapter until their live column layouts are confirmed.
- const id=k==='products'?x.code:x.id;
- const publicationStatus=k==='looks'?(x.publication_status||'visual_pending'):(x.image_status||'visual_pending');
- return {id,data:x,publication_status:publicationStatus,is_published:x.is_published===true,updated_at:now};
+ if(k==='looks'){
+  const extra={...x};['id','edition','title','source','publication_status','image_url','detail_url','description','created_at','updated_at','is_published'].forEach(key=>delete extra[key]);
+  return {id:x.id,edition:x.edition||null,title:x.title||'',source:x.source||null,publication_status:x.publication_status||'visual_pending',
+   image_url:x.image_url||null,detail_url:x.detail_url||null,description:x.description||null,created_at:x.created_at||now,updated_at:now,
+   is_published:x.is_published===true,extra_data:extra};
+ }
+ const extra={...x};['id','edition','title','source','editorial_image','image_status','description','items','marketplaces','created_at','updated_at','is_published'].forEach(key=>delete extra[key]);
+ return {id:x.id,edition:x.edition||null,title:x.title||'',source:x.source||null,editorial_image:x.editorial_image||null,
+  image_status:x.image_status||'visual_pending',description:x.description||null,items:Array.isArray(x.items)?x.items:[],
+  marketplaces:x.marketplaces&&typeof x.marketplaces==='object'?x.marketplaces:{},created_at:x.created_at||now,updated_at:now,
+  is_published:x.is_published===true,extra_data:extra};
 }
 function fromDbRow(k,r){
- if(k==='products'){
-  const extra=r.extra_data&&typeof r.extra_data==='object'&&!Array.isArray(r.extra_data)?r.extra_data:{};
-  return {...extra,id:r.id,code:r.code||r.id,name:r.name||'',brand:r.brand||null,category:r.category||null,
-   category_label:r.category_label||null,price_idr:r.price_idr,image_url:r.image_url||null,
-   description:r.description||'',gallery:Array.isArray(r.gallery)?r.gallery:[],
-   marketplaces:r.marketplaces&&typeof r.marketplaces==='object'?r.marketplaces:{},
-   verification_notes:r.verification_notes||null,status:r.status||'verification_pending',
-   is_published:r.is_published===true,created_at:r.created_at,updated_at:r.updated_at};
- }
- const data=r.data&&typeof r.data==='object'&&!Array.isArray(r.data)?r.data:{};
- if(k==='looks')return {...data,id:r.id,publication_status:r.publication_status||data.publication_status||'visual_pending',is_published:r.is_published===true};
- return {...data,id:r.id,image_status:r.publication_status||data.image_status||'visual_pending',is_published:r.is_published===true};
+ const extra=r.extra_data&&typeof r.extra_data==='object'&&!Array.isArray(r.extra_data)?r.extra_data:{};
+ if(k==='products')return {...extra,id:r.id,code:r.code||r.id,name:r.name||'',brand:r.brand||null,category:r.category||null,
+  category_label:r.category_label||null,price_idr:r.price_idr,image_url:r.image_url||null,description:r.description||'',
+  gallery:Array.isArray(r.gallery)?r.gallery:[],marketplaces:r.marketplaces&&typeof r.marketplaces==='object'?r.marketplaces:{},
+  verification_notes:r.verification_notes||null,status:r.status||'verification_pending',is_published:r.is_published===true,
+  created_at:r.created_at,updated_at:r.updated_at};
+ if(k==='looks')return {...extra,id:r.id,edition:r.edition||'',title:r.title||'',source:r.source||'',publication_status:r.publication_status||'visual_pending',
+  image_url:r.image_url||'',detail_url:r.detail_url||'',description:r.description||'',is_published:r.is_published===true,
+  created_at:r.created_at,updated_at:r.updated_at};
+ return {...extra,id:r.id,edition:r.edition||'',title:r.title||'',source:r.source||'',editorial_image:r.editorial_image||'',
+  image_status:r.image_status||'visual_pending',description:r.description||'',items:Array.isArray(r.items)?r.items:[],
+  marketplaces:r.marketplaces&&typeof r.marketplaces==='object'?r.marketplaces:{},is_published:r.is_published===true,
+  created_at:r.created_at,updated_at:r.updated_at};
 }
 async function refreshAuth(){
  if(!sb){dbReady=false;currentUser=null;setDbState('Library Supabase tidak termuat.');$('dbHelp').textContent='Browser tidak berhasil memuat Supabase JS dari CDN. Coba buka Studio melalui Chrome dan nonaktifkan pemblokir konten untuk situs ini.';return}
