@@ -49,7 +49,7 @@ async function getProduct(){
  let product=null;
  if(sb){
   try{
-   const {data,error}=await sb.from('products').select('*').eq('id',code).maybeSingle();
+   const {data,error}=await sb.from('public_catalog_products').select('*').eq('code',code).maybeSingle();
    if(error)throw error;
    if(data)product={...data,code:data.code||data.id};
   }catch(error){console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);}
