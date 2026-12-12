@@ -301,7 +301,7 @@ let activeGalleryImages=[];
 let activeGalleryIndex=0;
 
 function productCard(product) {
-  const card = document.createElement('article');
+  const card = document.createElement('div');
   card.className = 'product-card';
   card.dataset.category = product.category;
   card.dataset.search = [product.code,product.name,product.brand,product.description].join(' ').toLowerCase();
