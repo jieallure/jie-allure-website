@@ -187,6 +187,7 @@ if(sb)sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAuth(),0)});
 function saveLocalDraft(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify({saved_at:new Date().toISOString(),stores}));setStatus('Saved in this browser. Export JSON to publish changes to the website.')}catch(e){setStatus('Browser storage unavailable. Export JSON to keep your changes.')}}
 function restoreLocalDraft(){try{const raw=localStorage.getItem(LOCAL_KEY);if(!raw)return false;const backup=JSON.parse(raw);if(!backup.stores?.products?.products||!backup.stores?.looks?.looks||!backup.stores?.outfits?.outfits)return false;if(!confirm('A local Studio draft from '+new Date(backup.saved_at).toLocaleString()+' was found. Restore it? Choose Cancel to load the published repository data.'))return false;stores=backup.stores;return true}catch{return false}}
 async function loadAll(){
+ databaseSnapshotLoaded=false;
  setStatus('Loading content data…');
  for(const [k,file] of Object.entries(FILES)){
   const res=await fetch('./'+file+'?v='+Date.now(),{cache:'no-store'});
@@ -368,6 +369,7 @@ function exportAll(){
  setStatus('All three JSON files exported from '+(databaseSnapshotLoaded?'the loaded Supabase snapshot':'the current Studio data')+'.');
 }
 function importData(file){
+ databaseSnapshotLoaded=false;
  const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!Array.isArray(obj[kind]))throw new Error('Expected '+kind+' array not found.');stores[kind]=obj;selected=-1;draft=null;isNew=false;updateCounts();renderList();$('editor').textContent='Select an entry to edit.';saveLocalDraft()}catch(e){setStatus(e.message)}};reader.readAsText(file);
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;selected=-1;draft=null;isNew=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderList();$('editor').className='empty';$('editor').textContent='Pilih item atau tekan ADD NEW.';$('formTitle').textContent='Select an entry';$('saveActions').hidden=true;$('delete').disabled=true;setStatus('Editing '+LABELS[kind]+'.')}));
