@@ -1540,7 +1540,7 @@ async function loadLookbook() {
       const response=await fetch('./looks.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Lookbook data could not be loaded');
       const data=await response.json();
-      looks=(data.looks||[]).filter(look => look && look.is_published===true && look.publication_status==='ready');
+      looks=(data.looks||[]).filter(look => look && look.publication_status==='ready' && typeof look.image_url==='string' && look.image_url.trim() && typeof look.detail_url==='string' && look.detail_url.trim());
     }
     grid.replaceChildren();
     looks.filter(look => look.image_url && look.publication_status === 'ready').forEach(look => {
