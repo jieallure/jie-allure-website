@@ -17,7 +17,10 @@ select
   case when jsonb_typeof(p.gallery) = 'array' then p.gallery else '[]'::jsonb end as gallery,
   case when jsonb_typeof(p.marketplaces) = 'object' then p.marketplaces else '{}'::jsonb end as marketplaces,
   case when jsonb_typeof(p.extra_data -> 'sizes') = 'array' then p.extra_data -> 'sizes' else '[]'::jsonb end as sizes
-from public.products as p;
+  ,p.is_published
+  ,case when jsonb_typeof(p.extra_data -> 'list_price_idr') = 'number' then p.extra_data -> 'list_price_idr' else null end as list_price_idr
+from public.products as p
+where p.is_published is true;
 
 grant usage on schema public to anon, authenticated;
 grant select on public.public_catalog_products to anon, authenticated;
