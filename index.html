@@ -312,6 +312,7 @@ function productCard(product) {
   const price = document.createElement('p');
   price.className = 'product-price';
   price.textContent = product.price_idr == null ? '' : formatRupiah(product.price_idr);
+  if(typeof product.list_price_idr==='number' && product.list_price_idr>product.price_idr && product.price_idr!=null){const original=document.createElement('del');original.textContent=formatRupiah(product.list_price_idr);original.style.opacity='.65';price.prepend(original,document.createTextNode(' '));}
   const state = document.createElement('span');
   state.className = 'product-state';
   info.append(brand,heading,desc,price);
@@ -437,7 +438,8 @@ function openProduct(product) {
     const name=document.createElement('span');
     name.textContent=label;
     const status=document.createElement('small');
-    status.textContent=affiliateUrl ? 'SHOP VIA AFFILIATE ↗' : 'PRODUCT LINK ↗';
+    const stock={in_stock:'Tersedia',out_of_stock:'Habis',preorder:'Pre-order',pre_order:'Pre-order'}[listing.stock_status]||'Stok belum diverifikasi';
+    status.textContent=(affiliateUrl ? 'SHOP VIA AFFILIATE ↗' : 'PRODUCT LINK ↗')+' · '+stock;
     link.append(name,status);
     marketplaceLinks.append(link);
   });
@@ -468,17 +470,19 @@ async function loadLookbook() {
   if (!grid) return;
   try {
     let looks=[];
+    let databaseAvailable=false;
     try {
       const rows=await readPublishedRows('looks');
+      databaseAvailable=true;
       looks=rows.map(r=>({id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,image_url:r.image_url,publication_status:r.publication_status,detail_url:r.detail_url}));
     } catch(dbError) {
       console.warn('Supabase Lookbook unavailable; using published JSON fallback.',dbError);
     }
-    if(!looks.length){
+    if(!databaseAvailable){
       const response=await fetch('./looks.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Lookbook data could not be loaded');
       const data=await response.json();
-      looks=(data.looks||[]).filter(look => look && look.publication_status==='ready' && typeof look.image_url==='string' && look.image_url.trim() && typeof look.detail_url==='string' && look.detail_url.trim());
+      looks=(data.looks||[]).filter(look => look && look.is_published===true && look.publication_status==='ready' && typeof look.image_url==='string' && look.image_url.trim() && typeof look.detail_url==='string' && look.detail_url.trim());
     }
     grid.replaceChildren();
     looks.filter(look => look.image_url && look.publication_status === 'ready').forEach(look => {
@@ -537,17 +541,17 @@ async function loadCatalog() {
       products=rows.map(r=>{
         const gallery=Array.isArray(r.gallery)?r.gallery.filter(item=>item&&typeof item==='object'&&typeof item.src==='string'&&item.src.trim()):[];
         const mainImage=typeof r.image_url==='string'&&r.image_url.trim()?r.image_url:(gallery[0]?.src||'');
-        return {code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:mainImage,description:r.description||'',gallery,marketplaces:r.marketplaces||{},sizes:Array.isArray(r.sizes)?r.sizes:[]};
+        return {code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,list_price_idr:r.list_price_idr,status:r.status,image_url:mainImage,description:r.description||'',gallery,marketplaces:r.marketplaces||{},sizes:Array.isArray(r.sizes)?r.sizes:[]};
       });
-      if(products.length) source='SUPABASE';
+      source='SUPABASE';
     } catch(dbError) {
       console.warn('Supabase catalog unavailable; using published JSON fallback.',dbError);
     }
-    if(!products.length){
+    if(source!=='SUPABASE'){
       const response=await fetch('./products.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Catalog data could not be loaded');
       const data=await response.json();
-      products=Array.isArray(data.products)?data.products.filter(product=>product&&typeof product==='object').map(product=>{
+      products=Array.isArray(data.products)?data.products.filter(product=>product&&typeof product==='object'&&product.is_published===true).map(product=>{
         const gallery=Array.isArray(product.gallery)?product.gallery.filter(item=>item&&typeof item==='object'&&typeof item.src==='string'&&item.src.trim()):[];
         return {...product,image_url:typeof product.image_url==='string'&&product.image_url.trim()?product.image_url:(gallery[0]?.src||'')};
       }):[];
