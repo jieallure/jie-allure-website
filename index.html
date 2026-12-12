@@ -232,6 +232,26 @@ async function readPublishedRows(table){
  if(error) throw error;
  return data||[];
 }
+const thumbnailManifest = fetch('./thumbnail-manifest.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+function setCatalogImage(img, original, sizes){
+  thumbnailManifest.then(manifest=>{
+    const url=new URL(original,location.href);
+    const base=new URL('./',location.href);
+    const key=url.origin===base.origin&&url.pathname.startsWith(base.pathname)?'./'+url.pathname.slice(base.pathname.length):'';
+    const variants=key&&manifest[key];
+    if(Array.isArray(variants)&&variants.length){
+      img.sizes=sizes;
+      img.srcset=variants.map(v=>v.src+' '+v.width+'w').join(', ');
+      img.addEventListener('error',function restoreOriginal(e){
+        e.stopImmediatePropagation();
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        img.src=original;
+      },{once:true,capture:true});
+    }
+    img.src=original;
+  }).catch(()=>{img.src=original;});
+}
 const marketplaceLabels = {
   shopee: 'Shopee Indonesia',
   tiktok_shop: 'TikTok Shop Indonesia',
@@ -287,7 +307,7 @@ function productCard(product) {
     photo.decoding = 'async';
     photo.setAttribute('fetchpriority','low');
     photo.alt = product.name + ' — JIE ALLURE';
-    photo.src = imageUrl;
+    setCatalogImage(photo,imageUrl,'(max-width: 850px) 50vw, 33vw');
     photo.addEventListener('error', () => {
       image.replaceChildren(placeholder);
       image.append(tag);
@@ -496,7 +516,7 @@ async function loadLookbook() {
       image.decoding = 'async';
       image.setAttribute('fetchpriority','low');
       image.alt = look.title + ' — JIE ALLURE editorial look';
-      image.src = look.image_url;
+      setCatalogImage(image,look.image_url,'(max-width: 850px) 100vw, 33vw');
       image.addEventListener('error', () => {
         const fallback = document.createElement('div');
         fallback.className = 'look-placeholder';
