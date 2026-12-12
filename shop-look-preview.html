@@ -280,6 +280,14 @@ header nav{font-size:18px!important;gap:clamp(16px,3vw,40px)!important;align-ite
 header nav a{font-size:inherit!important;font-weight:500;letter-spacing:.04em;color:#382b25!important}
 .crumb,.crumb a{font-size:15px!important;letter-spacing:.04em;color:#59473e!important;line-height:1.6}
 @media(max-width:760px){header nav{font-size:14px!important;gap:12px!important;flex-wrap:wrap}header nav a:last-child{display:inline!important}.crumb,.crumb a{font-size:12px!important}header{flex-wrap:wrap;row-gap:12px}}
+</style><style>
+/* Edge-to-edge Complete the Look, independent of editorial gallery */
+.intro + .section .product-grid{width:100vw;max-width:none;margin-inline:calc((100% - 100vw)/2);display:grid;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.intro + .section .product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden;transform:none!important}
+.intro + .section .product > :first-child{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border-radius:0!important;min-width:0;align-self:stretch}
+.intro + .section .product-carousel-track img,.intro + .section .shoe-gallery img{width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:4/5;object-fit:cover;display:block}
+.intro + .section .product-body{padding:clamp(24px,5vw,72px)}
+@media(max-width:760px){.intro + .section .product{grid-template-columns:minmax(0,1fr)!important}.intro + .section .product-body{padding:24px 5vw 36px}}
 </style></head>
 <body>
 <div class="announcement">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
