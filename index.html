@@ -116,7 +116,7 @@
 
   <div class="manifesto-image">
     <img
-      src="./assets/burgundy-city-edit-three-quarter.jpg"
+      src="./assets/burgundy-city-edit-three-quarter.jpg" data-editorial-thumbnail="true"
       alt="JIE ALLURE Burgundy City Edit editorial look"
       loading="lazy"
       decoding="async"
@@ -232,13 +232,13 @@ async function readPublishedRows(table){
  if(error) throw error;
  return data||[];
 }
-const thumbnailManifest = fetch('./thumbnail-manifest.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+const thumbnailManifest = /* THUMBNAIL_MANIFEST_START */ {} /* THUMBNAIL_MANIFEST_END */;
 function setCatalogImage(img, original, sizes){
-  thumbnailManifest.then(manifest=>{
+  try{
     const url=new URL(original,location.href);
     const base=new URL('./',location.href);
     const key=url.origin===base.origin&&url.pathname.startsWith(base.pathname)?'./'+url.pathname.slice(base.pathname.length):'';
-    const variants=key&&manifest[key];
+    const variants=key&&thumbnailManifest[key];
     if(Array.isArray(variants)&&variants.length){
       img.sizes=sizes;
       img.srcset=variants.map(v=>v.src+' '+v.width+'w').join(', ');
@@ -249,8 +249,8 @@ function setCatalogImage(img, original, sizes){
         img.src=original;
       },{once:true,capture:true});
     }
-    img.src=original;
-  }).catch(()=>{img.src=original;});
+  }catch(e){}
+  img.src=original;
 }
 const marketplaceLabels = {
   shopee: 'Shopee Indonesia',
