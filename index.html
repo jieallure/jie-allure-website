@@ -999,7 +999,7 @@ object-position: center 18%;
 .hero-photo-only .hero-image img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:3 / 4;object-fit:contain;object-position:center;transform:none!important;filter:none;}
 @media(min-width:851px){
 .hero-photo-only .hero-image{height:clamp(520px,82vh,900px);justify-content:flex-end;padding:0;background:linear-gradient(105deg,#494641,#625e58);}
-.hero-photo-only .hero-image::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(65,61,57,.45),transparent 75%),url('assets/jie-homepage-hero.jpg') left top / 220% auto no-repeat;filter:blur(36px);transform:scale(1.08);}
+.hero-photo-only .hero-image::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(65,61,57,.45),transparent 75%),url('assets/jie-hero-480.webp') left top / 220% auto no-repeat;filter:blur(36px);transform:scale(1.08);}
 .hero-photo-only .hero-image img{width:auto;height:100%;max-width:100%;flex:none;mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 100%);}
 }
 @supports (content-visibility:auto){
@@ -1040,7 +1040,12 @@ object-position: center 18%;
 <section class="hero hero-photo-only" id="home" aria-label="JIE ALLURE editorial portrait">
   <div class="hero-image">
     <img
-      src="./assets/jie-homepage-hero.jpg"
+      src="./assets/jie-homepage-hero.webp"
+      srcset="./assets/jie-hero-480.webp 480w, ./assets/jie-hero-768.webp 768w, ./assets/jie-homepage-hero.webp 1152w"
+      sizes="(min-width: 851px) clamp(390px, 61.5vh, 675px), 100vw"
+      width="1152"
+      height="1536"
+      loading="eager"
       alt="Jie wearing an ivory outfit against a concrete-grey editorial background"
       fetchpriority="high"
       decoding="async"
