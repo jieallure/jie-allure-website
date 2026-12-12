@@ -61,7 +61,9 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
 (async function(){
  const id=new URLSearchParams(location.search).get('look')||'look-01';
  const labels={shopee:'SHOPEE',tokopedia:'TOKOPEDIA'};
+ const safeShopUrl=value=>{if(typeof value!=='string'||!value.trim())return '';try{const url=new URL(value,location.href);return ['https:','http:'].includes(url.protocol)?url.href:'';}catch{return '';}};
  const makeShopLink=(href,label,secondary=false)=>{
+  href=safeShopUrl(href);
   const link=document.createElement(href?'a':'span');
   link.className='shop-link'+(secondary?' secondary':'');
   link.textContent=href?'SHOP VIA '+label+' ↗':label+' · LINK PENDING';
@@ -157,7 +159,7 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
   Object.entries(labels).forEach(([key,label])=>{
    const listing=look.marketplaces?.[key]||{};
    const link=makeShopLink(listing.affiliate_url||listing.product_url,label,key==='tokopedia');
-   if(listing.affiliate_url||listing.product_url)active++;
+   if(link.tagName==='A')active++;
    actions.append(link);
   });
   document.getElementById('lookShopNote').textContent=active
@@ -186,7 +188,7 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
    Object.entries(labels).forEach(([key,label])=>{
     const listing=item.marketplaces?.[key]||{};
     const href=listing.affiliate_url||listing.product_url||(key==='shopee'?item.affiliate_url:null)||(key==='tokopedia'?item.product_url:null);
-    if(href){itemLinks.append(makeShopLink(href,label,key==='tokopedia'));itemLinkCount++;}
+    if(safeShopUrl(href)){itemLinks.append(makeShopLink(href,label,key==='tokopedia'));itemLinkCount++;}
    });
    if(itemLinkCount)body.append(itemLinks);
    card.append(body);grid.append(card);
