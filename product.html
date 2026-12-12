@@ -47,18 +47,20 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 async function getProduct(){
  if(!code)throw new Error('Kode produk tidak ditemukan pada alamat halaman.');
  let product=null;
+ let databaseAvailable=false;
  if(sb){
   try{
    const {data,error}=await sb.from('public_catalog_products').select('*').eq('code',code).maybeSingle();
    if(error)throw error;
+   databaseAvailable=true;
    if(data)product={...data,code:data.code||data.id};
   }catch(error){console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);}
  }
- if(!product){
+ if(!databaseAvailable){
   const response=await fetch('./products.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Katalog tidak dapat dimuat.');
   const data=await response.json();
-  product=(data.products||[]).find(p=>p.code===code);
+  product=(data.products||[]).find(p=>p.code===code&&p.is_published===true);
  }
  if(!product)throw new Error('Produk tidak ditemukan di katalog.');
  return product;
@@ -70,7 +72,9 @@ function render(p){
  const mainImage=gallery[0]?.src||'',colors=Array.isArray(p.available_colors)?p.available_colors:[],sizes=Array.isArray(p.sizes)?p.sizes:[],rating=Number(p.product_rating),verified=p.status==='verified',affiliateEntries=Object.entries(p.marketplaces||{}).filter(([key,m])=>safeUrl(m?.affiliate_url)),hasAffiliateLink=affiliateEntries.length>0;
  $('content').className='layout';
  $('content').innerHTML='<div class="gallery"><img class="hero" id="hero" alt=""><div class="thumbs" id="thumbs" aria-label="Product image gallery"></div></div><div class="info"><div class="eyebrow">'+esc(p.code)+' · '+esc(p.category_label||p.category||'COLLECTION')+'</div><h1>'+esc(p.name)+'</h1><div class="brandline">'+esc(p.brand||'JIE ALLURE SELECTION')+'</div><div class="price">'+esc(money(p.price_idr))+' · '+(verified?'terverifikasi':'detail menunggu verifikasi')+'</div><p class="description">'+esc(p.description||'Detail produk akan diperbarui setelah verifikasi.')+'</p><div class="detail-tags" id="detailTags"></div><div class="meta"><div><span>Kategori</span><strong>'+esc(p.category_label||p.category||'—')+'</strong></div><div><span>Ukuran</span><strong>'+esc(sizes.length?sizes.join(', '):'Periksa di marketplace')+'</strong></div><div><span>Status listing</span><strong>'+esc(verified?'Terverifikasi':'Menunggu verifikasi')+'</strong></div></div><span class="status">'+(verified?'CURATED & VERIFIED':hasAffiliateLink?'AFFILIATE LINK SAVED · DETAILS PENDING':'AFFILIATE LINK NOT ADDED')+'</span><div class="marketplaces" id="marketplaces"></div><p class="note" id="notice"></p></div>';
+ if(typeof p.list_price_idr==='number'&&p.price_idr!=null&&p.list_price_idr>p.price_idr){const original=document.createElement('del');original.textContent=money(p.list_price_idr);original.style.opacity='.65';document.querySelector('.price').prepend(original,document.createTextNode(' '));}
  const hero=$('hero'),thumbs=$('thumbs');
+ hero.addEventListener('error',()=>{const next=gallery.find(x=>x.src!==hero.src&&!x.failed);const failed=gallery.find(x=>x.src===hero.src);if(failed)failed.failed=true;if(next)hero.src=next.src;else hero.style.display='none';});
  if(mainImage){hero.src=mainImage;hero.alt=(p.name||'Produk')+' — JIE ALLURE';}
  else{hero.style.display='none';const msg=document.createElement('p');msg.className='note';msg.textContent='Foto produk belum tersedia.';$('content').querySelector('.gallery').prepend(msg);}
  gallery.forEach((item,index)=>{const b=document.createElement('button');b.className='thumb';b.type='button';b.setAttribute('aria-label','Lihat foto '+(index+1));const im=document.createElement('img');im.src=item.src;im.alt=item.label||p.name||'Foto produk';im.loading='lazy';b.append(im);b.addEventListener('click',()=>{hero.src=item.src;hero.alt=(p.name||'Produk')+' — '+(item.label||'PRODUCT VIEW')});thumbs.append(b)});
@@ -80,9 +84,9 @@ function render(p){
  if(p.sold_count){const el=document.createElement('span');el.textContent=Number(p.sold_count).toLocaleString('id-ID')+' terjual';tags.append(el)}
  if(p.fulfillment_note){const el=document.createElement('span');el.textContent=p.fulfillment_note;tags.append(el)}
  const links=$('marketplaces'),labels={shopee:'Shopee',tiktok_shop:'TikTok Shop',tokopedia:'Tokopedia'};
- affiliateEntries.forEach(([key,m])=>{const url=safeUrl(m.affiliate_url);if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.innerHTML='<span>'+(labels[key]||key)+'</span><strong>LIHAT PRODUK ↗</strong>';links.append(a)});
+ Object.entries(p.marketplaces||{}).forEach(([key,m])=>{const affiliate=safeUrl(m?.affiliate_url),url=affiliate||safeUrl(m?.product_url);if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';const name=document.createElement('span');name.textContent=labels[key]||key;const detail=document.createElement('strong');const stock={in_stock:'Tersedia',out_of_stock:'Habis',preorder:'Pre-order',pre_order:'Pre-order'}[m.stock_status]||'Stok belum diverifikasi';detail.textContent=(affiliate?'AFFILIATE ↗':'PRODUCT LINK ↗')+' · '+stock;a.append(name,detail);links.append(a)});
  if(!links.children.length){$('notice').textContent='Link affiliate belum ditambahkan. Tautan pembelian akan muncul setelah link affiliate disimpan.';}
- else $('notice').textContent=(verified?'Detail produk telah diverifikasi. ':'Detail produk masih menunggu verifikasi harga, stok, varian, dan komisi. ')+'Link affiliate tersedia dan dapat dibuka. Harga dan stok dapat berubah di marketplace. JIE ALLURE dapat menerima komisi dari pembelian yang memenuhi syarat.';
+ else $('notice').textContent=(verified?'Detail produk telah diverifikasi. ':'Detail produk masih menunggu verifikasi harga, stok, varian, dan komisi. ')+'Tautan marketplace tersedia dan dapat dibuka. Harga dan stok dapat berubah di marketplace. JIE ALLURE dapat menerima komisi dari pembelian yang memenuhi syarat.';
 }
 getProduct().then(render).catch(error=>{$('content').className='empty';$('content').textContent=error.message});
 </script>
