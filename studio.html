@@ -228,7 +228,11 @@ function renderList(){
  collection().forEach((item,i)=>{
   const b=document.createElement('button');b.className='entry'+(i===selected?' active':'');
   const title=document.createElement('strong');title.textContent=entryName(item);
-  const meta=document.createElement('small');meta.textContent=item.code||item.id||item.category||item.status||'CONTENT';
+  const meta=document.createElement('small');
+  if(kind==='products'){
+   const links=Object.values(item.marketplaces||{}).filter(m=>/^https?:\\/\\//i.test(m?.affiliate_url||''));
+   meta.textContent=(item.code||'')+' · '+(links.length?'LINK AFFILIATE TERSIMPAN ('+links.length+')':'LINK AFFILIATE BELUM ADA')+' · '+(item.status==='verified'?'VERIFIED':item.status==='draft'?'DRAFT':item.status==='archived'?'ARCHIVED':'DETAIL MENUNGGU VERIFIKASI');
+  }else meta.textContent=item.code||item.id||item.category||item.status||'CONTENT';
   b.append(title,meta);b.addEventListener('click',()=>select(i));$('entries').append(b);
  });
  if(!collection().length){const p=document.createElement('div');p.className='empty';p.textContent='No entries yet.';$('entries').append(p)}
@@ -264,7 +268,7 @@ function renderEditor(){
  $('delete').disabled=isNew||selected<0;$('saveActions').hidden=false;
  const root=document.createElement('form');root.id='contentForm';root.addEventListener('submit',e=>e.preventDefault());
  if(kind==='products'){
-  root.append(section('PRODUCT INFORMATION'),field('PRODUCT CODE','code',draft.code),field('PRODUCT NAME','name',draft.name),field('BRAND','brand',draft.brand),field('CATEGORY','category',draft.category,{options:['outerwear','tops','bottoms','dresses','bags','shoes']}),field('CATEGORY LABEL','category_label',draft.category_label),field('PRICE (IDR)','price_idr',draft.price_idr,{type:'number'}),field('STATUS','status',draft.status,{options:['verification_pending','verified','draft','archived']}),field('PUBLISH ON WEBSITE','is_published',draft.is_published?'yes':'no',{options:['no','yes'],help:'Only choose yes after the product photo, price and affiliate link have been checked.'}),field('MAIN IMAGE PATH','image_url',draft.image_url,{full:true,help:'Example: ./assets/product-photo.jpg'}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('GALLERY JSON','gallery',JSON.stringify(draft.gallery||[],null,2),{full:true,multiline:true,help:'Array objects: [{"src":"./assets/variant.jpg","label":"BLACK"}]'}),field('VERIFICATION NOTES','verification_notes',draft.verification_notes,{full:true,multiline:true}));
+  root.append(section('PRODUCT INFORMATION'),field('PRODUCT CODE','code',draft.code),field('PRODUCT NAME','name',draft.name),field('BRAND','brand',draft.brand),field('CATEGORY','category',draft.category,{options:['outerwear','tops','bottoms','dresses','bags','shoes']}),field('CATEGORY LABEL','category_label',draft.category_label),field('PRICE (IDR)','price_idr',draft.price_idr,{type:'number'}),field('STATUS','status',draft.status,{options:['verification_pending','verified','draft','archived'],help:Object.values(draft.marketplaces||{}).some(m=>/^https?:\\/\\//i.test(m?.affiliate_url||''))?'Link affiliate tersimpan. Status verifikasi terpisah: periksa harga, stok, varian, dan komisi sebelum memilih VERIFIED.':'Belum ada link affiliate. Tambahkan link pada bagian marketplace di bawah.'}),field('PUBLISH ON WEBSITE','is_published',draft.is_published?'yes':'no',{options:['no','yes'],help:'Only choose yes after the product photo, price and affiliate link have been checked.'}),field('MAIN IMAGE PATH','image_url',draft.image_url,{full:true,help:'Example: ./assets/product-photo.jpg'}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('GALLERY JSON','gallery',JSON.stringify(draft.gallery||[],null,2),{full:true,multiline:true,help:'Array objects: [{"src":"./assets/variant.jpg","label":"BLACK"}]'}),field('VERIFICATION NOTES','verification_notes',draft.verification_notes,{full:true,multiline:true}));
   marketFields(root,'shopee',draft.marketplaces?.shopee);
   marketFields(root,'tiktok_shop',draft.marketplaces?.tiktok_shop);
   marketFields(root,'tokopedia',draft.marketplaces?.tokopedia);
