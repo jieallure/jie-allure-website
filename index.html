@@ -1113,6 +1113,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
   .hero-overlay h1 { max-width: 680px; }
 }
 
+
+
+/* Homepage hero: approved photo only, no copy or controls */
+.hero-photo-only{padding:0; margin:0;}
+.hero-photo-only .hero-label,.hero-photo-only .hero-overlay{display:none!important;}
+.hero-photo-only .hero-image{height:auto;min-height:0;max-height:none;aspect-ratio: 3 / 2;overflow:hidden;background:#8b8985;}
+.hero-photo-only .hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:none;}
+@media(max-width:600px){.hero-photo-only .hero-image{aspect-ratio:4 / 5;min-height:0;max-height:none;}}
 </style>
 </head>
 
@@ -1144,21 +1152,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
 
 <main>
 
-<section class="hero" id="home">
-  <div class="hero-label">JIE ALLURE · THE FIRST EDIT</div>
-
+<section class="hero hero-photo-only" id="home" aria-label="JIE ALLURE editorial portrait">
   <div class="hero-image">
     <img
       src="./assets/jie-homepage-hero.jpg"
-      alt="JIE ALLURE editorial portrait of Jie"
+      alt="Jie wearing an ivory outfit against a concrete-grey editorial background"
+      fetchpriority="high"
+      decoding="async"
     >
-
-    <div class="hero-overlay">
-      <div class="eyebrow">THE NEW EDITION — 001</div>
-      <h1>Elegance in<br><em>every detail.</em></h1>
-      
-      <a href="#catalog" class="primary-btn">EXPLORE COLLECTION</a>
-    </div>
   </div>
 </section>
 
