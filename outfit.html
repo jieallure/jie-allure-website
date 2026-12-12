@@ -4,6 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="FAHE Cream Matching Set — JIE ALLURE editorial look detail.">
 <title>FAHE Cream Matching Set — JIE ALLURE</title>
+<meta property="og:site_name" content="JIE ALLURE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JIE ALLURE — Editorial Fashion">
+<meta property="og:description" content="Kurasi fashion dan inspirasi outfit JIE ALLURE.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -96,6 +101,16 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
   }
   if(!look)throw new Error('Look not found or not published yet.');
   document.title=look.title+' — JIE ALLURE';
+ const seoUrl=new URL('https://jieallure.github.io/jie-allure-website/outfit.html');
+ seoUrl.searchParams.set('look',look.id||id);
+ const seoCanonical=document.createElement('link');
+ seoCanonical.rel='canonical';seoCanonical.href=seoUrl.href;
+ document.head.append(seoCanonical);
+ const seoDescription=String(look.description||('Inspirasi outfit '+look.title+' dari JIE ALLURE.')).replace(/\s+/g,' ').trim().slice(0,160);
+ document.querySelector('meta[name="description"]').content=seoDescription;
+ document.querySelector('meta[property="og:title"]').content=document.title;
+ document.querySelector('meta[property="og:description"]').content=seoDescription;
+
   const crumb=document.querySelector('.crumb');
   crumb.replaceChildren();
   const home=document.createElement('a');home.href='./index.html';home.textContent='HOME';
