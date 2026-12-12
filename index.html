@@ -1261,6 +1261,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
       <p id="modalDescription">Discover the collection.</p>
       <div class="modal-meta" id="modalMeta"></div>
       <div class="marketplace-links" id="marketplaceLinks"></div>
+      <a href="./product.html" class="view-details" id="fullProductDetails">VIEW FULL DETAILS ↗</a>
       <a href="#catalog" class="view-details" id="modalBack">BACK TO COLLECTION ↗</a>
     </div>
   </div>
@@ -1441,6 +1442,7 @@ function moveModalGallery(direction){
 }
 function openProduct(product) {
   activeProduct = product;
+  document.getElementById('fullProductDetails').href='./product.html?code='+encodeURIComponent(product.code);
   activeGalleryImages = Array.isArray(product.gallery) ? product.gallery.filter(item => item && item.src) : [];
   activeGalleryIndex = 0;
   const detailImage = product.image_url;
