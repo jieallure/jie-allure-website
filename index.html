@@ -1372,7 +1372,7 @@ function productCard(product) {
   price.textContent = product.status !== 'verified' || product.price_idr == null ? 'Harga menunggu verifikasi' : formatRupiah(product.price_idr);
   const state = document.createElement('span');
   state.className = 'product-state';
-  state.textContent = getProductStatus(product);
+  state.textContent = product.status === 'verified' ? 'CURATED & VERIFIED' : 'UNDER REVIEW · HARGA BELUM FINAL';
   info.append(brand,heading,desc,price,state);
   card.append(image,info);
   card.setAttribute('tabindex','0');
@@ -1485,7 +1485,7 @@ function openProduct(product) {
   if(product.status !== 'verified') {
     const notice=document.createElement('p');
     notice.className='marketplace-pending-note';
-    notice.textContent='Produk sedang diperiksa. Tautan pembelian akan diaktifkan setelah harga, varian, stok, dan tautan affiliate diverifikasi.';
+    notice.textContent='BELUM SIAP DIBELI — Harga, varian, stok, dan tautan affiliate masih diperiksa. Harga yang tercantum belum menjadi harga final.';
     marketplaceLinks.append(notice);
   } else Object.entries(marketplaceLabels).forEach(([key,label])=>{
     const listing=product.marketplaces?.[key] || {};
@@ -1612,8 +1612,8 @@ async function loadCatalog() {
     const verifiedCount=catalogProducts.filter(product=>product.status==='verified').length;
     const reviewCount=catalogProducts.length-verifiedCount;
     catalogStatus.textContent=catalogProducts.length
-      ? catalogProducts.length + ' pieces shown · ' + verifiedCount + ' verified · ' + reviewCount + ' under review · ' + (source==='SUPABASE'?'LIVE DATABASE':'CURRENT CATALOG')
-      : 'New curated selections are being prepared.';
+      ? catalogProducts.length + ' PRODUK DITAMPILKAN · ' + verifiedCount + ' TERVERIFIKASI · ' + reviewCount + ' MENUNGGU VERIFIKASI · ' + (source==='SUPABASE'?'DATABASE LIVE':'KATALOG')
+      : 'Koleksi pilihan sedang disiapkan.';
     renderCatalog();
   } catch(error) {
     catalogStatus.textContent='Katalog belum dapat dimuat.';
