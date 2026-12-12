@@ -173,7 +173,7 @@
     <button class="modal-close" id="closeModal" aria-label="Close">×</button>
     <div class="modal-gallery" id="modalGallery">
       <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous image">‹</button>
-      <img id="modalImage" src="" alt="Selected collection">
+      <img id="modalImage" decoding="async" alt="Selected collection">
       <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next image">›</button>
       <small class="gallery-caption" id="modalImageCaption"></small>
     </div>
@@ -283,10 +283,11 @@ function productCard(product) {
   const imageUrl = product.image_url;
   if (imageUrl) {
     const photo = document.createElement('img');
-    photo.src = imageUrl;
-    photo.alt = product.name + ' — JIE ALLURE';
     photo.loading = 'lazy';
     photo.decoding = 'async';
+    photo.setAttribute('fetchpriority','low');
+    photo.alt = product.name + ' — JIE ALLURE';
+    photo.src = imageUrl;
     photo.addEventListener('error', () => {
       image.replaceChildren(placeholder);
       image.append(tag);
@@ -491,10 +492,11 @@ async function loadLookbook() {
       const visual = document.createElement('div');
       visual.className = 'look-visual';
       const image = document.createElement('img');
-      image.src = look.image_url;
-      image.alt = look.title + ' — JIE ALLURE editorial look';
       image.loading = 'lazy';
       image.decoding = 'async';
+      image.setAttribute('fetchpriority','low');
+      image.alt = look.title + ' — JIE ALLURE editorial look';
+      image.src = look.image_url;
       image.addEventListener('error', () => {
         const fallback = document.createElement('div');
         fallback.className = 'look-placeholder';
