@@ -265,6 +265,16 @@ h3{letter-spacing:-.02em}
 .look-gallery img,.look-gallery figure:first-child img{width:100%;height:100%;min-height:0!important;object-fit:contain;display:block;border-radius:0!important;transform:none!important}
 .product-carousel-track{gap:0!important;padding:0!important;cursor:grab}.product-carousel-track figure{border:0!important;border-radius:0!important;margin:0!important}
 @media(max-width:760px){.look-gallery figure,.look-gallery figure:first-child{flex-basis:100%}}
+</style><style>
+/* Full-bleed preview: edge-to-edge gallery, no internal gutters */
+.look-gallery{width:100vw;max-width:none;margin-inline:calc((100% - 100vw)/2);gap:0!important;background:transparent}
+.look-gallery figure,.look-gallery figure:first-child{flex:0 0 50%;aspect-ratio:2/3;overflow:hidden;background:transparent}
+.look-gallery img,.look-gallery figure:first-child img{object-fit:cover;object-position:center; padding:0!important}
+.product-carousel,.product-carousel-track,.shoe-gallery,.jacket-gallery,.bag-gallery{padding:0!important;gap:0!important;border:0!important;border-radius:0!important}
+.product-carousel-track img,.shoe-gallery img{padding:0!important;object-fit:cover;object-position:center;width:100%;height:auto;aspect-ratio:4/5;min-height:0;max-height:none}
+.product-carousel-track figure{justify-content:flex-start}
+@media(max-width:760px){.look-gallery figure,.look-gallery figure:first-child{flex-basis:100%}.product-carousel,.shoe-gallery{width:100vw;max-width:none;margin-inline:calc((100% - 100vw)/2)}}
+body{overflow-x:clip}
 </style></head>
 <body>
 <div class="announcement">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
