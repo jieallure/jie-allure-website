@@ -341,7 +341,16 @@ function marketFields(root,key,obj={}){
  const clean=value=>(value===undefined||value===null||value==='undefined'||value==='null')?'':String(value);
  const group=document.createElement('div');group.className='marketplace-group';
  const heading=document.createElement('div');heading.className='section-label';heading.textContent=labels[key]||key.toUpperCase();group.append(heading);
- group.append(field('STORE NAME',key+'.store_name',clean(data.store_name)),field('AFFILIATE URL',key+'.affiliate_url',clean(data.affiliate_url),{full:true}),field('PRODUCT URL',key+'.product_url',clean(data.product_url),{full:true}),field('STOCK STATUS',key+'.stock_status',clean(data.stock_status)||'unknown',{options:['unknown','in_stock','out_of_stock','preorder']}));
+ group.append(
+  field('STORE NAME',key+'.store_name',clean(data.store_name)),
+  field('PRICE (IDR)',key+'.price_idr',data.price_idr,{type:'number'}),
+  field('COMMISSION RATE (%)',key+'.commission_rate',data.commission_rate,{type:'number'}),
+  field('STORE RATING',key+'.store_rating',data.store_rating,{type:'number'}),
+  field('STOCK STATUS',key+'.stock_status',clean(data.stock_status)||'unknown',{options:['unknown','in_stock','out_of_stock','preorder','pre_order']}),
+  field('AFFILIATE URL',key+'.affiliate_url',clean(data.affiliate_url),{full:true,help:'Tautan affiliate yang menghasilkan komisi.'}),
+  field('PRODUCT URL',key+'.product_url',clean(data.product_url),{full:true,help:'Tautan listing asli toko, jika tersedia.'}),
+  field('LAST CHECKED',key+'.checked_at',clean(data.checked_at),{help:'Tanggal pemeriksaan listing, misalnya 2026-12-12.'})
+ );
  root.append(group);
 }
 function readForm(){
