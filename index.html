@@ -238,7 +238,7 @@ function setCatalogImage(img, original, sizes){
     const url=new URL(original,location.href);
     const base=new URL('./',location.href);
     const key=url.origin===base.origin&&url.pathname.startsWith(base.pathname)?'./'+url.pathname.slice(base.pathname.length):'';
-    const variants=key&&thumbnailManifest[key];
+    const variants=thumbnailManifest[url.href]||(key&&thumbnailManifest[key]);
     if(Array.isArray(variants)&&variants.length){
       img.sizes=sizes;
       img.srcset=variants.map(v=>v.src+' '+v.width+'w').join(', ');
