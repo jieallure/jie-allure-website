@@ -36,11 +36,15 @@ main{max-width:1280px;margin:auto;padding:28px 5vw 90px}.crumb{font-size:9px;let
 .back{display:inline-block;margin-top:35px;font-size:9px;letter-spacing:1.5px;border-bottom:1px solid;padding-bottom:6px}
 footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify-content:space-between;font-size:8px;letter-spacing:2px}
 @media(max-width:760px){header{height:70px;padding:0 5vw}nav{gap:12px;font-size:8px}.brand{font-size:21px}main{padding:20px 5vw 65px}.product-hero{grid-template-columns:1fr;gap:20px}.main-photo{aspect-ratio:2/3;max-height:680px}.details{padding:10px 0}.section{margin-top:58px}.section-top{display:block}.section-top p{margin-top:12px}.item-grid{grid-template-columns:1fr}.styling{grid-template-columns:1fr;gap:12px}footer{gap:15px;flex-direction:column}}
+
+.skip-link{position:fixed;top:8px;left:8px;z-index:9999;padding:12px 16px;background:#241812;color:#fff;transform:translateY(-150%)}.skip-link:focus{transform:none;outline:2px solid #fff;outline-offset:2px}
+:focus-visible{outline:2px solid #634536;outline-offset:3px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 <div class="announcement">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
-<header><a class="brand" href="./index.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav><a href="./index.html#collections">COLLECTIONS</a><a href="./index.html#catalog">CATALOG</a><a href="./index.html#about">OUR STORY</a></nav></header>
-<main>
+<header><a class="brand" href="./index.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav aria-label="Navigasi utama"><a href="./index.html#collections">COLLECTIONS</a><a href="./index.html#catalog">CATALOG</a><a href="./index.html#about">OUR STORY</a></nav></header>
+<main id="main-content" tabindex="-1">
 <div class="crumb"><a href="./index.html">HOME</a> / <a href="./index.html#catalog">CATALOG</a> / LOOK 01</div>
 <section class="product-hero">
 <div class="gallery"><div class="main-photo" id="heroPhoto"><img id="heroImage" src="./assets/FAHE-cover.webp" alt="Jie mengenakan FAHE Cream Matching Set di depan dinding bata merah"></div><div class="thumbs"><button class="thumb active" type="button" data-image="./assets/FAHE-cover.webp" data-alt="Jie full-body mengenakan FAHE Cream Matching Set"><img src="./assets/FAHE-cover.webp" alt="FAHE editorial cover"></button><button class="thumb" type="button" data-image="./assets/FAHE-portrait.webp" data-alt="Portrait editorial Jie mengenakan outfit cream"><img src="./assets/FAHE-portrait.webp" alt="FAHE editorial portrait"></button><div class="thumb">03</div><div class="thumb">04</div></div></div>
@@ -133,13 +137,13 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
    gallery.slice(0,4).forEach((item,index)=>{
     const button=document.createElement('button');
     button.type='button';button.className='thumb'+(index===0?' active':'');
-    button.setAttribute('aria-label','View '+(item.label||'image '+(index+1)));
+    button.setAttribute('aria-label','View '+(item.label||'image '+(index+1)));button.setAttribute('aria-pressed',String(index===0));
     const image=document.createElement('img');image.src=item.src;image.alt=item.label||look.title||'JIE ALLURE';
     image.loading='lazy';button.append(image);
     button.addEventListener('click',()=>{
      hero.src=item.src;hero.alt=(look.title||'JIE ALLURE')+' — '+(item.label||'editorial image');
-     thumbs.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));
-     button.classList.add('active');
+     thumbs.querySelectorAll('.thumb').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});
+     button.classList.add('active');button.setAttribute('aria-pressed','true');
     });
     thumbs.append(button);
    });
