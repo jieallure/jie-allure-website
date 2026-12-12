@@ -53,6 +53,7 @@ const FILES={products:'products.json',looks:'looks.json',outfits:'outfits.json'}
 const LABELS={products:'Products',looks:'Lookbook',outfits:'Outfits'};
 const LOCAL_KEY="jieallure-studio-local-v1";
 let stores={},kind='products',selected=-1,draft=null,isNew=false;
+let databaseSnapshotLoaded=false;
 const $=id=>document.getElementById(id);
 const clone=x=>JSON.parse(JSON.stringify(x));
 function setStatus(s){$('status').textContent=s}
@@ -98,8 +99,10 @@ async function loadDatabase(){
   if(error)throw error;
   stores[k]={[k]:data.map(row=>fromDbRow(k,row))};
  }
+ databaseSnapshotLoaded=true;
  selected=-1;draft=null;isNew=false;updateCounts();renderList();
- setStatus('Data dimuat langsung dari Supabase.');setDbState('Terhubung · data database sedang digunakan.');
+ setStatus('Snapshot database dimuat langsung dari Supabase. Export JSON sekarang akan memakai data database.');
+ setDbState('Terhubung · snapshot database aktif.');
 }
 async function persistEntry(k,item){
  if(!dbReady)return;
@@ -354,8 +357,16 @@ function downloadJson(data,filename){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function exportData(){downloadJson(stores[kind],FILES[kind]);setStatus(FILES[kind]+' exported. Upload it to the repository to publish.');}
-function exportAll(){for(const [key,file] of Object.entries(FILES))downloadJson(stores[key],file);setStatus('All three JSON files exported. Upload each file to the repository to publish.');}
+function exportData(){
+ if(dbReady&&!databaseSnapshotLoaded){setStatus('Tekan LOAD DATABASE sebelum mengekspor backup Supabase.');return;}
+ downloadJson(stores[kind],FILES[kind]);
+ setStatus(FILES[kind]+' exported from '+(databaseSnapshotLoaded?'the loaded Supabase snapshot':'the current Studio data')+'.');
+}
+function exportAll(){
+ if(dbReady&&!databaseSnapshotLoaded){setStatus('Tekan LOAD DATABASE sebelum mengekspor backup Supabase.');return;}
+ for(const [key,file] of Object.entries(FILES))downloadJson(stores[key],file);
+ setStatus('All three JSON files exported from '+(databaseSnapshotLoaded?'the loaded Supabase snapshot':'the current Studio data')+'.');
+}
 function importData(file){
  const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!Array.isArray(obj[kind]))throw new Error('Expected '+kind+' array not found.');stores[kind]=obj;selected=-1;draft=null;isNew=false;updateCounts();renderList();$('editor').textContent='Select an entry to edit.';saveLocalDraft()}catch(e){setStatus(e.message)}};reader.readAsText(file);
 }
