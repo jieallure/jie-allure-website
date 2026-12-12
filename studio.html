@@ -245,11 +245,7 @@ function renderEditor(){
   root.querySelectorAll('*').forEach(node=>{
    if(node.children.length===0 && node.textContent.trim().toLowerCase()==='undefined')node.remove();
   });
-  // Marketplace headings are rendered by marketFields(); remove their duplicate outer labels.
-  root.querySelectorAll('.section-label').forEach(node=>{
-   const t=node.textContent.trim().toUpperCase();
-   if(['SHOPEE','TIKTOK SHOP','TOKOPEDIA'].includes(t))node.remove();
-  });
+  // Keep marketplace headings rendered by marketFields() visible.
  }
  $('editor').replaceChildren(root);$('editor').className='';
  const imageKey=kind==='products'?'image_url':kind==='looks'?'image_url':'editorial_image';
