@@ -1296,7 +1296,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const productGrid = document.getElementById('productGrid');
 const catalogStatus = document.getElementById('catalogStatus');
@@ -1316,9 +1316,22 @@ let activeProduct = null;
 
 const PUBLIC_SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
 const PUBLIC_SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-const publicSupabase=window.supabase?.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY);
+let supabaseClientPromise;
+function getPublicSupabase(){
+ if(!supabaseClientPromise){
+  supabaseClientPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+   script.async=true;
+   script.onload=()=>{try{resolve(window.supabase.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY));}catch(error){reject(error);}};
+   script.onerror=()=>{script.remove();reject(new Error('Supabase client unavailable'));};
+   document.head.append(script);
+  }).catch(error=>{supabaseClientPromise=null;throw error;});
+ }
+ return supabaseClientPromise;
+}
 async function readPublishedRows(table){
- if(!publicSupabase) throw new Error('Supabase client unavailable');
+ const publicSupabase=await getPublicSupabase();
  const sourceTable=table==='products'?'public_catalog_products':table;
  const baseQuery=publicSupabase.from(sourceTable).select('*');
  const query=table==='products'?baseQuery:baseQuery.eq('is_published',true);
