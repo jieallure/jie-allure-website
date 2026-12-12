@@ -288,6 +288,14 @@ header nav a{font-size:inherit!important;font-weight:500;letter-spacing:.04em;co
 .intro + .section .product-carousel-track img,.intro + .section .shoe-gallery img{width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:4/5;object-fit:cover;display:block}
 .intro + .section .product-body{padding:clamp(24px,5vw,72px)}
 @media(max-width:760px){.intro + .section .product{grid-template-columns:minmax(0,1fr)!important}.intro + .section .product-body{padding:24px 5vw 36px}}
+</style><style>
+.intro + .section .product{grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;align-items:start;background:transparent}
+.intro + .section .product > :first-child{align-self:start;height:auto!important;min-height:0!important}
+.intro + .section .product-carousel-track,.intro + .section .product-carousel-track figure{height:auto!important;min-height:0!important;align-items:start}
+.intro + .section .product-carousel-track img,.intro + .section .shoe-gallery img{aspect-ratio:auto!important;object-fit:contain!important;height:auto!important;max-height:none!important;min-height:0!important}
+.intro + .section .product-body{justify-content:flex-start;padding:clamp(20px,3vw,44px);align-self:start}
+.intro + .section .product-grid{row-gap:24px!important}
+@media(max-width:760px){.intro + .section .product{grid-template-columns:minmax(0,1fr)!important}}
 </style></head>
 <body>
 <div class="announcement">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
