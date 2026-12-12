@@ -42,14 +42,14 @@ const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
 const code=new URLSearchParams(location.search).get('code');
 const $=id=>document.getElementById(id);
 const safeUrl=value=>{if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
-const money=value=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value):'Harga menunggu verifikasi';
+const money=value=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value):'Harga belum diisi';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function getProduct(){
  if(!code)throw new Error('Kode produk tidak ditemukan pada alamat halaman.');
  let product=null;
  if(sb){
   try{
-   const {data,error}=await sb.from('products').select('*').eq('id',code).eq('is_published',true).maybeSingle();
+   const {data,error}=await sb.from('products').select('*').eq('id',code).maybeSingle();
    if(error)throw error;
    if(data)product={...data,code:data.code||data.id};
   }catch(error){console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);}
@@ -58,9 +58,9 @@ async function getProduct(){
   const response=await fetch('./products.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Katalog tidak dapat dimuat.');
   const data=await response.json();
-  product=(data.products||[]).find(p=>p.code===code&&p.is_published===true);
+  product=(data.products||[]).find(p=>p.code===code);
  }
- if(!product)throw new Error('Produk tidak tersedia atau belum dipublikasikan.');
+ if(!product)throw new Error('Produk tidak ditemukan di katalog.');
  return product;
 }
 function render(p){
@@ -68,7 +68,7 @@ function render(p){
  const gallery=[{src:p.image_url,label:'MAIN'},...(Array.isArray(p.gallery)?p.gallery:[])].filter(x=>x&&safeUrl(x.src));
  const mainImage=gallery[0]?.src||'';
  $('content').className='layout';
- $('content').innerHTML='<div class="gallery"><img class="hero" id="hero" alt=""><div class="thumbs" id="thumbs"></div></div><div class="info"><div class="eyebrow">'+esc(p.code)+' · '+esc(p.category_label||p.category||'COLLECTION')+'</div><h1>'+esc(p.name)+'</h1><div class="brandline">'+esc(p.brand||'JIE ALLURE SELECTION')+'</div><div class="price">'+esc(money(p.price_idr))+'</div><p class="description">'+esc(p.description||'Product details will be updated after verification.')+'</p><div class="meta"><div><span>Category</span><strong>'+esc(p.category_label||p.category||'—')+'</strong></div><div><span>Sizes</span><strong>'+esc(Array.isArray(p.sizes)&&p.sizes.length?p.sizes.join(', '):'See marketplace listing')+'</strong></div><div><span>Availability</span><strong>'+esc(p.status==='verified'?'Verified listing':'Under review')+'</strong></div></div><span class="status">'+(p.status==='verified'?'CURATED & VERIFIED':'VERIFICATION PENDING')+'</span><div class="marketplaces" id="marketplaces"></div><p class="note" id="notice"></p></div>';
+ $('content').innerHTML='<div class="gallery"><img class="hero" id="hero" alt=""><div class="thumbs" id="thumbs"></div></div><div class="info"><div class="eyebrow">'+esc(p.code)+' · '+esc(p.category_label||p.category||'COLLECTION')+'</div><h1>'+esc(p.name)+'</h1><div class="brandline">'+esc(p.brand||'JIE ALLURE SELECTION')+'</div><div class="price">'+esc(money(p.price_idr))+(p.status==='verified'?'':' · belum diverifikasi')+'</div><p class="description">'+esc(p.description||'Product details will be updated after verification.')+'</p><div class="meta"><div><span>Category</span><strong>'+esc(p.category_label||p.category||'—')+'</strong></div><div><span>Sizes</span><strong>'+esc(Array.isArray(p.sizes)&&p.sizes.length?p.sizes.join(', '):'See marketplace listing')+'</strong></div><div><span>Availability</span><strong>'+esc(p.status==='verified'?'Verified listing':'Under review')+'</strong></div></div><span class="status">'+(p.status==='verified'?'CURATED & VERIFIED':'VERIFICATION PENDING')+'</span><div class="marketplaces" id="marketplaces"></div><p class="note" id="notice"></p></div>';
  const hero=$('hero'),thumbs=$('thumbs');
  if(mainImage){hero.src=mainImage;hero.alt=p.name+' — JIE ALLURE';}
  else{hero.style.display='none';}
