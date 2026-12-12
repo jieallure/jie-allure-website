@@ -1287,7 +1287,7 @@ body{background:#faf8f4;color:#30251e}header{padding:18px 5%;gap:24px}header nav
       <p id="modalDescription">Discover the collection.</p>
       <div class="modal-meta" id="modalMeta"></div>
       <div class="marketplace-links" id="marketplaceLinks"></div>
-      <a href="./product.html" class="view-details" id="fullProductDetails">VIEW FULL DETAILS ↗</a>
+      <a href="./product-preview.html" class="view-details" id="fullProductDetails">VIEW FULL DETAILS ↗</a>
       <a href="#catalog" class="view-details" id="modalBack">BACK TO COLLECTION ↗</a>
     </div>
   </div>
@@ -1472,7 +1472,7 @@ function moveModalGallery(direction){
 }
 function openProduct(product) {
   activeProduct = product;
-  document.getElementById('fullProductDetails').href='./product.html?code='+encodeURIComponent(product.code);
+  document.getElementById('fullProductDetails').href='./product-preview.html?code='+encodeURIComponent(product.code);
   activeGalleryImages = Array.isArray(product.gallery) ? product.gallery.filter(item => item && item.src) : [];
   activeGalleryIndex = 0;
   const detailImage = product.image_url;
