@@ -1115,40 +1115,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
 
 
 
-/* Homepage hero: show the complete approved 3:4 portrait without cropping */
-.hero-photo-only{padding:0;margin:0;}
+/* Homepage hero: centered editorial portrait, responsive and uncropped */
+.hero.hero-photo-only{padding:24px 5vw 48px;margin:0;background:var(--ivory);}
 .hero-photo-only .hero-label,.hero-photo-only .hero-overlay{display:none!important;}
 .hero-photo-only .hero-image{
-  width:100%;
-  height:auto;
-  min-height:0;
-  max-height:none;
-  aspect-ratio:auto;
-  overflow:visible;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#8b8985;
+  width:min(100%, 480px);height:auto;min-height:0;max-height:none;
+  aspect-ratio:3 / 4;margin:0 auto;overflow:hidden;
+  display:block;background:transparent;
 }
 .hero-photo-only .hero-image img{
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:none;
-  aspect-ratio:3 / 4;
-  object-fit:contain;
-  object-position:center;
-  transform:none!important;
-  filter:none;
+  display:block;width:100%;height:auto;max-height:none;
+  aspect-ratio:3 / 4;object-fit:contain;object-position:center;
+  transform:none!important;filter:none;
 }
 @media(min-width:851px){
-  .hero-photo-only .hero-image img{
-    width:auto;
-    max-width:100%;
-    height:min(82vh, 115vw);
-    aspect-ratio:3 / 4;
-    object-fit:contain;
-  }
+  .hero.hero-photo-only{padding:32px 5vw 56px;}
+  .hero-photo-only .hero-image{width:min(480px, 54vh, 90vw);}
+}
+@media(max-width:600px){
+  .hero.hero-photo-only{padding:16px 5vw 32px;}
+  .hero-photo-only .hero-image{width:min(100%, 390px);}
 }
 </style>
 </head>
