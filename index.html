@@ -1290,7 +1290,8 @@ const PUBLIC_SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
 const publicSupabase=window.supabase?.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY);
 async function readPublishedRows(table){
  if(!publicSupabase) throw new Error('Supabase client unavailable');
- const query=publicSupabase.from(table).select('*').eq('is_published',true);
+ const baseQuery=publicSupabase.from(table).select('*');
+ const query=table==='products'?baseQuery:baseQuery.eq('is_published',true);
  const {data,error}=table==='looks'?await query.eq('publication_status','ready'):await query;
  if(error) throw error;
  return data||[];
@@ -1369,7 +1370,7 @@ function productCard(product) {
   desc.textContent = product.description;
   const price = document.createElement('p');
   price.className = 'product-price';
-  price.textContent = product.status !== 'verified' || product.price_idr == null ? 'Harga menunggu verifikasi' : formatRupiah(product.price_idr);
+  price.textContent = product.price_idr == null ? 'Harga belum diisi' : product.status === 'verified' ? formatRupiah(product.price_idr) : formatRupiah(product.price_idr) + ' · belum diverifikasi';
   const state = document.createElement('span');
   state.className = 'product-state';
   state.textContent = product.status === 'verified' ? 'CURATED & VERIFIED' : 'UNDER REVIEW · HARGA BELUM FINAL';
@@ -1469,7 +1470,7 @@ function openProduct(product) {
   const details = [
     ['Brand',product.brand],
     ['Category',product.category_label],
-    ['Price',product.status === 'verified' ? formatRupiah(product.price_idr) : 'Menunggu verifikasi'],
+    ['Price',product.price_idr == null ? 'Belum diisi' : product.status === 'verified' ? formatRupiah(product.price_idr) : formatRupiah(product.price_idr) + ' · belum diverifikasi'],
     ...(product.sizes?.length ? [['Sizes',product.sizes.join(', ')]] : [])
   ];
   details.forEach(([label,value])=>{
@@ -1485,7 +1486,7 @@ function openProduct(product) {
   if(product.status !== 'verified') {
     const notice=document.createElement('p');
     notice.className='marketplace-pending-note';
-    notice.textContent='BELUM SIAP DIBELI — Harga, varian, stok, dan tautan affiliate masih diperiksa. Harga yang tercantum belum menjadi harga final.';
+    notice.textContent='BELUM SIAP DIBELI — Data produk tetap ditampilkan. Harga di atas adalah harga yang tersimpan dan belum diverifikasi; varian, stok, dan tautan affiliate masih diperiksa.';
     marketplaceLinks.append(notice);
   } else Object.entries(marketplaceLabels).forEach(([key,label])=>{
     const listing=product.marketplaces?.[key] || {};
@@ -1597,7 +1598,7 @@ async function loadCatalog() {
     let source='JSON';
     try {
       const rows=await readPublishedRows('products');
-      products=rows.filter(r=>r.is_published===true && typeof r.image_url==='string' && r.image_url.trim()).map(r=>({code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:r.image_url,description:r.description,gallery:r.gallery||[],marketplaces:r.marketplaces||{},sizes:r.sizes||[]}));
+      products=rows.filter(r=>typeof r.image_url==='string' && r.image_url.trim()).map(r=>({code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:r.image_url,description:r.description,gallery:r.gallery||[],marketplaces:r.marketplaces||{},sizes:r.sizes||[]}));
       if(products.length) source='SUPABASE';
     } catch(dbError) {
       console.warn('Supabase catalog unavailable; using published JSON fallback.',dbError);
@@ -1606,7 +1607,7 @@ async function loadCatalog() {
       const response=await fetch('./products.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Catalog data could not be loaded');
       const data=await response.json();
-      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && product.is_published===true && typeof product.image_url === 'string' && product.image_url.trim()):[];
+      products=Array.isArray(data.products)?data.products.filter(product => product && typeof product === 'object' && typeof product.image_url === 'string' && product.image_url.trim()):[];
     }
     catalogProducts=products;
     const verifiedCount=catalogProducts.filter(product=>product.status==='verified').length;
