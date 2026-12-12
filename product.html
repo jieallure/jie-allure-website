@@ -47,7 +47,8 @@ footer{background:var(--ink);color:var(--paper);padding:28px 6vw;display:flex;ju
 <script>
 const SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
 const SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let sb=null;
+try{sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY)||null;}catch(error){console.warn('Supabase client unavailable');}
 const code=new URLSearchParams(location.search).get('code');
 const $=id=>document.getElementById(id);
 const safeUrl=value=>{if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
@@ -59,7 +60,12 @@ async function getProduct(){
  let databaseAvailable=false;
  if(sb){
   try{
-   const {data,error}=await sb.from('public_catalog_products').select('*').eq('code',code).maybeSingle();
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),10000);
+   let result;
+   try{result=await sb.from('public_catalog_products').select('*').eq('code',code).abortSignal(controller.signal).maybeSingle();}
+   finally{clearTimeout(timer);}
+   const {data,error}=result;
    if(error)throw error;
    databaseAvailable=true;
    if(data)product={...data,code:data.code||data.id};
