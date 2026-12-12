@@ -1095,6 +1095,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-offset:3px}
   .catalog-empty-state .filter-btn{font-size:9px;min-height:40px}
 }
 
+
+/* Desktop hero: rebalance crop while preserving the mobile composition */
+@media (min-width: 851px) {
+  .hero { padding: 14px 3vw 54px; }
+  .hero-image {
+    height: min(660px, 54vw);
+    min-height: 500px;
+    max-height: 660px;
+  }
+  .hero-image img {
+    object-fit: cover;
+    object-position: center 18%;
+  }
+  .hero-overlay { padding: 6.5%; }
+  .hero-overlay h1 { max-width: 680px; }
+}
+
 </style>
 </head>
 
