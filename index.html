@@ -228,8 +228,9 @@ function getPublicSupabase(){
    const script=document.createElement('script');
    script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
    script.async=true;
-   script.onload=()=>{try{resolve(window.supabase.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY));}catch(error){reject(error);}};
-   script.onerror=()=>{script.remove();reject(new Error('Supabase client unavailable'));};
+   const timer=setTimeout(()=>{script.onload=null;script.onerror=null;script.remove();reject(new Error('Supabase client timeout'));},10000);
+   script.onload=()=>{clearTimeout(timer);try{resolve(window.supabase.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY));}catch(error){reject(error);}};
+   script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Supabase client unavailable'));};
    document.head.append(script);
   }).catch(error=>{supabaseClientPromise=null;throw error;});
  }
@@ -240,7 +241,12 @@ async function readPublishedRows(table){
  const sourceTable=table==='products'?'public_catalog_products':table;
  const baseQuery=publicSupabase.from(sourceTable).select('*');
  const query=table==='products'?baseQuery:baseQuery.eq('is_published',true);
- const {data,error}=table==='looks'?await query.eq('publication_status','ready'):await query;
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),10000);
+ let result;
+ try{result=await (table==='looks'?query.eq('publication_status','ready'):query).abortSignal(controller.signal);}
+ finally{clearTimeout(timer);}
+ const {data,error}=result;
  if(error) throw error;
  return data||[];
 }
