@@ -1,8 +1,36 @@
-# JIE ALLURE v1.1 · Keamanan kandidat rilis
+# JIE ALLURE v1.1 · Release Readiness Phase 2
 
-13 Desember 2026 UTC · [PR #1](https://github.com/jieallure/jie-allure-website/pull/1) · [Kode yang diuji](https://github.com/jieallure/jie-allure-website/commit/b8f18bde31315a018642caf91341836e44c37cd2)
+13 Desember 2026 UTC · [PR #1](https://github.com/jieallure/jie-allure-website/pull/1) · [Kode 08e5419](https://github.com/jieallure/jie-allure-website/commit/08e541964e0011af4878da9be6a160a329467d0c)
 
-**Status HOLD.** Kandidat pada branch telah diperketat. Situs produksi dan riwayat lama belum berubah. Belum ada persetujuan rilis. Lihat [checklist produksi](release-checklist.md) dan [rekomendasi SQL](../security/rls-review.md).
+**Keputusan — HOLD.** Simulasi dan pemeriksaan paket lulus. Belum ada otorisasi untuk produksi. [Checklist pemilik dan tim teknis](release-checklist.md) · [Backup MacBook](mac-backup.md) · [Usulan RLS](../security/rls-review.md)
+
+## Bukti pengujian tahap 2
+
+| Pemeriksaan | Hasil |
+|---|---|
+| [GitHub Actions build](https://github.com/jieallure/jie-allure-website/actions/runs/49057575466) | Sinkronisasi publik, staging, thumbnail dan verifikasi file lulus. Upload Pages dan deploy dilewati. |
+| [Simulasi GitHub Actions](https://github.com/jieallure/jie-allure-website/actions/runs/49057575516) | Uji PostgreSQL lokal dan Studio dengan permintaan yang dicegat lulus. Tidak menggunakan kredensial proyek. |
+| Preview toko | Listener privat Cloud pada port 3000 memberi HTTP 200 dengan no-store dan noindex. Paket berisi 51 file. Sebelas jalur terlarang menghasilkan 404. Pengalihan katalog dan penyembunyian produk nonpublik lulus ketika Supabase aktif maupun diblokir. Tautan sementara disampaikan dalam percakapan. |
+| Arsip pemulihan | Alat Mac berhasil memverifikasi dan memulihkan arsip sementara di Linux. Seluruh hash sembilan berkas dan 22 kode cocok. Direktori tujuan yang sudah ada ditolak. Unduhan alat dicocokkan dengan SHA-256. Transfer SSH dari Mac, FileVault dan pemulihan dari drive pemilik belum diuji. |
+
+## Audit Studio
+
+Studio kanonis adalah studio.html. Versi awal gagal memuat JavaScript akibat ekspresi reguler yang salah. Tautan login sebelumnya menunjuk situs produksi. UI juga menyediakan sinkronisasi dan pemulihan dari JSON publik yang tidak lagi memuat metadata lengkap. Risiko utamanya ialah penimpaan metadata oleh snapshot parsial.
+
+- Perbaikan menggunakan callback origin dan path Studio aktif tanpa parameter atau fragmen. Login tidak meminta pembuatan pengguna baru. Kendali tulis, hapus, ekspor dan upload memerlukan verifikasi admin dan snapshot database lengkap. Hasil baca beberapa tabel dimuat sekaligus setelah seluruh halaman berhasil.
+- Studio tidak lagi menyimpan salinan privat baru di localStorage. Draf lokal lama tidak dihapus dan tidak dimuat otomatis. Impor file dibatasi untuk peninjauan. Tombol pemulihan dan sinkronisasi dari snapshot publik dipensiunkan. Gunakan arsip privat untuk pemulihan.
+- Uji Chromium 390 dan 1440 px mencakup parameter magic link, nonadmin, kegagalan baca sebagian, pagination, penolakan simpan sebelum pemuatan, penolakan tulis, kategori kustom, metadata tambahan, pembuatan draf, pembaruan, penghapusan sintetis, ekspor produk, Lookbook, Outfit dan logout. Seluruh sesi memakai SDK tiruan. Tidak ada email, perubahan database aktual atau unggahan ke Storage.
+- Batas audit meliputi autentikasi nyata, perilaku CDN dan SDK aktual, upload media, konkurensi banyak editor, Safari dan origin admin privat. Versi Studio lama bukan kandidat dan tidak disertakan di Pages.
+
+## Simulasi kebijakan
+
+PGlite memakai database baru dalam memori dengan auth.uid tiruan, peran anon dan authenticated, admin sintetis serta contoh tabel datar. Pengujian membaca usulan SQL dari dokumen, menjalankannya di lingkungan sementara dan melakukan rollback. Proyeksi publik hanya menampilkan baris terbit dan tidak membawa atribut internal uji. Pembacaan kolom sensitif oleh anonim ditolak. Pengguna nonadmin tidak memperoleh baris produk atau allowlist, serta tidak bisa menambah baris. Admin dapat melakukan CRUD sintetis. Hak TRUNCATE diperiksa melalui has_table_privilege tanpa menjalankan TRUNCATE.
+
+Pencabutan akses editorial juga memblokir klien lama. Ini membuktikan perlunya migrasi view dan klien sebelum tahap tersebut. Hasil simulasi tidak mengesahkan skema, hak efektif atau kebijakan Storage proyek nyata. Tidak ada SQL yang dikirim ke Supabase.
+
+## Bukti sebelumnya · Final Security Hardening
+
+Bagian berikut menyimpan hasil kandidat keamanan sebelumnya. Skor Lighthouse berasal dari pengujian tersebut. Tahap 2 tidak mengubah tampilan toko atau foto.
 
 ## Data dan pemulihan
 

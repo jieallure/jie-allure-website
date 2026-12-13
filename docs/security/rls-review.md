@@ -1,6 +1,6 @@
-# Usulan SQL Supabase · belum dieksekusi
+# Usulan SQL Supabase · belum diterapkan di server
 
-**Hanya untuk peninjauan.** Tidak ada langkah SQL di CI. Perlu persetujuan tersendiri, backup privat, dan pengujian pada staging. Contoh memakai bentuk tabel datar pada public_catalog_products.sql. schema.sql lama memakai data JSONB. Jangan menjalankan kedua skrip lama sebagai migrasi berurutan. Periksa daftar kolom, dependensi, grant turunan, kepemilikan view, dan kebijakan yang benar-benar terpasang terlebih dahulu.
+**Hanya untuk peninjauan.** CI menjalankan blok contoh hanya di PostgreSQL in-memory dengan data sintetis, tanpa koneksi ke server. Tidak ada SQL yang dikirim ke Supabase. Perlu persetujuan tersendiri, backup privat, dan pengujian pada staging. Contoh memakai bentuk tabel datar pada public_catalog_products.sql. schema.sql lama memakai data JSONB. Jangan menjalankan kedua skrip lama sebagai migrasi berurutan. Periksa daftar kolom, dependensi, grant turunan, kepemilikan view, dan kebijakan yang benar-benar terpasang terlebih dahulu.
 
 ## Pemeriksaan yang diusulkan untuk administrator
 
