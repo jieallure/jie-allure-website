@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="JIE ALLURE — A curated editorial fashion destination.">
@@ -1561,12 +1562,10 @@ async function loadLookbook() {
       looks=rows.map(r=>({id:r.id,edition:r.edition,title:r.title,source:r.source,description:r.description,image_url:r.image_url,publication_status:r.publication_status,detail_url:r.detail_url}));
     } catch(dbError) {
       console.warn('Supabase Lookbook unavailable; using published JSON fallback.',dbError);
-    }
-    if(!looks.length){
       const response=await fetch('./looks.json',{cache:'no-store'});
       if(!response.ok) throw new Error('Lookbook data could not be loaded');
       const data=await response.json();
-      looks=(data.looks||[]).filter(look => look && look.publication_status==='ready' && typeof look.image_url==='string' && look.image_url.trim() && typeof look.detail_url==='string' && look.detail_url.trim());
+      looks=(data.looks||[]).filter(look => look && look.is_published===true && look.publication_status==='ready' && typeof look.image_url==='string' && look.image_url.trim() && typeof look.detail_url==='string' && look.detail_url.trim());
     }
     grid.replaceChildren();
     looks.filter(look => look.image_url && look.publication_status === 'ready').forEach(look => {
