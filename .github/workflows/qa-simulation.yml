@@ -1,0 +1,23 @@
+name: Isolated release simulations
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix qa --ignore-scripts --no-audit --no-fund
+      - name: Test RLS using in-memory PostgreSQL
+        run: node qa/rls.mjs
+      - name: Test Studio with synthetic data and intercepted requests
+        run: CHROMIUM_PATH="$(command -v google-chrome)" node qa/studio.mjs

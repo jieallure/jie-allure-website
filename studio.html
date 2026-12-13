@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{--ink:#281b16;--espresso:#241812;--paper:#faf8f3;--sand:#eee7de;--line:#ded5ca;--muted:#8e8175;--accent:#8a6d58}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
 header{background:var(--espresso);color:#faf8f3;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -30,11 +31,11 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.marketplace-group{grid
 <body>
 <header><div class="brand">JIE ALLURE<small>STUDIO · CONTENT MANAGER</small></div><a href="./index.html">VIEW WEBSITE ↗</a></header>
 <main>
-<div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">DISCARD LOCAL & RELOAD</button><button class="btn secondary" id="exportAll">EXPORT ALL JSON</button></div></div>
+<div class="intro"><div><div class="eyebrow">PRIVATE WORKSPACE · CONTENT OPERATIONS</div><h1>Content Studio</h1><div class="help">Kelola data katalog, Lookbook, dan outfit dalam satu tempat.</div></div><div class="actions"><button class="btn secondary" id="reload">RELOAD PUBLIC SNAPSHOT</button><button class="btn secondary" id="exportAll">EXPORT ALL JSON</button></div></div>
 <div class="notice" id="dbPanel">
 <b>Supabase database</b><div id="dbState" style="margin:8px 0">Memeriksa koneksi…</div>
-<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn" id="dbSync" hidden>SYNC MISSING RECORDS</button><button class="btn secondary" id="dbRestore" hidden>RESTORE MISSING METADATA</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
-<div class="help" id="dbHelp" style="margin-top:8px">Masuk dengan email admin. Setelah login pertama, ID akun akan ditampilkan untuk didaftarkan ke tabel admin_users melalui SQL Editor. Jangan pernah memasukkan secret/service_role key.</div>
+<div class="actions" style="align-items:center"><input id="adminEmail" type="email" placeholder="Email admin" style="max-width:260px"><button class="btn" id="sendMagic">SEND LOGIN LINK</button><button class="btn secondary" id="dbReload" hidden>LOAD DATABASE</button><button class="btn secondary" id="dbLogout" hidden>SIGN OUT</button></div>
+<div class="help" id="dbHelp" style="margin-top:8px">Gunakan akun admin yang sudah terdaftar.</div>
 </div>
 <div class="stats"><div class="stat"><b id="countProducts">—</b><span>PRODUCTS</span></div><div class="stat"><b id="countLooks">—</b><span>LOOKBOOK</span></div><div class="stat"><b id="countOutfits">—</b><span>OUTFITS</span></div></div>
 <div class="tabs"><button class="tab active" data-kind="products">PRODUCTS</button><button class="tab" data-kind="looks">LOOKBOOK</button><button class="tab" data-kind="outfits">OUTFITS</button></div>
@@ -51,8 +52,8 @@ let currentUser=null,dbReady=false;
 const DB_TABLES={products:'products',looks:'looks',outfits:'outfits'};
 const FILES={products:'products.json',looks:'looks.json',outfits:'outfits.json'};
 const LABELS={products:'Products',looks:'Lookbook',outfits:'Outfits'};
-const LOCAL_KEY="jieallure-studio-local-v1";
-let stores={},repositoryStores={},kind='products',selected=-1,draft=null,isNew=false;
+
+let stores={},kind='products',selected=-1,draft=null,isNew=false;
 let databaseSnapshotLoaded=false;
 const $=id=>document.getElementById(id);
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -98,44 +99,80 @@ function fromDbRow(k,r){
   marketplaces:r.marketplaces&&typeof r.marketplaces==='object'?r.marketplaces:{},is_published:r.is_published===true,
   created_at:r.created_at,updated_at:r.updated_at};
 }
+let sessionVersion=0;
+function resetEditor(){
+ selected=-1;draft=null;isNew=false;
+ $('editor').replaceChildren();
+ $('formTitle').textContent='Select an entry';
+ $('saveActions').hidden=true;$('delete').disabled=true;
+}
+function clearSnapshot(){
+ databaseSnapshotLoaded=false;
+ stores=Object.fromEntries(Object.keys(FILES).map(k=>[k,{[k]:[]}]));
+ resetEditor();updateCounts();renderList();
+}
 async function refreshAuth(){
- if(!sb){dbReady=false;currentUser=null;setDbState('Library Supabase tidak termuat.');$('dbHelp').textContent='Browser tidak berhasil memuat Supabase JS dari CDN. Coba buka Studio melalui Chrome dan nonaktifkan pemblokir konten untuk situs ini.';return}
- setDbState('Memeriksa sesi Supabase…');
- let sessionResult;
- try{sessionResult=await withTimeout(sb.auth.getSession(),'Supabase session check');}
- catch(e){dbReady=false;currentUser=null;setDbState('Koneksi Supabase belum terverifikasi: '+e.message);$('dbHelp').textContent='Pemeriksaan sesi tidak selesai. Pastikan koneksi internet aktif, lalu muat ulang halaman. Jika berulang, kirim teks error ini.';return}
- const {data:{session}}=sessionResult;currentUser=session?.user||null;
- if(currentUser){
-  $('dbLogout').hidden=false;
-  $('dbReload').hidden=false;$('dbSync').hidden=false;$('dbRestore').hidden=false;
-  $('dbHelp').textContent='Login aktif. User ID: '+currentUser.id+'. Jika belum terdaftar sebagai admin, jalankan SQL INSERT yang akan saya tampilkan setelah pemeriksaan akses.';
-  const {data:admin,error}=await sb.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();
-  if(error){dbReady=false;setDbState('Login berhasil, tetapi akses admin belum aktif.');$('dbHelp').textContent='Salin User ID ini lalu jalankan di Supabase SQL Editor: INSERT INTO public.admin_users (user_id) VALUES (\''+currentUser.id+'\') ON CONFLICT DO NOTHING; Setelah itu tekan LOAD DATABASE.';return}
-  if(!admin){dbReady=false;setDbState('Akun belum terdaftar sebagai admin.');$('dbHelp').textContent='Login berhasil. Untuk mengaktifkan akun admin ini, salin dan jalankan SQL berikut di Supabase SQL Editor: INSERT INTO public.admin_users (user_id) VALUES (\''+currentUser.id+'\') ON CONFLICT DO NOTHING; Setelah berhasil, tekan LOAD DATABASE.';return}
-  dbReady=true;setDbState('Terhubung sebagai admin.');$('dbHelp').textContent='Database aktif. Perubahan yang disimpan dari Studio akan dikirim ke Supabase.';
- }else{dbReady=false;$('dbLogout').hidden=true;$('dbReload').hidden=true;setDbState('Belum login.');}
+ const version=++sessionVersion;
+ dbReady=false;$('dbReload').hidden=true;
+ try{
+  const {data,error}=await withTimeout(sb.auth.getSession(),'Session');
+  if(version!==sessionVersion)return;
+  if(error)throw error;
+  const user=data.session?.user;
+  if(currentUser?.id!==user?.id)clearSnapshot();
+  currentUser=user||null;
+  $('dbLogout').hidden=!user;
+  if(!user){
+   setDbState('Belum login.');$('dbHelp').textContent='Masuk dengan akun admin yang terdaftar.';
+   return;
+  }
+  const result=await withTimeout(sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle(),'Admin');
+  if(version!==sessionVersion)return;
+  if(result.error||result.data?.user_id!==user.id)throw new Error('Akses admin belum terverifikasi.');
+  dbReady=true;$('dbReload').hidden=false;setDbState('Terhubung sebagai admin.');
+  $('dbHelp').textContent='Tekan LOAD DATABASE sebelum mengedit. Ekspor lengkap hanya untuk penyimpanan privat.';
+ }catch(error){
+  if(version!==sessionVersion)return;
+  clearSnapshot();setDbState('Akses database diblokir.');$('dbHelp').textContent=error.message;
+ }
+}
+function requireSnapshot(){
+ if(!dbReady||!databaseSnapshotLoaded)throw new Error('Login admin dan LOAD DATABASE diperlukan.');
 }
 async function loadDatabase(){
- if(!dbReady)throw new Error('Akun belum memiliki akses admin Supabase.');
+ if(!dbReady)throw new Error('Akses admin diperlukan.');
+ const version=sessionVersion;
+ const snapshot={};
+ databaseSnapshotLoaded=false;
  for(const k of Object.keys(DB_TABLES)){
-  const {data,error}=await sb.from(DB_TABLES[k]).select('*').order('updated_at',{ascending:true});
-  if(error)throw error;
-  stores[k]={[k]:data.map(row=>fromDbRow(k,row))};
+  const rows=[];
+  for(let start=0;;){
+   const {data,error,count}=await sb.from(DB_TABLES[k]).select('*',{count:'exact'}).order('id').range(start,start+499);
+   if(error)throw error;
+   if(!Number.isInteger(count)||(!data.length&&start<count))throw new Error('Snapshot tidak lengkap.');
+   rows.push(...data);start+=data.length;
+   if(start===count)break;
+   if(start>count)throw new Error('Data berubah. Muat ulang.');
+  }
+  if(new Set(rows.map(row=>row.id)).size!==rows.length)throw new Error('ID ganda. Muat ulang.');
+  snapshot[k]={[k]:rows.map(row=>fromDbRow(k,row))};
  }
- databaseSnapshotLoaded=true;
- selected=-1;draft=null;isNew=false;updateCounts();renderList();
- setStatus('Snapshot database dimuat langsung dari Supabase. Export JSON sekarang akan memakai data database.');
- setDbState('Terhubung · snapshot database aktif.');
+ if(version!==sessionVersion||!dbReady)throw new Error('Sesi berubah. Muat ulang.');
+ stores=snapshot;databaseSnapshotLoaded=true;
+ resetEditor();updateCounts();renderList();
+ setStatus('Snapshot database aktif. Simpan ekspor di lokasi privat.');
 }
 async function persistEntry(k,item){
- if(!dbReady)return;
- const {error}=await sb.from(DB_TABLES[k]).upsert(toDbRow(k,item),{onConflict:'id'});
+ requireSnapshot();
+ const row=toDbRow(k,item);
+ const table=sb.from(DB_TABLES[k]);
+ const {error}=await (isNew?table.insert(row):table.update(row).eq('id',row.id)).select('id').single();
  if(error)throw error;
 }
 async function removeEntry(k,item){
- if(!dbReady)return;
- const identity=k==='products'?item.code:item.id;
- const {error}=await sb.from(DB_TABLES[k]).delete().eq('id',identity);
+ requireSnapshot();
+ const identity=item.id||item.code;
+ const {error}=await sb.from(DB_TABLES[k]).delete().eq('id',identity).select('id').single();
  if(error)throw error;
 }
 $('sendMagic').addEventListener('click',async()=>{
@@ -143,82 +180,33 @@ $('sendMagic').addEventListener('click',async()=>{
  const email=$('adminEmail').value.trim();if(!email){setDbState('Masukkan email admin terlebih dahulu.');return}
  const button=$('sendMagic');button.disabled=true;setDbState('Mengirim tautan login…');
  try{
-  const {error}=await withTimeout(sb.auth.signInWithOtp({email,options:{emailRedirectTo:'https://jieallure.github.io/jie-allure-website/studio.html'}}),'Magic Link request',15000);
+  const {error}=await withTimeout(sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}),'Magic Link request',15000);
   setDbState(error?'Gagal mengirim: '+error.message:'Tautan login dikirim. Buka email dan ikuti tautannya, lalu kembali ke Studio.');
  }catch(e){setDbState('Gagal mengirim: '+e.message)}finally{button.disabled=false}
 });
 $('dbReload').addEventListener('click',async()=>{try{await loadDatabase()}catch(e){setDbState('Gagal memuat database: '+e.message)}});
-$('dbRestore').addEventListener('click',async()=>{
- if(!dbReady){setDbState('Login sebagai admin terlebih dahulu.');return}
- const button=$('dbRestore');
- if(!confirm('Pulihkan metadata yang kosong dari katalog products.json? Harga utama, marketplace, tautan affiliate, status verifikasi, gambar utama, dan catatan verifikasi yang sudah ada TIDAK akan ditimpa.'))return;
- button.disabled=true;setDbState('Memeriksa metadata katalog…');
- try{
-  const response=await fetch('./products.json?v='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('products.json tidak dapat dimuat.');
-  const source=await response.json();
-  const sourceByCode=new Map((source.products||[]).map(item=>[item.code,item]));
-  const fillable=['description','sizes','gallery','selection_criteria','last_verified','available_colors','available_sizes','list_price_idr','product_rating','review_count','sold_count','sold_count_label','fulfillment_note'];
-  let updated=0,unchanged=0;
-  for(const current of stores.products.products){
-   const original=sourceByCode.get(current.code);
-   if(!original){unchanged++;continue}
-   const next=clone(current);let changed=false;
-   for(const key of fillable){
-    const value=next[key];
-    const missing=value==null||value===''||(Array.isArray(value)&&value.length===0);
-    const sourceValue=original[key];
-    const sourceHasValue=sourceValue!=null&&sourceValue!==''&&!(Array.isArray(sourceValue)&&sourceValue.length===0);
-    if(missing&&sourceHasValue){next[key]=clone(sourceValue);changed=true}
-   }
-   if(changed){await persistEntry('products',next);const index=stores.products.products.findIndex(item=>item.code===next.code);if(index>=0)stores.products.products[index]=next;updated++}
-   else unchanged++;
-  }
-  updateCounts();renderList();saveLocalDraft();
-  setDbState('Pemulihan metadata selesai · '+updated+' produk diperbarui; '+unchanged+' tidak berubah.');
-  setStatus('Metadata kosong dipulihkan dari katalog. Harga, marketplace, status, gambar utama, dan catatan yang sudah ada tetap dipertahankan.');
- }catch(e){setDbState('Pemulihan metadata gagal: '+e.message)}
- finally{button.disabled=false}
+$('dbLogout').addEventListener('click',async()=>{
+ ++sessionVersion;dbReady=false;currentUser=null;clearSnapshot();
+ $('dbReload').hidden=true;
+ const {error}=await sb.auth.signOut();
+ if(error){setDbState('Gagal keluar. Tutup sesi melalui penyedia login.');return;}
+ await refreshAuth();setStatus('Signed out.');
 });
-$('dbSync').addEventListener('click',async()=>{
- if(!dbReady){setDbState('Login sebagai admin terlebih dahulu.');return}
- const counts=Object.fromEntries(Object.keys(DB_TABLES).map(k=>[k,repositoryStores[k]?.[k]?.length||0]));
- const total=Object.values(counts).reduce((a,b)=>a+b,0);
- if(!confirm('Tambahkan hanya entri katalog yang belum ada di Supabase?\n\nProducts: '+counts.products+'\nLookbook: '+counts.looks+'\nOutfits: '+counts.outfits+'\n\nEntri dengan ID yang sudah ada akan dilewati dan TIDAK ditimpa. Untuk melengkapi metadata kosong, gunakan RESTORE MISSING METADATA.'))return;
- const button=$('dbSync');button.disabled=true;setDbState('Memeriksa '+total+' entri katalog…');
- let inserted=0,skipped=0;
- try{
-  for(const k of Object.keys(DB_TABLES)){
-   const {data,error}=await sb.from(DB_TABLES[k]).select('id');
-   if(error)throw error;
-   const existing=new Set((data||[]).map(row=>row.id));
-   for(const item of (repositoryStores[k]?.[k]||[])){
-    const identity=k==='products'?item.code:item.id;
-    if(existing.has(identity)){skipped++;continue;}
-    await persistEntry(k,item);existing.add(identity);inserted++;
-   }
-  }
-  setDbState('Sinkronisasi aman selesai · '+inserted+' entri baru ditambahkan, '+skipped+' entri lama dilewati.');
-  setStatus('Missing catalog records added. Existing Supabase records were not overwritten.');
- }catch(e){setDbState('Sinkronisasi terhenti: '+e.message+' · Entri yang sudah ditambahkan tetap tersimpan; jalankan lagi untuk melanjutkan.');}
- finally{button.disabled=false;}
-});
-
-$('dbLogout').addEventListener('click',async()=>{await sb.auth.signOut();await refreshAuth();setStatus('Signed out.')});
 if(sb)sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAuth(),0)});
 
-function saveLocalDraft(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify({saved_at:new Date().toISOString(),stores}));setStatus('Saved in this browser. Export JSON to publish changes to the website.')}catch(e){setStatus('Browser storage unavailable. Export JSON to keep your changes.')}}
-function restoreLocalDraft(){try{const raw=localStorage.getItem(LOCAL_KEY);if(!raw)return false;const backup=JSON.parse(raw);if(!backup.stores?.products?.products||!backup.stores?.looks?.looks||!backup.stores?.outfits?.outfits)return false;if(!confirm('A local Studio draft from '+new Date(backup.saved_at).toLocaleString()+' was found. Restore it? Choose Cancel to load the published repository data.'))return false;stores=backup.stores;return true}catch{return false}}
+// No private records in persistent browser storage. Leave legacy drafts untouched.
+function showPrivateExportReminder(){setStatus('Sesi lokal sementara. Ekspor privat sebelum menutup halaman.')}
 async function loadAll(){
- databaseSnapshotLoaded=false;
- setStatus('Loading content data…');
+ clearSnapshot();
+ const version=sessionVersion;
+ const snapshot={};
  for(const [k,file] of Object.entries(FILES)){
-  const res=await fetch('./'+file+'?v='+Date.now(),{cache:'no-store'});
+  const res=await fetch('./'+file,{cache:'no-store'});
   if(!res.ok)throw new Error(file+' could not be loaded');
-  stores[k]=await res.json();
-  repositoryStores[k]=clone(stores[k]);
+  snapshot[k]=await res.json();
  }
- const restored=restoreLocalDraft();updateCounts();renderList();setStatus(restored?'Local draft restored. Export JSON to publish it.':'Published repository data loaded.');
+ if(version!==sessionVersion||databaseSnapshotLoaded)return;
+ stores=snapshot;updateCounts();renderList();setStatus('Snapshot publik. Bukan cadangan admin.');
 }
 function collection(){return stores[kind][kind]}
 function entryName(x){return x.name||x.title||x.internal_name||x.code||x.id||'Untitled'}
@@ -230,7 +218,7 @@ function renderList(){
   const title=document.createElement('strong');title.textContent=entryName(item);
   const meta=document.createElement('small');
   if(kind==='products'){
-   const links=Object.values(item.marketplaces||{}).filter(m=>/^https?:\\/\\//i.test(m?.affiliate_url||''));
+   const links=Object.values(item.marketplaces||{}).filter(m=>/^https:\/\//i.test(m?.affiliate_url||''));
    meta.textContent=(item.code||'')+' · '+(links.length?'LINK AFFILIATE TERSIMPAN ('+links.length+')':'LINK AFFILIATE BELUM ADA')+' · '+(item.status==='verified'?'VERIFIED':item.status==='draft'?'DRAFT':item.status==='archived'?'ARCHIVED':'DETAIL MENUNGGU VERIFIKASI');
   }else meta.textContent=item.code||item.id||item.category||item.status||'CONTENT';
   b.append(title,meta);b.addEventListener('click',()=>select(i));$('entries').append(b);
@@ -268,7 +256,7 @@ function renderEditor(){
  $('delete').disabled=isNew||selected<0;$('saveActions').hidden=false;
  const root=document.createElement('form');root.id='contentForm';root.addEventListener('submit',e=>e.preventDefault());
  if(kind==='products'){
-  root.append(section('PRODUCT INFORMATION'),field('PRODUCT CODE','code',draft.code),field('PRODUCT NAME','name',draft.name),field('BRAND','brand',draft.brand),field('CATEGORY','category',draft.category,{options:['outerwear','tops','bottoms','dresses','bags','shoes']}),field('CATEGORY LABEL','category_label',draft.category_label),field('PRICE (IDR)','price_idr',draft.price_idr,{type:'number'}),field('STATUS','status',draft.status,{options:['verification_pending','verified','draft','archived'],help:Object.values(draft.marketplaces||{}).some(m=>/^https?:\\/\\//i.test(m?.affiliate_url||''))?'Link affiliate tersimpan. Status verifikasi terpisah: periksa harga, stok, varian, dan komisi sebelum memilih VERIFIED.':'Belum ada link affiliate. Tambahkan link pada bagian marketplace di bawah.'}),field('PUBLISH ON WEBSITE','is_published',draft.is_published?'yes':'no',{options:['no','yes'],help:'Only choose yes after the product photo, price and affiliate link have been checked.'}),field('MAIN IMAGE PATH','image_url',draft.image_url,{full:true,help:'Example: ./assets/product-photo.jpg'}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('GALLERY JSON','gallery',JSON.stringify(draft.gallery||[],null,2),{full:true,multiline:true,help:'Array objects: [{"src":"./assets/variant.jpg","label":"BLACK"}]'}),field('VERIFICATION NOTES','verification_notes',draft.verification_notes,{full:true,multiline:true}));
+  root.append(section('PRODUCT INFORMATION'),field('PRODUCT CODE','code',draft.code),field('PRODUCT NAME','name',draft.name),field('BRAND','brand',draft.brand),field('CATEGORY','category',draft.category),field('CATEGORY LABEL','category_label',draft.category_label),field('PRICE (IDR)','price_idr',draft.price_idr,{type:'number'}),field('STATUS','status',draft.status,{options:['verification_pending','verified','draft','archived'],help:Object.values(draft.marketplaces||{}).some(m=>/^https:\/\//i.test(m?.affiliate_url||''))?'Link affiliate tersimpan. Status verifikasi terpisah: periksa harga, stok, varian, dan komisi sebelum memilih VERIFIED.':'Belum ada link affiliate. Tambahkan link pada bagian marketplace di bawah.'}),field('PUBLISH ON WEBSITE','is_published',draft.is_published?'yes':'no',{options:['no','yes'],help:'Only choose yes after the product photo, price and affiliate link have been checked.'}),field('MAIN IMAGE PATH','image_url',draft.image_url,{full:true,help:'Example: ./assets/product-photo.jpg'}),field('DESCRIPTION','description',draft.description,{full:true,multiline:true}),field('GALLERY JSON','gallery',JSON.stringify(draft.gallery||[],null,2),{full:true,multiline:true,help:'Array objects: [{"src":"./assets/variant.jpg","label":"BLACK"}]'}),field('VERIFICATION NOTES','verification_notes',draft.verification_notes,{full:true,multiline:true}));
   marketFields(root,'shopee',draft.marketplaces?.shopee);
   marketFields(root,'tiktok_shop',draft.marketplaces?.tiktok_shop);
   marketFields(root,'tokopedia',draft.marketplaces?.tokopedia);
@@ -301,7 +289,7 @@ function renderEditor(){
  const uploadButton=document.createElement('button');uploadButton.type='button';uploadButton.className='btn secondary';uploadButton.textContent='UPLOAD AS MAIN IMAGE';
  const galleryInput=root.querySelector('[data-key="gallery"]');
  const galleryButton=document.createElement('button');galleryButton.type='button';galleryButton.className='btn secondary';galleryButton.textContent='ADD TO PRODUCT GALLERY';
- const uploadHelp=document.createElement('small');uploadHelp.className='help';uploadHelp.textContent='JPEG, PNG, atau WebP · maksimal 8 MB. Upload memerlukan bucket Supabase jie-allure-products dan akun admin.';
+ const uploadHelp=document.createElement('small');uploadHelp.className='help';uploadHelp.textContent='Bucket publik. Unggah hanya gambar yang sudah disetujui untuk publikasi. JPEG, PNG, atau WebP · maksimal 8 MB.';
  uploadPanel.append(uploadLabel,uploadInput,uploadButton);
  if(kind==='products')uploadPanel.append(galleryButton);
  uploadPanel.append(uploadHelp);previewWrap.append(uploadPanel);root.append(previewWrap);
@@ -309,6 +297,7 @@ function renderEditor(){
  imageInput?.addEventListener('input',updatePreview);updatePreview();
  async function uploadSelected(asGallery){
   try{
+   requireSnapshot();
    if(!dbReady||!currentUser)throw new Error('Login sebagai admin sebelum mengunggah gambar.');
    const file=uploadInput.files?.[0];if(!file)throw new Error('Pilih file gambar terlebih dahulu.');
    if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Format harus JPEG, PNG, atau WebP.');
@@ -358,7 +347,7 @@ function readForm(){
  if(kind==='products'||kind==='outfits')next.marketplaces=next.marketplaces&&typeof next.marketplaces==='object'&&!Array.isArray(next.marketplaces)?next.marketplaces:{};
  $('contentForm').querySelectorAll('[data-key]').forEach(el=>{
   const key=el.dataset.key,val=el.value.trim(),type=el.dataset.type;
-  if(kind==='products'&&key.startsWith('gallery')){try{next.gallery=JSON.parse(val||'[]')}catch{throw new Error('Gallery JSON format is invalid')}return}
+  if(kind==='products'&&key.startsWith('gallery')){try{next.gallery=JSON.parse(val||'[]');if(!Array.isArray(next.gallery))throw new Error()}catch{throw new Error('Gallery JSON format is invalid')}return}
   if(kind==='outfits'&&(key==='items'||key==='marketplaces')){try{next[key]=JSON.parse(val|| (key==='items'?'[]':'{}'))}catch{throw new Error(key+' JSON format is invalid')}return}
   if(key==='is_published'){next.is_published=(val==='yes');return}
   if(key.includes('.')){const [group,prop]=key.split('.');next.marketplaces[group]??={};next.marketplaces[group][prop]=type==='number'?(val===''?null:Number(val)):(val||null);return}
@@ -367,12 +356,13 @@ function readForm(){
  if(kind==='products'&&(!next.code||!next.name))throw new Error('Product code and name are required.');
  if(kind!=='products'&&(!next.id||!next.title))throw new Error('ID and title are required.');
  const identity=kind==='products'?next.code:next.id;
+ if(!isNew&&kind!=='products'&&next.id!==collection()[selected].id)throw new Error('Existing IDs cannot be changed.');
  const duplicate=collection().some((item,index)=>(isNew||index!==selected)&&(kind==='products'?item.code:item.id)===identity);
  if(duplicate)throw new Error('This code or ID already exists. Choose a unique value.');
  const numericValues=kind==='products'?[next.price_idr,...Object.values(next.marketplaces||{}).map(x=>x.price_idr)]:[];
  if(numericValues.some(v=>v!==null&&v!==''&&(!Number.isFinite(Number(v))||Number(v)<0)))throw new Error('Price must be a valid non-negative number.');
  const urls=kind==='products'?Object.values(next.marketplaces||{}).flatMap(x=>[x.affiliate_url,x.product_url]):[];
- for(const value of urls.filter(Boolean)){try{const parsed=new URL(value);if(!['http:','https:'].includes(parsed.protocol))throw new Error()}catch{throw new Error('Marketplace URLs must be valid http or https links.')}}
+ for(const value of urls.filter(Boolean)){try{const parsed=new URL(value);if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw new Error()}catch{throw new Error('Marketplace URLs must be valid HTTPS links.')}}
  return next;
 }
 async function save(){
@@ -383,12 +373,15 @@ async function save(){
    if(!next.image_url||!next.price_idr||!hasAffiliateLink)throw new Error('A product needs a main image, a price, and at least one valid affiliate URL before it can be published.');
   }
   // Persist first: if Supabase rejects the write, keep the editor and local collection unchanged.
-  if(dbReady)await persistEntry(kind,next);
+  requireSnapshot();
+  const version=sessionVersion, editing=draft;
+  await persistEntry(kind,next);
+  if(version!==sessionVersion||editing!==draft||!databaseSnapshotLoaded)return;
+  if(isNew&&kind==='products')next.id=next.code;
   if(isNew){collection().push(next);selected=collection().length-1;}
   else collection()[selected]=next;
-  draft=clone(next);isNew=false;updateCounts();renderList();renderEditor();saveLocalDraft();
-  if(dbReady)setStatus('Saved to Supabase successfully.');
-  else setStatus('Saved as local draft only. Login as an authorized admin to sync to Supabase.');
+  draft=clone(next);isNew=false;updateCounts();renderList();renderEditor();
+  setStatus('Saved to Supabase successfully.');
  }catch(e){setStatus('Save failed: '+e.message)}
 }
 function downloadJson(data,filename){
@@ -396,27 +389,35 @@ function downloadJson(data,filename){
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function exportData(){
- if(dbReady&&!databaseSnapshotLoaded){setStatus('Tekan LOAD DATABASE sebelum mengekspor backup Supabase.');return;}
+ if(!dbReady||!databaseSnapshotLoaded){setStatus('Tekan LOAD DATABASE sebelum mengekspor backup Supabase.');return;}
  downloadJson(stores[kind],FILES[kind]);
  setStatus(FILES[kind]+' exported from '+(databaseSnapshotLoaded?'the loaded Supabase snapshot':'the current Studio data')+'.');
 }
 function exportAll(){
- if(dbReady&&!databaseSnapshotLoaded){setStatus('Tekan LOAD DATABASE sebelum mengekspor backup Supabase.');return;}
+ if(!dbReady||!databaseSnapshotLoaded){setStatus('Tekan LOAD DATABASE sebelum mengekspor backup Supabase.');return;}
  for(const [key,file] of Object.entries(FILES))downloadJson(stores[key],file);
  setStatus('All three JSON files exported from '+(databaseSnapshotLoaded?'the loaded Supabase snapshot':'the current Studio data')+'.');
 }
 function importData(file){
- databaseSnapshotLoaded=false;
- const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!Array.isArray(obj[kind]))throw new Error('Expected '+kind+' array not found.');stores[kind]=obj;selected=-1;draft=null;isNew=false;updateCounts();renderList();$('editor').textContent='Select an entry to edit.';saveLocalDraft()}catch(e){setStatus(e.message)}};reader.readAsText(file);
+ if(!dbReady||databaseSnapshotLoaded){setStatus('Tekan RELOAD PUBLIC SNAPSHOT setelah login untuk meninjau impor tanpa menulis ke database.');return;}
+ const version=sessionVersion, section=kind;
+ const reader=new FileReader();reader.onload=()=>{if(section!==kind||!dbReady||version!==sessionVersion||databaseSnapshotLoaded)return;try{const obj=JSON.parse(reader.result);if(!Array.isArray(obj[kind]))throw new Error('Expected '+kind+' array not found.');stores[kind]=obj;selected=-1;draft=null;isNew=false;updateCounts();renderList();$('editor').textContent='Select an entry to edit.';showPrivateExportReminder()}catch(e){setStatus(e.message)}};reader.readAsText(file);
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;selected=-1;draft=null;isNew=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderList();$('editor').className='empty';$('editor').textContent='Pilih item atau tekan ADD NEW.';$('formTitle').textContent='Select an entry';$('saveActions').hidden=true;$('delete').disabled=true;setStatus('Editing '+LABELS[kind]+'.')}));
 $('add').addEventListener('click',newEntry);$('save').addEventListener('click',save);$('cancel').addEventListener('click',()=>{draft=null;isNew=false;selected=-1;renderList();$('editor').className='empty';$('editor').textContent='Pilih item atau tekan ADD NEW.';$('saveActions').hidden=true;$('formTitle').textContent='Select an entry';$('delete').disabled=true});
-$('delete').addEventListener('click',async()=>{if(selected<0||!confirm('Delete this entry from the current data session?'))return;const target=clone(collection()[selected]);try{await removeEntry(kind,target);collection().splice(selected,1);selected=-1;draft=null;renderList();updateCounts();saveLocalDraft();$('editor').className='empty';$('editor').textContent='Entry deleted.';$('saveActions').hidden=true;$('delete').disabled=true;setStatus(dbReady?'Deleted from Supabase.':'Deleted from local draft only.')}catch(e){setStatus('Delete failed: '+e.message)}});
+$('delete').addEventListener('click',async()=>{
+ if(selected<0||!confirm('Delete this entry from Supabase?'))return;
+ const version=sessionVersion,editing=draft;
+ try{
+  await removeEntry(kind,clone(collection()[selected]));
+  if(version!==sessionVersion||draft!==editing||!databaseSnapshotLoaded)return;
+  collection().splice(selected,1);resetEditor();renderList();updateCounts();
+  setStatus('Deleted from Supabase.');
+ }catch(e){setStatus('Delete failed: '+e.message)}
+});
 $('export').addEventListener('click',exportData);$('exportAll').addEventListener('click',exportAll);$('import').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''});
-$('reload').addEventListener('click',()=>{if(!confirm('Discard the saved local draft and reload published repository data?'))return;localStorage.removeItem(LOCAL_KEY);loadAll().catch(e=>setStatus(e.message))});
-// Start catalogue loading and Supabase authentication checks independently.
-// A failed or slow catalogue request must never leave the database status stuck at its initial message.
-loadAll().catch(e=>{setStatus('Unable to load content: '+e.message);if(!stores.products)setDbState('Katalog gagal dimuat: '+e.message)});
-if(!sb){setDbState('Library Supabase tidak termuat.');$('dbHelp').textContent='Browser tidak berhasil memuat Supabase JS dari CDN. Coba buka Studio melalui Chrome dan nonaktifkan pemblokir konten untuk situs ini.';}
-else{refreshAuth().catch(e=>{dbReady=false;setDbState('Pemeriksaan Supabase gagal: '+e.message);$('dbHelp').textContent='Koneksi Supabase gagal diperiksa. Muat ulang halaman dan kirim pesan error ini jika berulang.'})}
+$('reload').addEventListener('click',()=>{if(!confirm('Tutup sesi pengeditan dan muat snapshot publik?'))return;loadAll().catch(e=>setStatus(e.message))});
+clearSnapshot();
+if(!sb)setDbState('Supabase tidak tersedia.');
+else refreshAuth().then(()=>{if(!currentUser)return loadAll()}).catch(error=>setStatus(error.message));
 </script></body></html>
