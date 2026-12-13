@@ -24,7 +24,7 @@
       "category": "outerwear",
       "category_label": "OUTERWEAR",
       "description": "Jaket burgundy bergaya Korean military dengan kerah tinggi, resleting metal depan, kancing dekoratif statement, panel jahitan horizontal, dan detail manset.",
-      "price_idr": 208390,
+      "price_idr": 229000,
       "sizes": [],
       "image_url": "./assets/calla-zip-jacket-burgundy-final.jpg",
       "status": "verification_pending",
@@ -40,36 +40,35 @@
       ],
       "marketplaces": {
         "shopee": {
+          "price_idr": 229000,
+          "checked_at": null,
           "store_name": "SORINBYHER",
           "product_url": null,
-          "affiliate_url": "https://s.shopee.co.id/1BOUL7m6c0",
-          "price_idr": 208390,
-          "store_rating": null,
-          "stock_status": "pre_order",
-          "checked_at": null,
-          "product_rating": 5,
-          "review_count": 37,
-          "sold_count": 179,
-          "price_note": "Harga voucher Rp208.390; harga pembanding Rp229.000.",
-          "fulfillment_note": "Pre-order; dikirim dalam 7 hari."
-        },
-        "tiktok_shop": {
-          "store_name": null,
-          "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "store_rating": null,
           "stock_status": "unknown",
-          "checked_at": null
+          "store_rating": null,
+          "affiliate_url": "https://s.shopee.co.id/1BOUL7m6c0",
+          "commission_note": "Screenshot Shopee Affiliate menampilkan label Komisi XTRA 7,5%; total komisi belum diverifikasi.",
+          "commission_rate": null
         },
         "tokopedia": {
+          "price_idr": null,
+          "checked_at": null,
           "store_name": null,
           "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "store_rating": null,
           "stock_status": "unknown",
-          "checked_at": null
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        },
+        "tiktok_shop": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
         }
       },
       "gallery": [
@@ -96,7 +95,90 @@
         "WHITE"
       ],
       "fulfillment_note": "Pre-order; dikirim dalam 7 hari (sesuai screenshot listing).",
-      "is_published": true
+      "is_published": true,
+      "id": "JA-001-T"
+    },
+    {
+      "code": "JA-019-S",
+      "name": "Glossy Platform Loafers SK-153",
+      "brand": "FINLYNFASHION",
+      "category": "shoes",
+      "category_label": "SHOES",
+      "description": "Sepatu loafers platform glossy model SK-153 dari FINLYNFASHION, tinggi platform 7 cm. Listing menampilkan pilihan warna hitam dan putih serta ukuran 36–40.",
+      "price_idr": 149744,
+      "sizes": [],
+      "image_url": "./assets/sk153-loafer-main.webp",
+      "status": "verification_pending",
+      "last_verified": null,
+      "verification_notes": "Screenshot Shopee Affiliate terbaru dari pengguna menampilkan judul “FINLYNFASHION Findal Sepatu Loafers Platform Hitam Glossy 7cm Kerja Kondangan SK-153”, harga Rp155.800, Komisi XTRA 10,5%, rating 4,9, 30 terjual, 21 kali dipromosikan, 5 variasi warna/model, dan rentang ukuran 35–41. Data harga dan komisi adalah bukti pada saat screenshot; harga/komisi/stok dapat berubah. Status tetap verification_pending sampai tautan affiliate dan ketersediaan varian diperiksa kembali.",
+      "selection_criteria": [
+        "visual_quality",
+        "competitive_price",
+        "affiliate_commission",
+        "content_potential",
+        "store_credibility",
+        "demand_evidence"
+      ],
+      "marketplaces": {
+        "shopee": {
+          "price_idr": 149744,
+          "checked_at": null,
+          "store_name": "FINLYNFASHION",
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": "https://s.shopee.co.id/3g5pMBm8sX",
+          "commission_rate": null
+        },
+        "tokopedia": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        },
+        "tiktok_shop": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        }
+      },
+      "gallery": [
+        {
+          "src": "./assets/sk153-loafer-main.webp",
+          "label": "BLACK"
+        }
+      ],
+      "product_rating": 4.9,
+      "review_count": 8,
+      "sold_count_label": "30 terjual",
+      "available_colors": [
+        "BLACK",
+        "WHITE",
+        "BLACK GLOSSY",
+        "BLACK LOAFER",
+        "WHITE PLATFORM"
+      ],
+      "available_sizes": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "is_published": true,
+      "id": "JA-019-S",
+      "list_price_idr": null
     },
     {
       "code": "JA-001-P",
@@ -105,7 +187,7 @@
       "category": "bottoms",
       "category_label": "BOTTOMS",
       "description": "Celana jeans wanita/unisex model loose baggy wide-leg berwarna abu-abu muda, potongan panjang dan siluet longgar.",
-      "price_idr": 101184,
+      "price_idr": 109000,
       "sizes": [],
       "image_url": "./assets/grey-baggy-jeans.webp",
       "status": "verification_pending",
@@ -121,31 +203,34 @@
       ],
       "marketplaces": {
         "shopee": {
+          "price_idr": 109000,
+          "checked_at": null,
           "store_name": "MNSY Official Store",
           "product_url": null,
-          "affiliate_url": "https://s.shopee.co.id/9fN2SbT905",
-          "price_idr": 101184,
-          "store_rating": 4.7,
           "stock_status": "unknown",
-          "checked_at": null
-        },
-        "tiktok_shop": {
-          "store_name": null,
-          "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
           "store_rating": null,
-          "stock_status": "unknown",
-          "checked_at": null
+          "affiliate_url": "https://s.shopee.co.id/9fN2SbT905",
+          "commission_rate": null
         },
         "tokopedia": {
+          "price_idr": null,
+          "checked_at": null,
           "store_name": null,
           "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "store_rating": null,
           "stock_status": "unknown",
-          "checked_at": null
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        },
+        "tiktok_shop": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
         }
       },
       "gallery": [
@@ -154,7 +239,127 @@
           "label": "PRODUCT VIEW"
         }
       ],
-      "is_published": true
+      "is_published": true,
+      "id": "JA-001-P",
+      "list_price_idr": null
+    },
+    {
+      "id": "JA-020-P",
+      "code": "JA-020-P",
+      "name": "LL Jeans biru laut",
+      "brand": "LL JEANS",
+      "category": "bottoms",
+      "category_label": "Bottoms",
+      "price_idr": 168520,
+      "status": "verification_pending",
+      "image_url": "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/055ef04e-2f66-40df-a786-5da586c79db2-img_3103.jpeg",
+      "description": "LL Jeans Biru Laut – Highwaist Stretch Palazzo Jeans.",
+      "gallery": [
+        {
+          "src": "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/9550c2a6-9d72-4d2d-b8d4-618f20035395-img_3199.jpeg",
+          "label": "IMG_3199.JPEG"
+        },
+        {
+          "src": "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/f26ac6b6-455c-48da-89ba-ed28dbb28100-img_3200.jpeg",
+          "label": "IMG_3200.JPEG"
+        }
+      ],
+      "marketplaces": {
+        "shopee": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": "LL Jeans Toko",
+          "product_url": "https://s.shopee.co.id/6L6frPo1Np",
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": "https://s.shopee.co.id/4B2DpRlLJC",
+          "commission_rate": null
+        },
+        "tokopedia": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        },
+        "tiktok_shop": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        }
+      },
+      "sizes": [],
+      "is_published": true,
+      "list_price_idr": null
+    },
+    {
+      "id": "JA-020-T",
+      "code": "JA-020-T",
+      "name": "ESSI Haze Jacket",
+      "brand": "ESSI",
+      "category": "outerwear",
+      "category_label": "Outerwear",
+      "price_idr": 331550,
+      "status": "verification_pending",
+      "image_url": "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/JA-020-T/77a4253b-5ff0-4659-87a4-cef9411d452b-9577cd79-f238-4652-bf64-99a4f6df2db3.png",
+      "description": "ESSI Haze Jacket – Cream\n\nA cream-colored jacket featuring a relaxed silhouette and a high neckline. Designed with a front button closure for a clean, versatile look.\n\nProduct Details\n\n* Brand: ESSI\n* Color: Cream\n* Style: Relaxed fit\n* Neckline: High neck\n* Closure: Front buttons\n* Size: All Size (fits up to L)\n* Length: 53 cm\n* Bust circumference: 120 cm",
+      "gallery": [
+        {
+          "src": "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/00d33b6a-64f6-40f3-b2e4-b4c7467aaed2-img_3104.jpeg",
+          "label": "IMG_3104.JPEG"
+        },
+        {
+          "src": "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/2c5e557e-227b-43a4-b442-b03757601023-img_3105.jpeg",
+          "label": "IMG_3105.JPEG"
+        },
+        {
+          "src": "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/a02d1345-a742-404a-a9b8-bd3945cad594-img_3107.jpeg",
+          "label": "IMG_3107.JPEG"
+        }
+      ],
+      "marketplaces": {
+        "shopee": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": "Essi.id",
+          "product_url": "https://s.shopee.co.id/3B9e5vR3co",
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": "https://s.shopee.co.id/5LEBC8Uzsg",
+          "commission_rate": null
+        },
+        "tokopedia": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        },
+        "tiktok_shop": {
+          "price_idr": null,
+          "checked_at": null,
+          "store_name": null,
+          "product_url": null,
+          "stock_status": "unknown",
+          "store_rating": null,
+          "affiliate_url": null,
+          "commission_rate": null
+        }
+      },
+      "sizes": [],
+      "is_published": true,
+      "list_price_idr": null
     },
     {
       "code": "JA-002-T",
@@ -897,7 +1102,7 @@
         "BEIGE"
       ],
       "fulfillment_note": "Estimasi pengiriman 11–12 Desember; bebas pengembalian (sesuai screenshot).",
-      "is_published": true
+      "is_published": false
     },
     {
       "code": "JA-016-B",
@@ -1051,97 +1256,15 @@
           "checked_at": null
         }
       }
-    },
-    {
-      "code": "JA-019-S",
-      "name": "Findal Glossy Platform Loafers SK-153",
-      "brand": "FINLYNFASHION",
-      "category": "shoes",
-      "category_label": "SHOES",
-      "description": "Sepatu loafers platform glossy model SK-153 dari FINLYNFASHION, tinggi platform 7 cm. Listing menampilkan pilihan warna hitam dan putih serta ukuran 36–40.",
-      "price_idr": 155800,
-      "sizes": [],
-      "image_url": "./assets/sk153-loafer-main.webp",
-      "status": "verification_pending",
-      "last_verified": null,
-      "verification_notes": "Screenshot Shopee Affiliate terbaru dari pengguna menampilkan judul “FINLYNFASHION Findal Sepatu Loafers Platform Hitam Glossy 7cm Kerja Kondangan SK-153”, harga Rp155.800, Komisi XTRA 10,5%, rating 4,9, 30 terjual, 21 kali dipromosikan, 5 variasi warna/model, dan rentang ukuran 35–41. Data harga dan komisi adalah bukti pada saat screenshot; harga/komisi/stok dapat berubah. Status tetap verification_pending sampai tautan affiliate dan ketersediaan varian diperiksa kembali.",
-      "selection_criteria": [
-        "visual_quality",
-        "competitive_price",
-        "affiliate_commission",
-        "content_potential",
-        "store_credibility",
-        "demand_evidence"
-      ],
-      "marketplaces": {
-        "shopee": {
-          "store_name": "FINLYNFASHION",
-          "product_url": null,
-          "affiliate_url": "https://s.shopee.co.id/3g5pMBm8sX",
-          "price_idr": 155800,
-          "store_rating": null,
-          "stock_status": "unknown",
-          "checked_at": null,
-          "product_rating": 4.9,
-          "review_count": 8,
-          "sold_count_label": "30 terjual",
-          "fulfillment_note": "Estimasi pengiriman 12–13 Desember; bebas pengembalian (sesuai screenshot).",
-          "price_note": "Harga yang tampil pada screenshot affiliate Rp155.800.",
-          "available_sizes": [
-            35,
-            36,
-            37,
-            38,
-            39,
-            40,
-            41
-          ]
-        },
-        "tiktok_shop": {
-          "store_name": null,
-          "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "store_rating": null,
-          "stock_status": "unknown",
-          "checked_at": null
-        },
-        "tokopedia": {
-          "store_name": null,
-          "product_url": null,
-          "affiliate_url": null,
-          "price_idr": null,
-          "store_rating": null,
-          "stock_status": "unknown",
-          "checked_at": null
-        }
-      },
-      "gallery": [
-        {
-          "src": "./assets/sk153-loafer-main.webp",
-          "label": "BLACK"
-        }
-      ],
-      "product_rating": 4.9,
-      "review_count": 8,
-      "sold_count_label": "30 terjual",
-      "available_colors": [
-        "BLACK",
-        "WHITE",
-        "BLACK GLOSSY",
-        "BLACK LOAFER",
-        "WHITE PLATFORM"
-      ],
-      "available_sizes": [
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41
-      ],
-      "is_published": true
     }
-  ]
+  ],
+  "backup_images": {
+    "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/055ef04e-2f66-40df-a786-5da586c79db2-img_3103.jpeg": "./catalog-backup/71a2a2f75c4e3d0899c9.jpeg",
+    "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/9550c2a6-9d72-4d2d-b8d4-618f20035395-img_3199.jpeg": "./catalog-backup/8eb4588455f014159b38.jpeg",
+    "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/f26ac6b6-455c-48da-89ba-ed28dbb28100-img_3200.jpeg": "./catalog-backup/0118bcb017cbf1b635d0.jpeg",
+    "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/JA-020-T/77a4253b-5ff0-4659-87a4-cef9411d452b-9577cd79-f238-4652-bf64-99a4f6df2db3.png": "./catalog-backup/8d5348186fc674c21767.png",
+    "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/00d33b6a-64f6-40f3-b2e4-b4c7467aaed2-img_3104.jpeg": "./catalog-backup/b061c889d2f792e782d6.jpeg",
+    "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/2c5e557e-227b-43a4-b442-b03757601023-img_3105.jpeg": "./catalog-backup/c53948956e26214ff1b7.jpeg",
+    "https://hxxvdkvklptbxxrzfcyg.supabase.co/storage/v1/object/public/jie-allure-products/products/new-entry/a02d1345-a742-404a-a9b8-bd3945cad594-img_3107.jpeg": "./catalog-backup/01acf7c6035b75f4367f.jpeg"
+  }
 }

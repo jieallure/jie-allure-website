@@ -1347,7 +1347,7 @@ function safeMarketplaceUrl(value) {
   }
 }
 
-// Product images and galleries are managed in products.json.
+// Supabase is authoritative, including an empty published catalog.
 let activeGalleryImages=[];
 let activeGalleryIndex=0;
 
@@ -1618,7 +1618,6 @@ async function loadLookbook() {
 async function loadCatalog() {
   try {
     let products=[];
-    let source='JSON';
     try {
       const rows=await readPublishedRows('products');
       products=rows.map(r=>{
@@ -1626,18 +1625,10 @@ async function loadCatalog() {
         const mainImage=typeof r.image_url==='string'&&r.image_url.trim()?r.image_url:(gallery[0]?.src||'');
         return {code:r.code||r.id,name:r.name,brand:r.brand,category:r.category,category_label:r.category_label,price_idr:r.price_idr,status:r.status,image_url:mainImage,description:r.description||'',gallery,marketplaces:r.marketplaces||{},sizes:Array.isArray(r.sizes)?r.sizes:[]};
       });
-      if(products.length) source='SUPABASE';
     } catch(dbError) {
       console.warn('Supabase catalog unavailable; using published JSON fallback.',dbError);
-    }
-    if(!products.length){
-      const response=await fetch('./products.json',{cache:'no-store'});
-      if(!response.ok) throw new Error('Catalog data could not be loaded');
-      const data=await response.json();
-      products=Array.isArray(data.products)?data.products.filter(product=>product&&typeof product==='object').map(product=>{
-        const gallery=Array.isArray(product.gallery)?product.gallery.filter(item=>item&&typeof item==='object'&&typeof item.src==='string'&&item.src.trim()):[];
-        return {...product,image_url:typeof product.image_url==='string'&&product.image_url.trim()?product.image_url:(gallery[0]?.src||'')};
-      }):[];
+      const {publishedProducts} = await import('./catalog-backup/load.js');
+      products = await publishedProducts();
     }
     catalogProducts=products; renderPreviewFeatures();
     const verifiedCount=catalogProducts.filter(product=>product.status==='verified').length;

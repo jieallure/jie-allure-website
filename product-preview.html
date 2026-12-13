@@ -47,18 +47,19 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 async function getProduct(){
  if(!code)throw new Error('Kode produk tidak ditemukan pada alamat halaman.');
  let product=null;
- if(sb){
-  try{
-   const {data,error}=await sb.from('public_catalog_products').select('*').eq('code',code).maybeSingle();
+ try {
+  if(!sb) throw new Error('Supabase unavailable');
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
+  try {
+   const {data,error}=await sb.from('public_catalog_products').select('*').eq('code',code).abortSignal(controller.signal).maybeSingle();
    if(error)throw error;
    if(data)product={...data,code:data.code||data.id};
-  }catch(error){console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);}
- }
- if(!product){
-  const response=await fetch('./products.json',{cache:'no-store'});
-  if(!response.ok)throw new Error('Katalog tidak dapat dimuat.');
-  const data=await response.json();
-  product=(data.products||[]).find(p=>p.code===code);
+  } finally { clearTimeout(timer); }
+ } catch(error) {
+  console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);
+  const {publishedProducts}=await import('./catalog-backup/load.js');
+  product=(await publishedProducts()).find(p=>p.code===code);
  }
  if(!product)throw new Error('Produk tidak ditemukan di katalog.');
  return product;
