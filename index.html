@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,10 +38,10 @@
 #catalog .filter-btn{font-size:11px;letter-spacing:.6px;min-height:44px;padding:8px 4px;color:#706154}
 #catalog .filter-btn.active{color:var(--espresso);border-bottom:2px solid var(--espresso)}
 #catalog .search-box{flex:1 1 100%;min-width:0;width:100%;font-size:16px;min-height:44px;margin:0;color:var(--espresso)}
-#catalog .product-info h3{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;line-height:1.4;margin:5px 0;letter-spacing:0}
+#catalog .product-info h3{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;line-height:1.4;margin:5px 0;letter-spacing:0}
 #catalog .product-info .product-brand{font-size:10px;letter-spacing:.5px}
 #catalog .product-info .product-price{font-size:13px;font-weight:600;margin-top:6px}
-#catalog .product-tag{top:8px;left:8px;padding:5px 7px;font-size:8px;letter-spacing:.5px;color:var(--espresso)}
+#catalog .product-tag{top:8px;left:8px;padding:5px 7px;font-size:10px;background:var(--ivory);letter-spacing:.5px;color:var(--espresso)}
 #catalog .product-image{aspect-ratio:3/4;height:auto;background:#fff}
 #catalog .product-image img{object-fit:contain}
 @media(max-width:600px){
@@ -53,13 +53,55 @@ header .menu-toggle{min-width:44px;min-height:44px;color:var(--espresso)}
 #catalog .catalog-status{margin-bottom:12px}
 }
 
+
+section[id]{scroll-margin-top:90px}
+a[hidden]{display:none!important}
+#home{position:relative}
+@media(min-width:851px){#home .hero-image{height:min(72vw,clamp(520px,82vh,900px))}}
+.hero-copy{position:absolute;left:8%;top:50%;transform:translateY(-50%);z-index:1;color:white}
+.hero-copy p{font-size:11px;letter-spacing:2.5px}
+.hero-copy h1{font:400 clamp(60px,6.8vw,112px)/1.05 'Playfair Display',serif;letter-spacing:-.035em;margin:22px 0 36px}
+.hero-copy a{display:inline-flex;align-items:center;gap:32px;background:var(--ivory);color:var(--espresso);padding:0 22px;min-height:48px;font-size:14px;font-weight:600}
+.hero-copy a:hover{background:var(--cream)}
+#catalog .catalog-intro{display:block;margin:0}
+#productModal :is(#modalNumber,#modalDescription,.modal-meta span,.view-details,.gallery-caption){color:#5c5047}
+#productModal .modal-info p{font-size:14px}
+#productModal .modal-meta div{font-size:12px}
+#productModal .marketplace-link small{opacity:1;color:#5c5047;font-size:11px;text-align:right}
+#productModal .marketplace-link{gap:12px;font-size:12px}
+#catalog .affiliate-note{font-size:12px;line-height:1.6;color:#65594e;max-width:68ch;margin:0 0 20px}
+#catalog .filters{border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:16px}
+#catalog .search-box{background:white;padding:12px;border:1px solid #92877b}
+#catalog .search-box::placeholder{color:#675e57}
+#catalog .filter-btn:hover{color:var(--espresso);text-decoration:underline}
+#catalog .product-info{overflow-wrap:anywhere}
+#catalog .catalog-empty-state{grid-column:1/-1;overflow-wrap:anywhere}
+@media(min-width:1100px){
+  #catalog .search-box{flex:1 1 300px;max-width:380px;margin-left:auto;font-size:14px}
+  #catalog .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px}
+}
+@media(max-width:850px){
+  #home{display:flex;flex-direction:column-reverse;background:var(--ivory)}
+  .hero-copy{position:static;transform:none;color:var(--espresso);padding:24px 5%;width:100%}
+  .hero-copy h1{font-size:clamp(30px,8.4vw,54px);margin:10px 0 20px}
+  .hero-copy br{display:none}
+  .hero-copy a{background:var(--espresso);color:white;width:100%;justify-content:space-between}
+  .hero-copy a:hover{background:#48362c}
+  .top-note{letter-spacing:1px}
+  #catalog .filters{gap:0 12px}
+  #catalog .search-box{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 
 <body>
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-<div class="top-note">
+<div class="top-note" role="region" aria-label="JIE ALLURE">
   A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE
 </div>
 
@@ -71,7 +113,7 @@ header .menu-toggle{min-width:44px;min-height:44px;color:var(--espresso)}
 
   <nav id="navigation" aria-label="Navigasi utama">
     <a href="#home">Home</a>
-    <a href="#collections">Collections</a>
+    <a hidden href="#collections">Collections</a>
     <a href="#catalog">Catalog</a>
     <a href="./footwear.html">Footwear</a>
     <a href="#about">Our Story</a>
@@ -86,6 +128,11 @@ header .menu-toggle{min-width:44px;min-height:44px;color:var(--espresso)}
 <main id="main-content" tabindex="-1">
 
 <section class="hero hero-photo-only" id="home" aria-label="JIE ALLURE editorial portrait">
+  <div class="hero-copy">
+    <p>JIE ALLURE &nbsp; / &nbsp; THE DAILY EDIT</p>
+    <h1>Everyday<br> <em>Elegance</em></h1>
+    <a href="#catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
+  </div>
   <div class="hero-image">
     <img
       src="./assets/jie-homepage-hero.webp"
@@ -101,15 +148,13 @@ header .menu-toggle{min-width:44px;min-height:44px;color:var(--espresso)}
   </div>
 </section>
 
-<section class="section" id="collections" aria-labelledby="collectionsHeading">
+<section class="section" id="collections" hidden aria-labelledby="collectionsHeading">
   <div class="section-heading">
     <div>
       <small>CURATED SELECTION</small>
-      <h1 id="collectionsHeading">Explore the Edit</h1>
+      <h2 id="collectionsHeading">Explore the Edit</h2>
     </div>
-    <p>
 
-    </p>
   </div>
 
   <div class="lookbook-intro">
@@ -128,14 +173,12 @@ header .menu-toggle{min-width:44px;min-height:44px;color:var(--espresso)}
       <small>THE JIE ALLURE ARCHIVE</small>
       <h2 id="catalogHeading">Curated Collections</h2>
     </div>
-    <p>
 
-    </p>
   </div>
 
   <div class="catalog-intro">
-    <p></p>
-    <p class="affiliate-note">JIE ALLURE may earn a commission when you shop through eligible affiliate links. Prices and availability are confirmed on the marketplace.</p>
+
+    <p class="affiliate-note">We may earn a commission from affiliate links. Check final prices and availability on the marketplace.</p>
   </div>
 
   <div class="filters" role="group" aria-label="Catalog filters">
@@ -197,7 +240,7 @@ header .menu-toggle{min-width:44px;min-height:44px;color:var(--espresso)}
 
     <div class="footer-links" role="navigation" aria-label="Footer navigation">
       <a href="#home">HOME</a>
-      <a href="#collections">COLLECTIONS</a>
+      <a hidden href="#collections">COLLECTIONS</a>
       <a href="#catalog">CATALOG</a>
       <a href="#about">OUR STORY</a>
     </div>
@@ -250,34 +293,23 @@ let activeProduct = null;
 
 const PUBLIC_SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
 const PUBLIC_SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-let supabaseClientPromise;
-function getPublicSupabase(){
- if(!supabaseClientPromise){
-  supabaseClientPromise=new Promise((resolve,reject)=>{
-   const script=document.createElement('script');
-   script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-   script.async=true;
-   const timer=setTimeout(()=>{script.onload=null;script.onerror=null;script.remove();reject(new Error('Supabase client timeout'));},10000);
-   script.onload=()=>{clearTimeout(timer);try{resolve(window.supabase.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY));}catch(error){reject(error);}};
-   script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Supabase client unavailable'));};
-   document.head.append(script);
-  }).catch(error=>{supabaseClientPromise=null;throw error;});
- }
- return supabaseClientPromise;
-}
+// Both endpoints expose published data through Supabase's public REST API.
 async function readPublishedRows(table){
- const publicSupabase=await getPublicSupabase();
- const sourceTable=table==='products'?'public_catalog_products':table;
- const baseQuery=publicSupabase.from(sourceTable).select('*');
- const query=table==='products'?baseQuery:baseQuery.eq('is_published',true);
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),10000);
- let result;
- try{result=await (table==='looks'?query.eq('publication_status','ready'):query).abortSignal(controller.signal);}
- finally{clearTimeout(timer);}
- const {data,error}=result;
- if(error) throw error;
- return data||[];
+  const path = table === 'products'
+    ? 'public_catalog_products?select=*'
+    : 'looks?select=*&is_published=eq.true&publication_status=eq.ready';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(PUBLIC_SUPABASE_URL + '/rest/v1/' + path, {
+      headers: { apikey: PUBLIC_SUPABASE_KEY },
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('Supabase HTTP ' + response.status);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
 }
 const thumbnailManifest = /* THUMBNAIL_MANIFEST_START */ {} /* THUMBNAIL_MANIFEST_END */;
 function setCatalogImage(img, original, sizes){
@@ -353,7 +385,7 @@ function productCard(product) {
     photo.loading = 'lazy';
     photo.decoding = 'async';
     photo.setAttribute('fetchpriority','low');
-    photo.alt = product.name + ' — JIE ALLURE';
+    photo.alt = '';
     setCatalogImage(photo,imageUrl,'(max-width: 850px) 50vw, 33vw');
     photo.addEventListener('error', () => {
       image.replaceChildren(placeholder);
@@ -389,7 +421,7 @@ function productCard(product) {
   card.setAttribute('role','button');
   card.setAttribute('aria-haspopup','dialog');
   card.setAttribute('aria-controls','productModal');
-  card.setAttribute('aria-label','Lihat detail ' + product.name);
+
   card.addEventListener('click',()=>openProduct(product));
   card.addEventListener('keydown',event=>{
     if(event.key==='Enter' || event.key===' '){event.preventDefault();openProduct(product);}
@@ -406,6 +438,7 @@ function renderCatalog() {
     const searchMatch = [product.code,product.name,product.brand,product.description].join(' ').toLowerCase().includes(term);
     return categoryMatch && searchMatch;
   });
+  catalogStatus.textContent = matches.length + (matches.length === 1 ? ' CURATED PIECE' : ' CURATED PIECES');
   if (!matches.length) {
     const emptyWrap = document.createElement('div');
     emptyWrap.className = 'catalog-empty-state';
@@ -428,6 +461,7 @@ function renderCatalog() {
       reset.addEventListener('click', () => {
         filters.forEach(item => {const active=item.dataset.filter==='all';item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
         searchInput.value = '';
+        searchInput.focus();
         renderCatalog();
       });
       emptyWrap.append(reset);
@@ -562,7 +596,10 @@ async function loadLookbook() {
     grid.replaceChildren();
     const visibleLooks = looks.filter(look => look.image_url && look.publication_status === 'ready');
     const section = document.getElementById('collections');
-    if (section) section.hidden = visibleLooks.length === 0;
+    section.hidden = !visibleLooks.length;
+    document.querySelectorAll('a[href="#collections"]').forEach(link => {
+      link.hidden = section.hidden;
+    });
     visibleLooks.forEach(look => {
       const card = document.createElement('article');
       card.className = 'look-card';
@@ -606,7 +643,7 @@ async function loadLookbook() {
       grid.append(card);
     });
   } catch(error) {
-    grid.textContent = 'Lookbook sedang diperbarui.';
+    grid.replaceChildren();
     console.error(error);
   }
 }
@@ -636,11 +673,6 @@ async function loadCatalog() {
       }):[];
     }
     catalogProducts=products;
-    const verifiedCount=catalogProducts.filter(product=>product.status==='verified').length;
-    const reviewCount=catalogProducts.length-verifiedCount;
-    catalogStatus.textContent=catalogProducts.length
-      ? catalogProducts.length + ' CURATED PIECES'
-      : 'Koleksi pilihan sedang disiapkan.';
     renderCatalog();
   } catch(error) {
     catalogStatus.textContent='Katalog belum dapat dimuat.';
@@ -682,6 +714,13 @@ document.addEventListener('keydown',event=>{
  else if(!event.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){event.preventDefault();first.focus();}
 });
 
+document.addEventListener('keydown', event => {
+  const toggle = document.getElementById('menuToggle');
+  if(event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true'){
+    toggle.click();
+    toggle.focus();
+  }
+});
 document.getElementById('menuToggle').addEventListener('click',()=>{
   const expanded=document.getElementById('navigation').classList.toggle('open');
   document.getElementById('menuToggle').setAttribute('aria-expanded',String(expanded));
