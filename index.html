@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="JIE ALLURE — Inspirasi outfit wanita, lookbook editorial, dan kurasi fashion pilihan dengan tautan belanja affiliate.">
@@ -38,7 +39,7 @@
 #catalog .catalog-intro{display:block;margin:8px 0 12px}
 #catalog .affiliate-note{font-size:12px;line-height:1.5;color:#65594e;max-width:none;margin:0}
 #catalog .filters{gap:0 22px;flex-wrap:wrap;overflow:visible;padding:0;border-bottom:1px solid #d9d2c9;margin:0 0 18px}
-#catalog .filter-btn{font-size:14px;letter-spacing:0;text-transform:none;min-height:44px;min-width:44px;padding:0 2px;color:#62574e;border-bottom:2px solid transparent}
+#catalog .filter-btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:14px;letter-spacing:0;text-transform:none;min-height:44px;min-width:44px;padding:0 2px;color:#62574e;border-bottom:2px solid transparent}
 #catalog .filter-btn.active{color:var(--espresso);font-weight:600;border-color:currentColor}
 #catalog .catalog-status{margin:0 0 0 auto;font-size:12px;letter-spacing:0}
 .catalog-search{width:min(32%,340px);display:flex;align-items:center;gap:10px;border-bottom:1px solid #85786d}
@@ -196,12 +197,6 @@ a[hidden]{display:none!important}
 
   <div class="filters" role="group" aria-label="Catalog filters">
     <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">All</button>
-    <button class="filter-btn" data-filter="outerwear" type="button" aria-pressed="false">Outerwear</button>
-    <button class="filter-btn" data-filter="tops" type="button" aria-pressed="false">Tops</button>
-    <button class="filter-btn" data-filter="bottoms" type="button" aria-pressed="false">Bottoms</button>
-    <button class="filter-btn" data-filter="dresses" type="button" aria-pressed="false">Dresses</button>
-    <button class="filter-btn" data-filter="bags" type="button" aria-pressed="false">Bags</button>
-    <button class="filter-btn" data-filter="shoes" type="button" aria-pressed="false">Shoes</button>
     <div class="catalog-status" id="catalogStatus" role="status">Loading…</div>
   </div>
   <div class="product-grid" id="productGrid"></div>
@@ -288,7 +283,8 @@ a[hidden]{display:none!important}
 <script>
 const productGrid = document.getElementById('productGrid');
 const catalogStatus = document.getElementById('catalogStatus');
-const filters = document.querySelectorAll('.filter-btn');
+const filterBar = document.querySelector('.filters');
+const filters = filterBar.getElementsByClassName('filter-btn');
 const searchInput = document.getElementById('searchInput');
 const modal = document.getElementById('productModal');
 const modalImage = document.getElementById('modalImage');
@@ -361,8 +357,8 @@ function getProductStatus(product) {
 function safeMarketplaceUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
   try {
-    const url = new URL(value, window.location.href);
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
   } catch {
     return '';
   }
@@ -464,7 +460,7 @@ function renderCatalog() {
       reset.className = 'filter-btn';
       reset.textContent = 'VIEW ALL ITEMS';
       reset.addEventListener('click', () => {
-        filters.forEach(item => {const active=item.dataset.filter==='all';item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+        selectFilter(filters[0]);
         searchInput.value = '';
         searchInput.focus();
         renderCatalog();
@@ -496,18 +492,16 @@ function openProduct(product) {
   modalReturnFocus=document.activeElement;
   activeProduct = product;
   document.getElementById('fullProductDetails').href='./product.html?code='+encodeURIComponent(product.code);
-  activeGalleryImages = Array.isArray(product.gallery) ? product.gallery.filter(item => item && item.src) : [];
+  const gallery = Array.isArray(product.gallery) ? product.gallery : [];
+  const images = new Map();
+  if(product.image_url) images.set(product.image_url, {src:product.image_url,label:'MAIN'});
+  for(const item of gallery){
+    if(item?.src) images.set(item.src, {src:item.src,label:item.label || 'PRODUCT VIEW'});
+  }
+  activeGalleryImages = [...images.values()];
   activeGalleryIndex = 0;
-  const detailImage = product.image_url;
   if (activeGalleryImages.length) {
-    modalGallery.classList.add('has-gallery');
     renderModalGallery();
-  } else if (detailImage) {
-    modalGallery.classList.remove('has-gallery');
-    modalImage.src = detailImage;
-    modalImage.alt = product.name + ' — JIE ALLURE';
-    modalImage.style.display = 'block';
-    modalImageCaption.textContent = '';
   } else {
     modalGallery.classList.remove('has-gallery');
     modalImage.removeAttribute('src');
@@ -568,13 +562,43 @@ modalImage.addEventListener('touchend',event=>{
   const delta=event.changedTouches[0].clientX-galleryTouchStartX;
   if(Math.abs(delta)>42) moveModalGallery(delta<0?1:-1);
 },{passive:true});
-filters.forEach(button=>{
-  button.addEventListener('click',()=>{
-    filters.forEach(item=>{item.classList.remove('active');item.setAttribute('aria-pressed','false');});
-    button.classList.add('active');
-    button.setAttribute('aria-pressed','true');
-    renderCatalog();
-  });
+function buildFilters(products){
+  const categories = new Map();
+  for (const product of products) {
+    const key = String(product.category || '').trim().toLowerCase();
+    product.category = key;
+    if (!key || key === 'all' || categories.has(key)) continue;
+    const label = String(product.category_label || key).trim().replace(/[-_]+/g,' ');
+    categories.set(key, label === label.toUpperCase() || label === key
+      ? label.charAt(0).toUpperCase() + label.slice(1).toLowerCase() : label);
+  }
+  const order = ['outerwear','tops','bottoms','dresses','bags','shoes'];
+  const buttons = document.createDocumentFragment();
+  for (const key of new Set([...order, ...categories.keys()])) {
+    if (!categories.has(key)) continue;
+    const button = document.createElement('button');
+    button.className = 'filter-btn';
+    button.type = 'button';
+    button.dataset.filter = key;
+    button.textContent = categories.get(key);
+    button.setAttribute('aria-pressed','false');
+    buttons.append(button);
+  }
+  filterBar.querySelectorAll('button:not([data-filter="all"])').forEach(button => button.remove());
+  catalogStatus.before(buttons);
+  selectFilter(filters[0]);
+}
+function selectFilter(button){
+  for (const item of filters) {
+    item.classList.toggle('active', item === button);
+    item.setAttribute('aria-pressed', String(item === button));
+  }
+}
+filterBar.addEventListener('click', event => {
+  const button = event.target.closest('button[data-filter]');
+  if (!button) return;
+  selectFilter(button);
+  renderCatalog();
 });
 searchInput.addEventListener('input',renderCatalog);
 
@@ -641,7 +665,15 @@ async function loadLookbook() {
       caption.append(number,title,description,status);
       const detailLink = document.createElement('a');
       detailLink.className = 'look-status';
-      detailLink.href = look.detail_url || ('./outfit.html?look=' + encodeURIComponent(look.id));
+      detailLink.href = './outfit.html?look=' + encodeURIComponent(look.id);
+      if (look.detail_url) {
+        try {
+          const target = new URL(look.detail_url, location.href);
+          if (target.origin === location.origin && ['http:', 'https:'].includes(target.protocol)) {
+            detailLink.href = target.href;
+          }
+        } catch { /* Keep the local outfit link. */ }
+      }
       detailLink.textContent = 'VIEW LOOK & SHOP PIECES ↗';
       caption.append(detailLink);
       card.append(visual,caption);
@@ -678,10 +710,7 @@ async function loadCatalog() {
       }):[];
     }
     catalogProducts=products;
-    const categories = new Set(products.map(product => product.category));
-    filters.forEach(button => {
-      button.hidden = button.dataset.filter !== 'all' && !categories.has(button.dataset.filter);
-    });
+    buildFilters(products);
     renderCatalog();
   } catch(error) {
     catalogStatus.textContent='Katalog belum dapat dimuat.';
@@ -742,7 +771,12 @@ document.getElementById('newsletterForm').addEventListener('submit',event=>{
   alert('Thank you for your interest in JIE ALLURE!');
   event.target.reset();
 });
-loadLookbook();
+loadLookbook().then(() => {
+  if (location.hash !== '#collections') return;
+  const section = document.getElementById('collections');
+  if (section.hidden) history.replaceState(null, '', '#catalog');
+  (section.hidden ? document.getElementById('catalog') : section).scrollIntoView();
+});
 loadCatalog();
 </script>
 

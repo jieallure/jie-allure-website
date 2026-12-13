@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Product details — JIE ALLURE curated fashion archive.">
@@ -52,6 +53,13 @@ try{sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY)||null;}catch(err
 const code=new URLSearchParams(location.search).get('code');
 const $=id=>document.getElementById(id);
 const safeUrl=value=>{if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
+function marketplaceUrl(value){
+ if(typeof value!=='string')return '';
+ try{
+  const url=new URL(value);
+  return url.protocol==='https:' && !url.username && !url.password ? url.href : '';
+ }catch{return '';}
+}
 const money=value=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value):'Harga belum diisi';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function getProduct(){
@@ -94,7 +102,7 @@ function render(p){
 
  const raw=[{src:p.image_url,label:'MAIN'},...(Array.isArray(p.gallery)?p.gallery:[])],seen=new Set();
  const gallery=raw.filter(item=>{if(!item||typeof item!=='object')return false;const src=safeUrl(item.src);if(!src||seen.has(src))return false;seen.add(src);return true}).map(item=>({...item,src:safeUrl(item.src)}));
- const mainImage=gallery[0]?.src||'',colors=Array.isArray(p.available_colors)?p.available_colors:[],sizes=Array.isArray(p.sizes)?p.sizes:[],rating=Number(p.product_rating),verified=p.status==='verified',affiliateEntries=Object.entries(p.marketplaces||{}).filter(([key,m])=>safeUrl(m?.affiliate_url)),hasAffiliateLink=affiliateEntries.length>0;
+ const mainImage=gallery[0]?.src||'',colors=Array.isArray(p.available_colors)?p.available_colors:[],sizes=Array.isArray(p.sizes)?p.sizes:[],rating=Number(p.product_rating),verified=p.status==='verified',affiliateEntries=Object.entries(p.marketplaces||{}).filter(([key,m])=>marketplaceUrl(m?.affiliate_url)),hasAffiliateLink=affiliateEntries.length>0;
  $('content').className='layout';
  $('content').innerHTML='<div class="gallery"><img class="hero" id="hero" alt=""><div class="thumbs" id="thumbs" aria-label="Product image gallery"></div></div><div class="info"><div class="eyebrow">'+esc(p.code)+' · '+esc(p.category_label||p.category||'COLLECTION')+'</div><h1>'+esc(p.name)+'</h1><div class="brandline">'+esc(p.brand||'JIE ALLURE SELECTION')+'</div><div class="price">'+esc(money(p.price_idr))+' · '+(verified?'terverifikasi':'detail menunggu verifikasi')+'</div><p class="description">'+esc(p.description||'Detail produk akan diperbarui setelah verifikasi.')+'</p><div class="detail-tags" id="detailTags"></div><div class="meta"><div><span>Kategori</span><strong>'+esc(p.category_label||p.category||'—')+'</strong></div><div><span>Ukuran</span><strong>'+esc(sizes.length?sizes.join(', '):'Periksa di marketplace')+'</strong></div><div><span>Status listing</span><strong>'+esc(verified?'Terverifikasi':'Menunggu verifikasi')+'</strong></div></div><span class="status">'+(verified?'CURATED & VERIFIED':hasAffiliateLink?'AFFILIATE LINK SAVED · DETAILS PENDING':'AFFILIATE LINK NOT ADDED')+'</span><div class="marketplaces" id="marketplaces"></div><p class="note" id="notice"></p></div>';
  if(typeof p.list_price_idr==='number'&&p.price_idr!=null&&p.list_price_idr>p.price_idr){const original=document.createElement('del');original.textContent=money(p.list_price_idr);original.style.opacity='.65';document.querySelector('.price').prepend(original,document.createTextNode(' '));}
@@ -109,7 +117,7 @@ function render(p){
  if(p.sold_count){const el=document.createElement('span');el.textContent=Number(p.sold_count).toLocaleString('id-ID')+' terjual';tags.append(el)}
  if(p.fulfillment_note){const el=document.createElement('span');el.textContent=p.fulfillment_note;tags.append(el)}
  const links=$('marketplaces'),labels={shopee:'Shopee',tiktok_shop:'TikTok Shop',tokopedia:'Tokopedia'};
- Object.entries(p.marketplaces||{}).forEach(([key,m])=>{const affiliate=safeUrl(m?.affiliate_url),url=affiliate||safeUrl(m?.product_url);if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';const name=document.createElement('span');name.textContent=labels[key]||key;const detail=document.createElement('strong');const stock={in_stock:'Tersedia',out_of_stock:'Habis',preorder:'Pre-order',pre_order:'Pre-order'}[m.stock_status]||'Stok belum diverifikasi';detail.textContent=(affiliate?'AFFILIATE ↗':'PRODUCT LINK ↗')+' · '+stock;a.append(name,detail);links.append(a)});
+ Object.entries(p.marketplaces||{}).forEach(([key,m])=>{const affiliate=marketplaceUrl(m?.affiliate_url),url=affiliate||marketplaceUrl(m?.product_url);if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer sponsored';const name=document.createElement('span');name.textContent=labels[key]||key;const detail=document.createElement('strong');const stock={in_stock:'Tersedia',out_of_stock:'Habis',preorder:'Pre-order',pre_order:'Pre-order'}[m.stock_status]||'Stok belum diverifikasi';detail.textContent=(affiliate?'AFFILIATE ↗':'PRODUCT LINK ↗')+' · '+stock;a.append(name,detail);links.append(a)});
  if(!links.children.length){$('notice').textContent='Link affiliate belum ditambahkan. Tautan pembelian akan muncul setelah link affiliate disimpan.';}
  else $('notice').textContent=(verified?'Detail produk telah diverifikasi. ':'Detail produk masih menunggu verifikasi harga, stok, varian, dan komisi. ')+'Tautan marketplace tersedia dan dapat dibuka. Harga dan stok dapat berubah di marketplace. JIE ALLURE dapat menerima komisi dari pembelian yang memenuhi syarat.';
 }
