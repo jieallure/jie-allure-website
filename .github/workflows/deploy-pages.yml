@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -20,21 +20,32 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify published catalog against Supabase
+        run: python scripts/check-catalog-backup.py
+      - name: Stage public files only
+        run: python scripts/stage-public.py
       - name: Generate responsive thumbnails
+        working-directory: _site
         run: |
           python -m pip install Pillow==11.3.0
-          python scripts/build-thumbnails.py
+          python ../scripts/build-thumbnails.py
+      - name: Verify Pages file list
+        run: python scripts/stage-public.py --verify
       - name: Upload website files
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

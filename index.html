@@ -280,6 +280,7 @@ a[hidden]{display:none!important}
 </div>
 
 
+<script src="./supabase-config.js"></script>
 <script>
 const productGrid = document.getElementById('productGrid');
 const catalogStatus = document.getElementById('catalogStatus');
@@ -298,26 +299,6 @@ const marketplaceLinks = document.getElementById('marketplaceLinks');
 let catalogProducts = [];
 let activeProduct = null;
 
-const PUBLIC_SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
-const PUBLIC_SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-// Both endpoints expose published data through Supabase's public REST API.
-async function readPublishedRows(table){
-  const path = table === 'products'
-    ? 'public_catalog_products?select=*'
-    : 'looks?select=*&is_published=eq.true&publication_status=eq.ready';
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
-  try {
-    const response = await fetch(PUBLIC_SUPABASE_URL + '/rest/v1/' + path, {
-      headers: { apikey: PUBLIC_SUPABASE_KEY },
-      signal: controller.signal
-    });
-    if (!response.ok) throw new Error('Supabase HTTP ' + response.status);
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
 const thumbnailManifest = /* THUMBNAIL_MANIFEST_START */ {} /* THUMBNAIL_MANIFEST_END */;
 function setCatalogImage(img, original, sizes){
   try{

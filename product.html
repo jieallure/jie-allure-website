@@ -44,12 +44,8 @@ footer{background:var(--ink);color:var(--paper);padding:28px 6vw;display:flex;ju
 <header><a class="brand" href="./index.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav aria-label="Navigasi utama"><a href="./index.html#collections">LOOKBOOK</a><a href="./index.html#catalog">CATALOG</a></nav></header>
 <main id="main-content" tabindex="-1"><a class="back" href="./index.html#catalog">← BACK TO COLLECTION</a><section id="content" class="empty">Loading product details…</section></main>
 <footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
-const SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
-const SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-let sb=null;
-try{sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY)||null;}catch(error){console.warn('Supabase client unavailable');}
 const code=new URLSearchParams(location.search).get('code');
 const $=id=>document.getElementById(id);
 const safeUrl=value=>{if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
@@ -66,14 +62,8 @@ async function getProduct(){
  if(!code)throw new Error('Kode produk tidak ditemukan pada alamat halaman.');
  let product=null;
  try {
-  if(!sb) throw new Error('Supabase unavailable');
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),10000);
-  try {
-   const {data,error}=await sb.from('public_catalog_products').select('*').eq('code',code).abortSignal(controller.signal).maybeSingle();
-   if(error)throw error;
-   if(data)product={...data,code:data.code||data.id};
-  } finally { clearTimeout(timer); }
+  const rows = await readPublishedRows('products', code);
+  product = rows.find(row => row.code === code);
  } catch(error) {
   console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);
   const {publishedProducts}=await import('./catalog-backup/load.js');

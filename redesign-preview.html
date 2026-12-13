@@ -1293,7 +1293,7 @@ header nav a,header nav summary{font-size:18px;font-weight:500;letter-spacing:0}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
 const productGrid = document.getElementById('productGrid');
 const catalogStatus = document.getElementById('catalogStatus');
@@ -1311,18 +1311,6 @@ const marketplaceLinks = document.getElementById('marketplaceLinks');
 let catalogProducts = [];
 let activeProduct = null;
 
-const PUBLIC_SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
-const PUBLIC_SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-const publicSupabase=window.supabase?.createClient(PUBLIC_SUPABASE_URL,PUBLIC_SUPABASE_KEY);
-async function readPublishedRows(table){
- if(!publicSupabase) throw new Error('Supabase client unavailable');
- const sourceTable=table==='products'?'public_catalog_products':table;
- const baseQuery=publicSupabase.from(sourceTable).select('*');
- const query=table==='products'?baseQuery:baseQuery.eq('is_published',true);
- const {data,error}=table==='looks'?await query.eq('publication_status','ready'):await query;
- if(error) throw error;
- return data||[];
-}
 const marketplaceLabels = {
   shopee: 'Shopee Indonesia',
   tiktok_shop: 'TikTok Shop Indonesia',
@@ -1587,7 +1575,7 @@ async function loadLookbook() {
         fallback.append(code,note);
         visual.replaceChildren(fallback);
       }, {once:true});
-      visual.append(image);const openLook=()=>location.href='./shop-look-preview.html?look='+encodeURIComponent(look.id);visual.tabIndex=0;visual.setAttribute('role','link');visual.setAttribute('aria-label','Shop the look '+look.title);visual.onclick=openLook;visual.onkeydown=e=>{if(e.key==='Enter')openLook();};
+      visual.append(image);const openLook=()=>location.href='./outfit.html?look='+encodeURIComponent(look.id);visual.tabIndex=0;visual.setAttribute('role','link');visual.setAttribute('aria-label','Shop the look '+look.title);visual.onclick=openLook;visual.onkeydown=e=>{if(e.key==='Enter')openLook();};
       const caption = document.createElement('div');
       caption.className = 'look-caption';
       const number = document.createElement('small');
@@ -1602,7 +1590,7 @@ async function loadLookbook() {
       caption.append(number,title,description,status);
       const detailLink = document.createElement('a');
       detailLink.className = 'look-status';
-      detailLink.href='./shop-look-preview.html?look='+encodeURIComponent(look.id);const palette=look.id==='look-burgundy-city-edit'?[['Burgundy','#702b36'],['Grey','#b9b8b5'],['Black','#171717']]:look.id==='look-01'?[['Cream','#e6d8bf'],['Ivory','#f5efe2']]:[];if(palette.length){const sw=document.createElement('div');sw.className='look-palette';sw.setAttribute('aria-label','Palet inspirasi outfit');for(const [name,color] of palette){const dot=document.createElement('span');dot.style.background=color;dot.title=name;dot.setAttribute('aria-label',name);sw.append(dot);}caption.append(sw);}
+      detailLink.href='./outfit.html?look='+encodeURIComponent(look.id);const palette=look.id==='look-burgundy-city-edit'?[['Burgundy','#702b36'],['Grey','#b9b8b5'],['Black','#171717']]:look.id==='look-01'?[['Cream','#e6d8bf'],['Ivory','#f5efe2']]:[];if(palette.length){const sw=document.createElement('div');sw.className='look-palette';sw.setAttribute('aria-label','Palet inspirasi outfit');for(const [name,color] of palette){const dot=document.createElement('span');dot.style.background=color;dot.title=name;dot.setAttribute('aria-label',name);sw.append(dot);}caption.append(sw);}
       detailLink.textContent = 'VIEW LOOK & SHOP PIECES ↗';
       caption.append(detailLink);
       card.append(visual,caption);

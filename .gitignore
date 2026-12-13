@@ -1,0 +1,8 @@
+/_site/
+/private/
+/archives/
+*.gpg
+*.key
+*.pem
+.env*
+__pycache__/

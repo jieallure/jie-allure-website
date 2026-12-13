@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FAHE Cream Matching Set — JIE ALLURE editorial look detail.">
-<title>FAHE Cream Matching Set — JIE ALLURE</title>
+<meta name="description" content="Editorial Look — JIE ALLURE editorial look detail.">
+<title>Editorial Look — JIE ALLURE</title>
 <meta property="og:site_name" content="JIE ALLURE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="JIE ALLURE — Editorial Fashion">
@@ -45,14 +45,14 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
 <div class="announcement">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
 <header><a class="brand" href="./index.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav aria-label="Navigasi utama"><a href="./index.html#collections">COLLECTIONS</a><a href="./index.html#catalog">CATALOG</a><a href="./index.html#about">OUR STORY</a></nav></header>
 <main id="main-content" tabindex="-1">
-<div class="crumb"><a href="./index.html">HOME</a> / <a href="./index.html#catalog">CATALOG</a> / LOOK 01</div>
+<div class="crumb"><a href="./index.html">HOME</a> / <a href="./index.html#catalog">CATALOG</a></div>
 <section class="product-hero">
-<div class="gallery"><div class="main-photo" id="heroPhoto"><img id="heroImage" src="./assets/FAHE-cover.webp" alt="Jie mengenakan FAHE Cream Matching Set di depan dinding bata merah"></div><div class="thumbs"><button class="thumb active" type="button" data-image="./assets/FAHE-cover.webp" data-alt="Jie full-body mengenakan FAHE Cream Matching Set"><img src="./assets/FAHE-cover.webp" alt="FAHE editorial cover"></button><button class="thumb" type="button" data-image="./assets/FAHE-portrait.webp" data-alt="Portrait editorial Jie mengenakan outfit cream"><img src="./assets/FAHE-portrait.webp" alt="FAHE editorial portrait"></button><div class="thumb">03</div><div class="thumb">04</div></div></div>
-<div class="details"><div class="eyebrow">THE FIRST EDIT · LOOK 01</div><h1>FAHE<br>Cream Matching Set</h1><div class="lede">A quiet expression of understated elegance.</div><p class="description">A coordinated cream look with a softly structured top and fluid ivory wide-leg trousers. Designed to feel refined, effortless, and easy to style.</p><div class="pills"><span class="pill">CO-ORD SET</span><span class="pill">CREAM / IVORY</span><span class="pill">FAHE EDIT</span></div><div class="price-note">PRICE & AVAILABILITY<br>Final price, size options, and stock will appear here after the original FAHE listing is verified.</div><div class="shop-actions" id="lookShopActions"><span class="shop-link" aria-disabled="true">SHOPEE · LINK PENDING</span><span class="shop-link secondary" aria-disabled="true">TOKOPEDIA · LINK PENDING</span></div><p class="shop-note" id="lookShopNote">Tautan pembelian akan diaktifkan setelah listing asli dan link affiliate diverifikasi.</p></div>
+<div class="gallery"><div class="main-photo" id="heroPhoto"><img id="heroImage" alt=""></div><div class="thumbs"></div></div>
+<div class="details"><div class="eyebrow"></div><h1>JIE ALLURE</h1><div class="lede"></div>
+<p class="description"></p><div class="shop-actions" id="lookShopActions"></div><p class="shop-note" id="lookShopNote"></p></div>
 </section>
 <section class="section"><div class="section-top"><div><small>THE LOOK, PIECE BY PIECE</small><h2>Complete the Look</h2></div><p>Explore each part of the outfit. Product specifications and shopping destinations will be activated after verification.</p></div>
 <div class="item-grid" id="lookItemsGrid"></div>
-<div class="styling"><div><div class="eyebrow">JIE ALLURE NOTES</div><h3>One look, two pieces.</h3></div><p>Wear the set together for a clean monochromatic silhouette, or style each piece separately with wardrobe essentials. The final styling notes and product details will be refined against the verified FAHE listing.</p></div>
 <p class="disclosure">JIE ALLURE may earn a commission from eligible purchases made through affiliate links. Prices, size availability, and product links will be displayed only after the exact marketplace listings have been checked.</p>
 <a class="back" href="./index.html#catalog">← BACK TO CATALOG</a>
 </section></main><footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
@@ -78,7 +78,7 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
    const config=window.JIE_ALLURE_SUPABASE;
    if(!config)throw new Error('Supabase configuration unavailable');
    const endpoint=new URL('/rest/v1/outfits',config.url);
-   endpoint.searchParams.set('select','*');
+   endpoint.searchParams.set('select','id,edition,title,source,description,editorial_image,items,marketplaces,is_published,tagline:extra_data->>tagline,editorial_gallery:extra_data->editorial_gallery');
    endpoint.searchParams.set('id','eq.'+id);
    endpoint.searchParams.set('is_published','eq.true');
    const controller=new AbortController();
@@ -93,8 +93,7 @@ footer{background:var(--ink);color:#eee7dc;padding:30px 6vw;display:flex;justify
    databaseAvailable=true;
    const row=rows.find(x=>x.id===id&&x.is_published===true);
    if(row){
-    const extra=row.extra_data&&typeof row.extra_data==='object'&&!Array.isArray(row.extra_data)?row.extra_data:{};
-    look={...extra,...row,items:Array.isArray(row.items)?row.items:[],marketplaces:row.marketplaces&&typeof row.marketplaces==='object'?row.marketplaces:{}};
+    look={...row,items:Array.isArray(row.items)?row.items:[],marketplaces:row.marketplaces&&typeof row.marketplaces==='object'?row.marketplaces:{}};
    }
   }catch(dbError){
    console.warn('Supabase outfit unavailable; using published JSON fallback.',dbError);
