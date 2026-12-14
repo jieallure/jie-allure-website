@@ -801,13 +801,26 @@ document.getElementById('newsletterForm').addEventListener('submit',event=>{
   alert('Thank you for your interest in JIE ALLURE!');
   event.target.reset();
 });
-loadLookbook().then(() => {
-  if (location.hash !== '#collections') return;
-  const section = document.getElementById('collections');
-  if (section.hidden) history.replaceState(null, '', '#catalog');
-  (section.hidden ? document.getElementById('catalog') : section).scrollIntoView();
-});
-loadCatalog();
+// Give the initial hero a paint opportunity before building below-fold content.
+function afterInitialPaint(task) {
+  if (document.visibilityState !== 'visible') { setTimeout(task, 0); return; }
+  requestAnimationFrame(() => setTimeout(task, 0));
+}
+function startLookbook() {
+  return loadLookbook().then(() => {
+    if (location.hash !== '#collections') return;
+    const section = document.getElementById('collections');
+    if (section.hidden) history.replaceState(null, '', '#catalog');
+    (section.hidden ? document.getElementById('catalog') : section).scrollIntoView();
+  });
+}
+if (location.hash === '#collections') {
+  startLookbook();
+  afterInitialPaint(loadCatalog);
+} else {
+  loadCatalog();
+  afterInitialPaint(startLookbook);
+}
 </script>
 
 </body>
