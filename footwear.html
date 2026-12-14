@@ -45,6 +45,16 @@ footer{background:var(--espresso);color:var(--ivory);padding:28px 7%;display:fle
   .roles span{font-size:8px;padding:6px 7px}
 }
 
+
+/* Consistent editorial storefront typography and navigation. */
+header{min-height:74px;height:auto;padding:12px clamp(16px,4vw,64px);gap:16px;flex-wrap:wrap}
+header .brand{font-size:24px;letter-spacing:.12em;white-space:nowrap}
+header nav{font-size:13px;letter-spacing:.04em;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
+header nav a{display:inline-flex;align-items:center;min-height:44px}
+footer{font-size:11px;line-height:1.6;letter-spacing:.05em;flex-wrap:wrap}
+:where(a,button):focus-visible{outline:2px solid #634536;outline-offset:3px}
+@media(max-width:600px){header{gap:4px;padding:10px 16px}header .brand{font-size:20px}header nav{font-size:12px;gap:14px}header nav a{min-height:44px}main{padding-inline:16px}}
+.announce{font-size:11px;letter-spacing:.08em}.intro p,.note,.desc{font-size:13px;line-height:1.7;color:#65594e}.kicker,.code,.status,.roles span{font-size:11px;letter-spacing:.04em;color:#65594e}.photo{background:#fff}.grid{gap:32px 20px}.info h2{font:600 17px/1.4 'DM Sans',sans-serif}.desc{min-height:0}@media(max-width:520px){.grid{gap:24px 12px}.info h2{font-size:15px}}
 </style></head>
 <body>
 <div class="announce">A CURATED EXPRESSION OF EVERYDAY STYLE — JIE ALLURE</div>
