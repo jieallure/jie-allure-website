@@ -39,6 +39,10 @@ jobs:
                   if(await page.locator('#productGrid .product-card').count()!==1) throw new Error('Search mismatch');
                   await page.locator('#productGrid .product-card').first().click();
                   await page.locator('#productModal.open').waitFor();
+                  const affiliate = page.locator('#productModal a.marketplace-link').first();
+                  await affiliate.waitFor();
+                  if(await affiliate.getAttribute('href') !== 'https://s.shopee.co.id/1BOUL7m6c0') throw new Error('Affiliate destination mismatch');
+                  if(!(await affiliate.getAttribute('rel') || '').includes('sponsored')) throw new Error('Missing sponsored relationship');
                   await page.keyboard.press('Escape');
                   await page.locator('#productModal').waitFor({state:'hidden'});
                   await page.locator('#searchInput').fill('');
