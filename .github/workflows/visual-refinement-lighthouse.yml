@@ -31,6 +31,9 @@ jobs:
           for(const mode of ['mobile','desktop']){
             const reports=fs.readdirSync('lighthouse-reports').filter(f=>f.startsWith(mode)&&f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('lighthouse-reports/'+f)));
             if(reports.length!==3) throw new Error('Missing reports for '+mode);
+            for(const report of reports){
+              console.log('DIAGNOSTIC',mode,JSON.stringify({performance:report.categories.performance.score,metrics:Object.fromEntries(['first-contentful-paint','largest-contentful-paint','speed-index','total-blocking-time','cumulative-layout-shift','server-response-time'].map(k=>[k,report.audits[k]?.numericValue])),opportunities:Object.values(report.audits).filter(a=>a.details?.type==='opportunity'&&a.numericValue>100).map(a=>({id:a.id,ms:a.numericValue})),lcp:report.audits['largest-contentful-paint-element']?.details?.items?.map(x=>x.node?.snippet)}));
+            }
             for(const key of ['performance','accessibility','best-practices','seo']){
               const scores=reports.map(r=>Math.round(r.categories[key].score*100)).sort((a,b)=>a-b);
               console.log(mode,key,'median',scores[1],'runs',scores.join(','));
