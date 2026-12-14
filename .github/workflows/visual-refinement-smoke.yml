@@ -1,0 +1,47 @@
+name: Visual refinement browser smoke test
+on:
+  push:
+    branches: [visual-refinement-v1.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/jie-server.log 2>&1 &
+          mkdir -p screenshots
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          let failures = 0;
+          for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+            const page = await browser.newPage({viewport});
+            for (const path of ['index.html','footwear.html','outfit.html']) {
+              try {
+                const response = await page.goto('http://localhost:8000/'+path);
+                if (!response?.ok()) throw new Error('HTTP failure');
+                await page.locator('main').waitFor();
+                await page.screenshot({path:'screenshots/'+path+'-'+viewport.width+'.png',fullPage:true,timeout:30000});
+                const overflow = await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth+2);
+                if (overflow) throw new Error('Horizontal overflow');
+              } catch (e) { failures++; console.error(path,viewport.width,e.message); }
+            }
+            await page.close();
+          }
+          await browser.close();
+          if(failures) process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-refinement-screenshots
+          path: screenshots/
