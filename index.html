@@ -128,6 +128,45 @@ header .header-right{font-size:13px}
  header .header-right{font-size:12px}
  #catalog.section{padding-block:28px 36px}
 }
+
+/* Editorial redesign — isolated presentation changes, original content retained. */
+header{background:var(--ivory);backdrop-filter:none;border-bottom:1px solid var(--line)}
+header .logo{letter-spacing:.12em;white-space:nowrap}
+header #navigation{gap:clamp(12px,2vw,30px)}
+#home.hero-photo-only{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--ivory);max-width:1440px;margin-inline:auto}
+#home .hero-image{height:auto;min-height:0;max-height:none;aspect-ratio:3/4;justify-content:center;background:var(--cream)}
+#home .hero-image::before{content:none}
+#home .hero-image img{width:100%;height:auto;max-width:100%;mask-image:none;-webkit-mask-image:none;aspect-ratio:3/4;object-fit:contain}
+#home .hero-copy{position:static;transform:none;color:var(--espresso);padding:clamp(24px,6vw,90px);width:100%}
+#home .hero-copy h1{font-size:clamp(40px,5.8vw,84px);margin:18px 0 30px}
+#home .hero-copy p{color:#65594e;line-height:1.6}
+#home .hero-copy a{background:var(--espresso);color:var(--ivory);width:auto;max-width:100%;justify-content:space-between}
+#home .hero-copy a:hover{background:var(--chocolate)}
+#collections.section,#catalog.section{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,4vw,64px)}
+#catalog .product-image{border:0;background:#fff}
+#catalog .product-info h3{font-size:15px;line-height:1.45}
+#catalog .product-info .product-price{font-size:15px}
+#catalog .product-info .product-state{font-size:11px;letter-spacing:0}
+#catalog .filter-btn{letter-spacing:0}
+#catalog .catalog-search{border-bottom:1px solid #85786d}
+#collections .look-caption .look-status{font-size:11px;letter-spacing:.03em}
+#about .manifesto-content p{font-size:14px;line-height:1.75}
+footer .footer-links a{font-size:12px;min-height:44px;display:inline-flex;align-items:center}
+footer .footer-bottom{font-size:11px}
+:where(a,button,input):focus-visible{outline:2px solid #806047;outline-offset:3px}
+@media(max-width:850px){
+ #home.hero-photo-only{display:flex;flex-direction:column-reverse}
+ #home .hero-image{width:100%;aspect-ratio:3/4}
+ #home .hero-copy{padding:28px 20px 36px}
+ #home .hero-copy h1{font-size:clamp(36px,9vw,54px);margin:12px 0 22px}
+ #home .hero-copy a{width:100%}
+}
+@media(max-width:600px){
+ header .logo{font-size:20px}
+ header #navigation{gap:0}
+ #catalog .product-info h3{font-size:14px}
+ #catalog .product-info .product-price{font-size:14px}
+}
 </style>
 </head>
 
