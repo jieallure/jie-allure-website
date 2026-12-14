@@ -1,0 +1,48 @@
+name: Visual refinement Lighthouse audit
+on:
+  push:
+    branches: [visual-refinement-v1.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false lighthouse
+      - run: |
+          python3 -m http.server 8000 > /tmp/jie-server.log 2>&1 &
+          mkdir -p lighthouse-reports
+          for mode in mobile desktop; do
+            for run in 1 2 3; do
+              args=()
+              if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+              npx lighthouse http://localhost:8000/index.html "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path="./lighthouse-reports/$mode-$run" --quiet
+            done
+          done
+      - run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          for(const mode of ['mobile','desktop']){
+            const reports=fs.readdirSync('lighthouse-reports').filter(f=>f.startsWith(mode)&&f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('lighthouse-reports/'+f)));
+            if(reports.length!==3) throw new Error('Missing reports for '+mode);
+            for(const key of ['performance','accessibility','best-practices','seo']){
+              const scores=reports.map(r=>Math.round(r.categories[key].score*100)).sort((a,b)=>a-b);
+              console.log(mode,key,'median',scores[1],'runs',scores.join(','));
+            }
+            for(const key of ['largest-contentful-paint','cumulative-layout-shift','total-blocking-time']){
+              const values=reports.map(r=>r.audits[key].numericValue).sort((a,b)=>a-b);
+              console.log(mode,key,'median',values[1]);
+            }
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
