@@ -109,6 +109,25 @@ a[hidden]{display:none!important}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
+/* v1.1 — readable navigation and consistent editorial spacing */
+header #navigation a{font-size:13px;letter-spacing:.06em;line-height:1.4;display:inline-flex;align-items:center;min-height:44px}
+header .header-right{font-size:13px}
+.top-note{font-size:11px;line-height:1.5}
+#catalog .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+#catalog .product-info .product-brand{font-size:12px}
+#catalog .catalog-status{font-size:12px}
+#catalog .affiliate-note{line-height:1.65}
+#catalog.section{padding-block:40px 56px}
+@media(max-width:850px){
+ header #navigation{gap:12px}
+ #catalog .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+}
+@media(max-width:600px){
+ header #navigation a{font-size:14px}
+ header .header-right{font-size:12px}
+ #catalog.section{padding-block:28px 36px}
+}
 </style>
 </head>
 
