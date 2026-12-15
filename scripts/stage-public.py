@@ -10,7 +10,7 @@ out = Path(next((arg for arg in sys.argv[1:] if arg != '--verify'), '_site')).re
 verify = '--verify' in sys.argv
 if not verify:
     out.mkdir(mode=0o700, exist_ok=False)
-paths = set('''index.html product.html outfit.html footwear.html burgundy-city-edit.html
+paths = set('''index.html catalog.html category.html shop.css shop.js fonts/dm-sans.woff2 fonts/OFL.txt product.html outfit.html footwear.html burgundy-city-edit.html
 products.json looks.json outfits.json footwear-library.json favicon.svg sitemap.xml
 supabase-config.js catalog-backup/load.js assets/jie-hero-480.webp assets/jie-hero-768.webp
 assets/jie-homepage-hero.webp assets/burgundy-city-edit-three-quarter.jpg'''.split())
@@ -57,7 +57,13 @@ if verify:
         if file.is_file():
             rel = file.relative_to(out).as_posix()
             files.add(rel)
-            if rel in paths and rel != 'index.html' and file.read_bytes() != (root / rel).read_bytes():
+            if rel not in paths:
+                continue
+            expected = (root / rel).read_bytes()
+            if rel in {'index.html','catalog.html','category.html','product.html'}:
+                payload = json.dumps(manifest, separators=(",", ":")).replace("<", r"\u003c")
+                expected = expected.replace(b'id="thumbnails">{}</script>', ('id="thumbnails">' + payload + '</script>').encode(), 1)
+            if file.read_bytes() != expected:
                 raise ValueError('Unexpected file modification')
     if files != allowed:
         raise ValueError('Unexpected or missing Pages files')

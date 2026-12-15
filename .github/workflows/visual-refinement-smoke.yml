@@ -27,27 +27,28 @@ jobs:
             const page = await browser.newPage({viewport});
             // Exercise published backup deterministically without writing to Supabase.
             await page.route('**/rest/v1/**', route => route.abort());
-            for (const path of ['index.html','footwear.html','outfit.html','product.html?code=JA-001-T']) {
+            for (const path of ['index.html','catalog.html','category.html?category=outerwear','footwear.html','outfit.html','product.html?code=JA-001-T']) {
               try {
                 const response = await page.goto('http://localhost:8000/'+path);
                 if (!response?.ok()) throw new Error('HTTP failure');
                 await page.locator('main').waitFor();
-                if(path==='index.html'){
+                if(path==='catalog.html'){
                   await page.locator('#productGrid .product-card').first().waitFor({timeout:20000});
                   await page.locator('#searchInput').fill('JA-001-T');
                   await page.locator('#productGrid .product-card').first().waitFor();
                   if(await page.locator('#productGrid .product-card').count()!==1) throw new Error('Search mismatch');
-                  await page.locator('#productGrid .product-card').first().click();
-                  await page.locator('#productModal.open').waitFor();
-                  const affiliate = page.locator('#productModal a.marketplace-link').first();
+                  const target = await page.locator('.product-card a').first().getAttribute('href');
+                  if(target !== './product.html?code=JA-001-T') throw new Error('Detail route mismatch');
+                  await page.locator('#searchInput').fill('');
+                }
+                if(path.startsWith('product.html')){
+                  await page.locator('#content .layout').waitFor({timeout:20000});
+                  const affiliate = page.locator('#marketplaces a').first();
                   await affiliate.waitFor();
                   if(await affiliate.getAttribute('href') !== 'https://s.shopee.co.id/1BOUL7m6c0') throw new Error('Affiliate destination mismatch');
                   if(!(await affiliate.getAttribute('rel') || '').includes('sponsored')) throw new Error('Missing sponsored relationship');
-                  await page.keyboard.press('Escape');
-                  await page.locator('#productModal').waitFor({state:'hidden'});
-                  await page.locator('#searchInput').fill('');
                 }
-                if(path.startsWith('product.html')) await page.locator('#content.layout').waitFor({timeout:20000});
+                if(path==='index.html'||path.startsWith('category.html')) await page.locator('.product-card').first().waitFor();
                 if(path==='footwear.html') await page.locator('#footwearGrid .card').first().waitFor({timeout:20000});
                 await page.screenshot({path:'screenshots/'+path.split('?')[0]+'-'+viewport.width+'.png',fullPage:true,timeout:30000});
                 const overflow = await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth+2);

@@ -48,15 +48,12 @@ for url, local in backups.items():
 Path("thumbnail-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 print(f"Generated thumbnails for {image_count} images")
 
-# Embed the generated mapping in the deployment copy, not the repository.
-page = Path("index.html")
-html = page.read_text(encoding="utf-8")
-marker = "/* THUMBNAIL_MANIFEST_START */ {} /* THUMBNAIL_MANIFEST_END */"
-if marker in html:
-    html = html.replace(marker, "/* THUMBNAIL_MANIFEST_START */ " + json.dumps(manifest).replace("<", "\\u003c") + " /* THUMBNAIL_MANIFEST_END */", 1)
-key = "./assets/burgundy-city-edit-three-quarter.jpg"
-variants = manifest.get(key, [])
-if variants:
-    srcset = ", ".join(f"{v['src']} {v['width']}w" for v in variants)
-    html = html.replace(f'src="{key}" data-editorial-thumbnail="true"', f'src="{key}" srcset="{srcset}" sizes="(max-width: 850px) 50vw, 40vw" onerror="this.removeAttribute(\'srcset\');this.onerror=null;"', 1)
-page.write_text(html, encoding="utf-8")
+# Use the same responsive images on all storefront routes.
+for name in ("index", "catalog", "category", "product"):
+    page = Path(name + ".html")
+    html = page.read_text(encoding="utf-8")
+    marker = 'id="thumbnails">{}</script>'
+    if marker not in html:
+        raise ValueError(f"Missing thumbnail marker in {page}")
+    payload = json.dumps(manifest, separators=(",", ":")).replace("<", r"\u003c")
+    page.write_text(html.replace(marker, 'id="thumbnails">' + payload + '</script>', 1), encoding="utf-8")
