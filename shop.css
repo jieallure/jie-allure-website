@@ -165,23 +165,17 @@ nav a + a {
   position: relative;
   color: white;
   isolation: isolate;
-  background: #362e29;
+  background: radial-gradient(ellipse at 68% 42%, #67615a, #494641 78%);
 }
 .hero img {
-  filter: brightness(1.1);
+  width: auto;
   height: clamp(420px, min(40vw, 78vh), 600px);
-  object-position: 50% 19%;
-}
-.hero:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(75deg, #120d0aa6, transparent 52%);
+  margin-left: auto;
+  object-fit: contain;
 }
 .hero div {
   position: absolute;
-  left: var(--pad);
-  text-shadow: 0 1px 5px #0006;
+  left: 19%;
   bottom: 13%;
   z-index: 1;
 }
@@ -677,13 +671,8 @@ input {
   .row {
     margin-bottom: 15px;
   }
-  .hero img {
-    height: auto;
-    aspect-ratio: 1;
-    object-position: center 30%;
-  }
   .hero div {
-    bottom: 10%;
+    left: var(--pad);
   }
   .hero h1 {
     font-size: clamp(32px, 9vw, 48px);
@@ -698,9 +687,6 @@ input {
     padding: 10px 15px;
     gap: 12px;
   }
-  .hero:after {
-    background: linear-gradient(35deg, #100804cc, transparent 64%);
-  }
   .tabs {
     gap: clamp(14px, 5vw, 20px);
     font-size: 14px;
@@ -713,6 +699,26 @@ input {
   .tools {
     font-size: 13px;
     gap: 4px;
+  }
+}
+@media (max-width: 600px) {
+  .hero img {
+    width: 100%;
+    height: auto;
+  }
+  .hero div {
+    bottom: 7%;
+    text-shadow: 0 1px 4px #0009;
+  }
+  .hero a {
+    background: #15131030;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    background: radial-gradient(ellipse 78% 67% at 15% 70%, #1513109c, transparent);
+    pointer-events: none;
   }
 }
 @media (max-width: 540px) {
