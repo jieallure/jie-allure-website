@@ -169,7 +169,7 @@ nav a + a {
 }
 .hero img {
   filter: brightness(1.1);
-  height: clamp(420px, 40vw, 600px);
+  height: clamp(420px, min(40vw, 78vh), 600px);
   object-position: 50% 19%;
 }
 .hero:after {
