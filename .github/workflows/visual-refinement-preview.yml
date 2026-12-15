@@ -1,0 +1,23 @@
+name: Build interactive preview package
+on:
+  push:
+    branches: [visual-refinement-v1.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package storefront only
+        run: |
+          mkdir preview
+          cp index.html footwear.html outfit.html product.html supabase-config.js favicon.svg looks.json outfits.json products.json preview/
+          cp -R assets catalog-backup preview/
+          printf '%s\n' 'JIE ALLURE v1.1 — local preview' 'Run python3 -m http.server 8000 from this folder, then open http://localhost:8000/.' 'Uses the public read-only storefront API. No database writes.' > preview/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jie-allure-interactive-preview
+          path: preview/
+          retention-days: 14
