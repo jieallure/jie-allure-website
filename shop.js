@@ -258,7 +258,7 @@ function choice(kind, options) {
   for (const [key, text] of Object.entries(options)) select.add(new Option(text, key));
   function update() {
     caption.textContent = options[select.value];
-    renderListing();
+    renderListing(true);
   }
   const previous = history.state?.listing?.[kind];
   if (Object.hasOwn(options, previous)) select.value = previous;
@@ -304,7 +304,7 @@ function listing() {
   input.placeholder = category ? 'Cari di ' + title + '…' : 'Cari produk, merek, atau kode…';
   input.setAttribute('aria-label', input.placeholder);
   input.value = history.state?.listing?.search || '';
-  input.oninput = renderListing;
+  input.oninput = () => renderListing();
   search.append(input);
   const tools = el('div', 'tools');
   const density = button('Perbesar kartu produk', 'density', () => {
@@ -378,7 +378,7 @@ function listing() {
     input.focus();
   };
 }
-function renderListing() {
+function renderListing(animate = false) {
   const input = $('#searchInput'),
     filter = $('#filter'),
     sort = $('#sort'),
@@ -409,6 +409,8 @@ function renderListing() {
   const more = $('.more');
   if (more) more.hidden = !items.length;
   $('.count').textContent = items.length + ' produk';
+  // Skip the entrance on each search keystroke.
+  grid.classList.toggle('entering', animate || (category && !grid.childElementCount));
   grid.replaceChildren(...items.map(card));
   if (grid.classList.contains('large'))
     grid.querySelectorAll('img').forEach((img) => (img.sizes = '(max-width:850px) 100vw, 450px'));
@@ -471,7 +473,29 @@ function galleryFor(p, info) {
       if (item.swatch) item.swatch.hidden = true;
       select(current);
     };
+    // Hold the last visible photo until its replacement is ready, even on rapid swipes.
+    const active = stage.querySelector('#hero');
+    const previous = active?.naturalWidth ? active : stage.querySelector('.previous-photo');
     stage.replaceChildren(img);
+    if (
+      previous &&
+      previous.src !== img.src &&
+      matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      previous.removeAttribute('id');
+      previous.setAttribute('aria-hidden', 'true');
+      previous.className = 'previous-photo';
+      stage.append(previous);
+      img.onload = () => {
+        if (!img.isConnected) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          previous.remove();
+          return;
+        }
+        previous.onanimationend = previous.onanimationcancel = () => previous.remove();
+        previous.classList.add('leaving');
+      };
+    }
     thumbs.hidden = available.length < 2;
     if (!thumbs.hidden) stage.append(el('span', '', current + 1 + '/' + available.length));
     for (const i of available) {

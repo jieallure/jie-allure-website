@@ -8,6 +8,7 @@
   box-sizing: border-box;
 }
 :root {
+  scrollbar-gutter: stable;
   --line: #e8e8e8;
   --muted: #595959;
   --pad: clamp(18px, 5vw, 72px);
@@ -60,10 +61,6 @@ button,
 a,
 select {
   touch-action: manipulation;
-}
-button,
-a {
-  transition: opacity 0.2s;
 }
 @media (hover: hover) {
   button:hover,
@@ -752,5 +749,80 @@ input {
   }
   .thumbs {
     gap: 2.5%;
+  }
+}
+
+/* Only the outgoing gallery image is layered. The current photo determines layout. */
+.stage .previous-photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@keyframes photo-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes collection-in {
+  from {
+    opacity: 0.75;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition:
+      opacity 160ms ease-out,
+      transform 160ms ease-out;
+  }
+  button:active,
+  .buy:active,
+  .hero a:active,
+  .categories a:active,
+  .related a:active {
+    transform: scale(0.97);
+  }
+  .tools label,
+  .tabs a {
+    transition: opacity 150ms ease-out;
+  }
+  .tools label:active,
+  .tabs a:active {
+    opacity: 0.65;
+  }
+  #navigation {
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out;
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out,
+      display 180ms allow-discrete;
+  }
+  #navigation[hidden] {
+    opacity: 0;
+    transform: translateY(-5px);
+    pointer-events: none;
+  }
+  @starting-style {
+    #navigation:not([hidden]) {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+  .stage .previous-photo.leaving {
+    animation: photo-out 220ms ease-in-out forwards;
+  }
+  .rail,
+  .categories,
+  .related,
+  .grid.entering > .card {
+    animation: collection-in 210ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .previous-photo {
+    display: none;
   }
 }
