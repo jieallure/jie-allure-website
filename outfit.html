@@ -114,7 +114,10 @@ footer{font-size:11px;line-height:1.6;letter-spacing:.05em;flex-wrap:wrap}
    const data=await res.json();
    look=(data.outfits||[]).find(x=>x.id===id && x.is_published===true);
   }
-  if(!look)throw new Error('Look not found or not published yet.');
+  if(!look){
+   showUnavailable('Look belum tersedia.', 'Jelajahi koleksi lain di katalog.');
+   return;
+  }
   document.title=look.title+' — JIE ALLURE';
  const seoUrl=new URL('https://jieallure.github.io/jie-allure-website/outfit.html');
  seoUrl.searchParams.set('look',look.id||id);
@@ -207,8 +210,20 @@ footer{font-size:11px;line-height:1.6;letter-spacing:.05em;flex-wrap:wrap}
   }
  }catch(error){
   console.error(error);
-  document.getElementById('lookShopNote').textContent='Data Look belum dapat dimuat. Silakan muat ulang halaman.';
+  showUnavailable('Data Look belum dapat dimuat.', 'Periksa koneksi lalu muat ulang halaman.');
+ }
+ function showUnavailable(title, message){
+  const heading=document.querySelector('h1');
+  heading.textContent=title;
+  const note=document.getElementById('lookShopNote');
+  note.textContent=message;
+  note.setAttribute('role','status');
+  const back=document.querySelector('a.back');
+  const section=document.querySelector('.product-hero');
+  section.style.display='block';
+  section.replaceChildren(heading,note,back);
+  document.querySelector('main .section').remove();
  }
 })();
-</script><script>document.querySelectorAll(".thumb[data-image]").forEach(button=>button.addEventListener("click",()=>{const hero=document.getElementById("heroImage");hero.src=button.dataset.image;hero.alt=button.dataset.alt;document.querySelectorAll(".thumb").forEach(item=>item.classList.remove("active"));button.classList.add("active")}));</script>
+</script>
 </body></html>

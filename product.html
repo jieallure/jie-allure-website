@@ -96,15 +96,47 @@ function render(p){
 
  const raw=[{src:p.image_url,label:'MAIN'},...(Array.isArray(p.gallery)?p.gallery:[])],seen=new Set();
  const gallery=raw.filter(item=>{if(!item||typeof item!=='object')return false;const src=safeUrl(item.src);if(!src||seen.has(src))return false;seen.add(src);return true}).map(item=>({...item,src:safeUrl(item.src)}));
- const mainImage=gallery[0]?.src||'',colors=Array.isArray(p.available_colors)?p.available_colors:[],sizes=Array.isArray(p.sizes)?p.sizes:[],rating=Number(p.product_rating),verified=p.status==='verified',affiliateEntries=Object.entries(p.marketplaces||{}).filter(([key,m])=>marketplaceUrl(m?.affiliate_url)),hasAffiliateLink=affiliateEntries.length>0;
+ const colors=Array.isArray(p.available_colors)?p.available_colors:[],sizes=Array.isArray(p.sizes)?p.sizes:[],rating=Number(p.product_rating),verified=p.status==='verified',affiliateEntries=Object.entries(p.marketplaces||{}).filter(([key,m])=>marketplaceUrl(m?.affiliate_url)),hasAffiliateLink=affiliateEntries.length>0;
  $('content').className='layout';
  $('content').innerHTML='<div class="gallery"><img class="hero" id="hero" alt=""><div class="thumbs" id="thumbs" aria-label="Product image gallery"></div></div><div class="info"><div class="eyebrow">'+esc(p.code)+' · '+esc(p.category_label||p.category||'COLLECTION')+'</div><h1>'+esc(p.name)+'</h1><div class="brandline">'+esc(p.brand||'JIE ALLURE SELECTION')+'</div><div class="price">'+esc(money(p.price_idr))+' · '+(verified?'terverifikasi':'detail menunggu verifikasi')+'</div><p class="description">'+esc(p.description||'Detail produk akan diperbarui setelah verifikasi.')+'</p><div class="detail-tags" id="detailTags"></div><div class="meta"><div><span>Kategori</span><strong>'+esc(p.category_label||p.category||'—')+'</strong></div><div><span>Ukuran</span><strong>'+esc(sizes.length?sizes.join(', '):'Periksa di marketplace')+'</strong></div><div><span>Status listing</span><strong>'+esc(verified?'Terverifikasi':'Menunggu verifikasi')+'</strong></div></div><span class="status">'+(verified?'CURATED & VERIFIED':hasAffiliateLink?'AFFILIATE LINK SAVED · DETAILS PENDING':'AFFILIATE LINK NOT ADDED')+'</span><div class="marketplaces" id="marketplaces"></div><p class="note" id="notice"></p></div>';
  if(typeof p.list_price_idr==='number'&&p.price_idr!=null&&p.list_price_idr>p.price_idr){const original=document.createElement('del');original.textContent=money(p.list_price_idr);original.style.opacity='.65';document.querySelector('.price').prepend(original,document.createTextNode(' '));}
  const hero=$('hero'),thumbs=$('thumbs');
- hero.addEventListener('error',()=>{const next=gallery.find(x=>x.src!==hero.src&&!x.failed);const failed=gallery.find(x=>x.src===hero.src);if(failed)failed.failed=true;if(next)hero.src=next.src;else hero.style.display='none';});
- if(mainImage){hero.src=mainImage;hero.alt=(p.name||'Produk')+' — JIE ALLURE';}
- else{hero.style.display='none';const msg=document.createElement('p');msg.className='note';msg.textContent='Foto produk belum tersedia.';$('content').querySelector('.gallery').prepend(msg);}
- gallery.forEach((item,index)=>{const b=document.createElement('button');b.className='thumb';b.type='button';b.setAttribute('aria-label','Lihat foto '+(index+1));b.setAttribute('aria-pressed',String(index===0));const im=document.createElement('img');im.src=item.src;im.alt=item.label||p.name||'Foto produk';im.loading='lazy';b.append(im);b.addEventListener('click',()=>{thumbs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));hero.src=item.src;hero.alt=(p.name||'Produk')+' — '+(item.label||'PRODUCT VIEW')});thumbs.append(b)});
+ const missing=document.createElement('p');
+ missing.className='note';
+ missing.textContent='Foto produk belum tersedia.';
+ hero.before(missing);
+ function selectPhoto(item){
+   missing.hidden=Boolean(item);
+   hero.style.display=item?'':'none';
+   for(const photo of gallery){
+     photo.button.setAttribute('aria-pressed',String(photo===item));
+   }
+   if(!item)return;
+   hero.alt=(p.name||'Produk')+' — '+(item.label||'PRODUCT VIEW');
+   hero.src=item.src;
+ }
+ hero.addEventListener('error',()=>{
+   const failed=gallery.find(item=>item.src===hero.src);
+   if(!failed)return;
+   failed.button.hidden=true;
+   selectPhoto(gallery.find(item=>!item.button.hidden));
+ });
+ gallery.forEach((item,index)=>{
+   const button=document.createElement('button');
+   item.button=button;
+   button.className='thumb';
+   button.type='button';
+   button.setAttribute('aria-label','Lihat foto '+(index+1));
+   const image=document.createElement('img');
+   image.alt='';
+   image.loading='lazy';
+   image.addEventListener('error',()=>{button.hidden=true});
+   image.src=item.src;
+   button.append(image);
+   button.addEventListener('click',()=>selectPhoto(item));
+   thumbs.append(button);
+ });
+ selectPhoto(gallery[0]);
  const tags=$('detailTags');
  if(colors.length){const el=document.createElement('span');el.textContent='Warna: '+colors.join(' · ');tags.append(el)}
  if(Number.isFinite(rating)&&rating>0){const el=document.createElement('span');el.textContent='Rating: '+rating.toLocaleString('id-ID')+(p.review_count?' ('+Number(p.review_count).toLocaleString('id-ID')+' ulasan)':'');tags.append(el)}
