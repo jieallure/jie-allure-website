@@ -192,7 +192,10 @@ $('dbLogout').addEventListener('click',async()=>{
  if(error){setDbState('Gagal keluar. Tutup sesi melalui penyedia login.');return;}
  await refreshAuth();setStatus('Signed out.');
 });
-if(sb)sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAuth(),0)});
+if(sb)sb.auth.onAuthStateChange(event=>{
+ // Startup already awaits refreshAuth. A second refresh invalidates loadAll's session version.
+ if(event!=='INITIAL_SESSION')setTimeout(()=>refreshAuth(),0);
+});
 
 // No private records in persistent browser storage. Leave legacy drafts untouched.
 function showPrivateExportReminder(){setStatus('Sesi lokal sementara. Ekspor privat sebelum menutup halaman.')}
