@@ -219,6 +219,23 @@ header .logo span{font-size:10px;letter-spacing:.16em;font-weight:400;margin-top
  header .logo span{font-size:9px}
  #home .hero-copy h1{font-size:clamp(34px,9vw,48px)}
 }
+
+/* v1.1 — catalog card rhythm and price hierarchy */
+#catalog .product-grid{gap:32px 20px}
+#catalog .product-card{min-width:0}
+#catalog .product-image{background:#fff;border:1px solid #ededed;aspect-ratio:1}
+#catalog .product-image img{padding:6%;object-fit:contain}
+#catalog .product-info{padding-top:14px;gap:4px}
+#catalog .product-info .product-brand{font-size:12px;line-height:1.4;letter-spacing:0}
+#catalog .product-info h3{font-size:15px;line-height:1.45;margin:0;font-weight:500}
+#catalog .product-info .product-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:15px;line-height:1.5;margin-top:4px;font-variant-numeric:tabular-nums}
+#catalog .product-price del{font-size:12px;font-weight:400;color:#666}
+#catalog .product-info .product-state{font-size:12px;line-height:1.4}
+#catalog .search-box{font-size:16px;min-height:44px}
+#catalog .filter-btn{min-height:44px}
+#catalog .affiliate-note{font-size:12px;line-height:1.6}
+@media(max-width:850px){#catalog .product-grid{gap:24px 12px}}
+@media(max-width:600px){#catalog .product-info{padding-top:10px}#catalog .product-info h3,#catalog .product-info .product-price{font-size:14px}}
 </style>
 </head>
 
@@ -504,7 +521,7 @@ function productCard(product) {
   const price = document.createElement('p');
   price.className = 'product-price';
   price.textContent = product.price_idr == null ? '' : formatRupiah(product.price_idr);
-  if(typeof product.list_price_idr==='number' && product.list_price_idr>product.price_idr && product.price_idr!=null){const original=document.createElement('del');original.textContent=formatRupiah(product.list_price_idr);original.style.opacity='.65';price.prepend(original,document.createTextNode(' '));}
+  if(typeof product.list_price_idr==='number' && product.list_price_idr>product.price_idr && product.price_idr!=null){const original=document.createElement('del');original.textContent=formatRupiah(product.list_price_idr);price.append(original);}
   const state = document.createElement('span');
   state.className = 'product-state';
   info.append(brand,heading,desc,price);
