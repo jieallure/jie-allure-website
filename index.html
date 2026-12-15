@@ -351,16 +351,7 @@ header .logo span{font-size:10px;letter-spacing:.16em;font-weight:400;margin-top
 
 </section>
 
-<section class="newsletter" aria-labelledby="newsletterHeading">
-  <small>STAY IN THE EDIT</small>
-  <h2 id="newsletterHeading">A little more inspiration.</h2>
-  <p>Discover new collections, styling ideas, and editorial stories.</p>
-
-  <form class="newsletter-form" id="newsletterForm">
-    <input aria-label="Alamat email" type="email" placeholder="Your email address" required>
-    <button type="submit">SUBSCRIBE ↗</button>
-  </form>
-</section>
+<!-- Newsletter withheld until a real consent-based subscription service is configured. -->
 
 </main>
 
@@ -865,11 +856,7 @@ document.getElementById('menuToggle').addEventListener('click',()=>{
 document.querySelectorAll('#navigation a').forEach(link=>{
   link.addEventListener('click',()=>{document.getElementById('navigation').classList.remove('open');document.getElementById('menuToggle').setAttribute('aria-expanded','false');});
 });
-document.getElementById('newsletterForm').addEventListener('submit',event=>{
-  event.preventDefault();
-  alert('Thank you for your interest in JIE ALLURE!');
-  event.target.reset();
-});
+
 // Give the initial hero a paint opportunity before building below-fold content.
 function afterInitialPaint(task) {
   if (document.visibilityState !== 'visible') { setTimeout(task, 0); return; }
