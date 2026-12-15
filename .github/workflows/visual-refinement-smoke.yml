@@ -59,6 +59,27 @@ jobs:
           await browser.close();
           if(failures) process.exitCode=1;
           JS
+      - name: Read-only live catalog and lookbook audit
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const context={window:{},URL,fetch,AbortController,setTimeout,clearTimeout};
+          vm.createContext(context);
+          vm.runInContext(fs.readFileSync('supabase-config.js','utf8'),context);
+          const {url,publishableKey}=context.window.JIE_ALLURE_SUPABASE;
+          for(const table of ['products','looks']){
+            const rows=await context.readPublishedRows(table);
+            console.log(table,JSON.stringify({published:rows.length,withImage:rows.filter(r=>r.image_url).length}));
+          }
+          const endpoint=new URL('/rest/v1/outfits',url);
+          endpoint.searchParams.set('select','id,editorial_image,items,is_published');
+          endpoint.searchParams.set('is_published','eq.true');
+          const response=await fetch(endpoint,{headers:{apikey:publishableKey},signal:AbortSignal.timeout(15000)});
+          if(!response.ok) throw new Error('Outfits HTTP '+response.status);
+          const rows=await response.json();
+          console.log('outfits',JSON.stringify({published:rows.length,withImage:rows.filter(r=>r.editorial_image).length,withItems:rows.filter(r=>Array.isArray(r.items)&&r.items.length).length}));
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
