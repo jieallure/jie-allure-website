@@ -168,6 +168,7 @@ nav a + a {
   background: #362e29;
 }
 .hero img {
+  filter: brightness(1.1);
   height: clamp(420px, 40vw, 600px);
   object-position: 50% 19%;
 }
@@ -175,11 +176,12 @@ nav a + a {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(75deg, #120d0ab3, transparent 64%);
+  background: linear-gradient(75deg, #120d0aa6, transparent 52%);
 }
 .hero div {
   position: absolute;
   left: var(--pad);
+  text-shadow: 0 1px 5px #0006;
   bottom: 13%;
   z-index: 1;
 }
@@ -260,6 +262,9 @@ nav a + a {
   padding-bottom: 8px;
   align-items: flex-start;
 }
+.rail {
+  align-items: stretch;
+}
 .rail > * {
   flex: 0 0 calc((100% - 4 * var(--gap)) / 5);
   scroll-snap-align: start;
@@ -275,6 +280,17 @@ nav a + a {
 .card {
   position: relative;
   min-width: 0;
+}
+.card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card > a > img {
+  flex: none;
+}
+.card .price {
+  font-variant-numeric: tabular-nums;
 }
 .card img,
 .missing {
@@ -292,9 +308,11 @@ nav a + a {
 }
 .card small {
   display: block;
-  margin: 11px 30px 3px 0;
+  margin: 10px 28px 6px 0;
 }
 .card h3 {
+  flex: 1;
+  overflow-wrap: anywhere;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -322,7 +340,7 @@ del {
   position: absolute;
   right: -10px;
   top: 0;
-  margin-top: calc(100% - 2px);
+  margin-top: calc(100% - 3px);
 }
 .heart[aria-pressed='true'] svg {
   fill: currentColor;
@@ -365,6 +383,20 @@ del {
   margin-top: 18px;
   color: #555;
 }
+.find:focus-within {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+.find input:focus {
+  outline: none;
+}
+.find input::placeholder {
+  color: #616161;
+}
+.density[aria-pressed='true'] {
+  background: #f2f2f2;
+  border-radius: 6px;
+}
 .find svg,
 .tools svg {
   width: 18px;
@@ -392,6 +424,7 @@ input {
   min-height: 44px;
 }
 .tools select {
+  font-size: 16px;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -413,10 +446,75 @@ input {
   font-weight: 700;
   border-bottom: 3px solid;
 }
+.more {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 22px;
+}
+.more h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.related {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.related a {
+  display: flex;
+  align-items: center;
+  flex: 1 1 135px;
+  max-width: 320px;
+  font-weight: 550;
+  font-size: 14px;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px 8px 8px;
+}
+.related span {
+  flex: 1;
+}
+.related img {
+  width: clamp(36px, 10vw, 60px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 4px;
+}
+@media (min-width: 851px) {
+  .compact {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(220px, 1fr);
+    gap: 4%;
+  }
+  .compact .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .compact .grid.large {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+  .compact .grid:not(.large) .card:only-child {
+    grid-column: 1/-1;
+    max-width: 450px;
+  }
+  .compact .more {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .compact .related {
+    display: grid;
+  }
+  .compact .related a {
+    max-width: none;
+  }
+}
 .count {
-  margin: 16px 0;
+  margin: 14px 0;
 }
 .empty {
+  grid-column: 1/-1;
   padding: 36px 0;
 }
 .empty a,
@@ -458,6 +556,8 @@ input {
   gap: 10px;
 }
 .thumb {
+  padding: 3px;
+  border: 1px solid var(--line);
   flex: 0 0 16%;
   border-radius: 5px;
   overflow: hidden;
@@ -465,6 +565,7 @@ input {
 .thumb img {
   aspect-ratio: 1;
   object-fit: contain;
+  border-radius: 3px;
 }
 .thumb[aria-pressed='true'] {
   outline: 2px solid;
@@ -481,6 +582,7 @@ input {
   margin-right: -8px;
 }
 .info .price {
+  line-height: 1.2;
   font-size: clamp(24px, 2.6vw, 34px);
 }
 .option,
@@ -490,19 +592,22 @@ input {
   margin-top: 20px;
 }
 .options {
-  margin-top: 12px;
-  gap: 14px;
+  margin-top: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 .swatch {
   background: var(--color);
+  background-clip: padding-box;
+  border: 6px solid transparent;
   border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   box-shadow: inset 0 0 0 1px #0002;
 }
 .swatch[aria-pressed='true'] {
-  outline: 1px solid;
-  outline-offset: 3px;
+  outline: 2px solid;
+  outline-offset: -2px;
 }
 .buy {
   display: block;
@@ -588,15 +693,16 @@ input {
     margin: 9px 0 16px;
   }
   .hero a {
-    font-size: 13px;
+    min-height: 44px;
+    font-size: 14px;
     padding: 10px 15px;
     gap: 12px;
   }
   .hero:after {
-    background: linear-gradient(35deg, #100804cc, transparent 73%);
+    background: linear-gradient(35deg, #100804cc, transparent 64%);
   }
   .tabs {
-    gap: 20px;
+    gap: clamp(14px, 5vw, 20px);
     font-size: 14px;
   }
   .banner {
@@ -618,13 +724,13 @@ input {
     padding-right: var(--pad);
   }
   .card small {
-    font-size: 11px;
+    font-size: 12px;
   }
   .card .heart svg {
     width: 17px;
   }
   .categories a {
-    font-size: 11px;
+    font-size: 12px;
   }
   .categories {
     gap: 6px;
@@ -633,7 +739,7 @@ input {
     gap: 4px;
   }
   .tools {
-    font-size: 12px;
+    font-size: 13px;
   }
   .thumb {
     flex-basis: 18%;

@@ -46,6 +46,12 @@ try {
     await page.waitForSelector('.banner');
     await layout();
     assert.equal(await cards.count(), products.filter((p) => p.category === 'outerwear').length);
+    await page.click('.related a[href$="shoes"]');
+    await page.waitForSelector('.banner');
+    await layout();
+    assert.equal(await cards.count(), products.filter((p) => p.category === 'shoes').length);
+    await page.click('#search');
+    assert(await page.locator('#searchInput').evaluate((n) => document.activeElement === n));
     await page.click('.breadcrumb a');
     await cards.first().waitFor();
     assert.equal(await cards.count(), products.length);
@@ -83,6 +89,20 @@ try {
         .sort((a, b) => a - b)
         .map((n) => 'Rp' + new Intl.NumberFormat('id-ID').format(n)),
     );
+    await page.selectOption('#sort', 'down');
+    assert.deepEqual(await page.locator('.price strong').allTextContents(), [...prices].reverse());
+    await page.selectOption('#filter', 'mid');
+    assert.equal(
+      await cards.count(),
+      products.filter((p) => p.price_idr >= 150000 && p.price_idr <= 200000).length,
+    );
+    await layout();
+    await page.selectOption('#filter', 'all');
+    await page.fill('#searchInput', 'jaket calla');
+    assert.equal(await cards.count(), 1);
+    await page.fill('#searchInput', 'ja001t');
+    assert.equal(await cards.count(), 1);
+    await page.fill('#searchInput', '');
     await page.selectOption('#filter', 'lower');
     assert((await cards.count()) > 0 && (await cards.count()) < products.length);
     await page.fill('#searchInput', 'no matching products');
@@ -98,6 +118,7 @@ try {
     await cards.locator('a').press('Enter');
     await page.waitForSelector('#hero');
     const affiliate = page.locator('#marketplaces a').first();
+    assert.equal(await affiliate.getAttribute('target'), '_blank');
     assert.match(await affiliate.getAttribute('rel'), /sponsored/);
     assert.equal(
       await affiliate.getAttribute('href'),
@@ -106,7 +127,12 @@ try {
     const first = await page.getAttribute('#hero', 'src');
     await page.locator('.thumb').first().press('ArrowRight');
     assert.notEqual(await page.getAttribute('#hero', 'src'), first);
+    assert.equal(await page.innerText('.option span'), 'Hitam');
     await page.locator('.swatch').first().click();
+    assert.equal(await page.innerText('.option span'), 'Merah anggur');
+    assert.equal(await page.getAttribute('.info .heart', 'aria-pressed'), 'true');
+    await page.click('.info .heart');
+    assert.equal(await page.getAttribute('.info .heart', 'aria-pressed'), 'false');
     assert.equal(await page.getAttribute('#hero', 'src'), first);
     for (const p of products) {
       await goto('product.html?code=' + p.code);

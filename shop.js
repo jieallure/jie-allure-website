@@ -5,12 +5,12 @@ const params = new URLSearchParams(location.search);
 const content = $('#content');
 const thumbnails = JSON.parse($('#thumbnails').textContent);
 const names = {
-  outerwear: 'Outerwear',
-  bottoms: 'Bottoms',
-  shoes: 'Footwear',
-  tops: 'Tops',
-  bags: 'Bags',
-  dresses: 'Dresses',
+  outerwear: 'Jaket',
+  bottoms: 'Bawahan',
+  shoes: 'Sepatu',
+  tops: 'Atasan',
+  bags: 'Tas',
+  dresses: 'Gaun',
 };
 const descriptions = {
   outerwear: 'Jaket pilihan untuk melengkapi gaya sehari-hari.',
@@ -128,17 +128,22 @@ function heart(p) {
   return b;
 }
 window.addEventListener('pageshow', (e) => {
-  if (!e.persisted) return;
+  if (e.persisted) syncSaved();
+});
+window.addEventListener('storage', (e) => {
+  if (e.key === 'jie-favorites' || e.key === null) syncSaved();
+});
+function syncSaved() {
   saved = readSaved();
   document
     .querySelectorAll('.heart')
     .forEach((b) => b.setAttribute('aria-pressed', saved.has(b.dataset.code)));
-  if (favorites) renderListing();
-});
+  if (favorites && $('#productGrid')) renderListing();
+}
 const money = new Intl.NumberFormat('id-ID');
 function price(p) {
   const box = el('div', 'price');
-  if (p.price_idr != null) {
+  if (Number.isFinite(p.price_idr)) {
     box.append(el('strong', '', 'Rp' + money.format(p.price_idr)));
     if (p.list_price_idr > p.price_idr)
       box.append(el('del', '', 'Rp' + money.format(p.list_price_idr)));
@@ -182,7 +187,7 @@ function card(p) {
 function collection(title, items, href) {
   const section = el('section', 'block');
   const row = el('div', 'row');
-  row.append(el('h2', '', title), link(href, 'View All →'));
+  row.append(el('h2', '', title), link(href, 'Lihat semua →'));
   const rail = el('div', 'rail');
   rail.append(...items.map(card));
   section.append(row, rail);
@@ -192,7 +197,7 @@ let products = [],
   categories = [];
 function home() {
   if (!products.length) {
-    content.replaceChildren(el('p', 'empty', 'Belum ada produk terbit.'));
+    content.replaceChildren(el('p', 'empty', 'Belum ada produk.'));
     loadLooks();
     return;
   }
@@ -201,15 +206,15 @@ function home() {
   for (const key of [...categories, '']) {
     const a = link(urlFor(key));
     a.innerHTML = icon(Object.hasOwn(paths, key) ? key : 'grid');
-    a.append(el('span', '', key ? label(key) : 'View All'));
+    a.append(el('span', '', key ? label(key) : 'Semua'));
     icons.append(a);
   }
-  const title = el('h2', 'row', 'Shop by Category');
+  const title = el('h2', 'row', 'Belanja per kategori');
   section.append(title, icons);
   const grouped = [...products].sort(
     (a, b) => categories.indexOf(a.category) - categories.indexOf(b.category),
   );
-  content.replaceChildren(section, collection('Curated Collections', grouped, urlFor()));
+  content.replaceChildren(section, collection('Koleksi pilihan', grouped, urlFor()));
   loadLooks();
 }
 async function loadLooks() {
@@ -235,9 +240,9 @@ async function loadLooks() {
       a.append(photo(look.image_url, look.title, '360px'), el('h3', '', look.title));
       rail.append(a);
     }
-    section.append(el('h2', 'row', 'Lookbook'), rail);
+    section.append(el('h2', 'row', 'Inspirasi gaya'), rail);
     content.append(section);
-    nav.append(link('#collections', 'Lookbook'));
+    nav.append(link('#collections', 'Inspirasi gaya'));
   }
   if (location.hash === '#collections') {
     if (ready.length) $('#collections').scrollIntoView();
@@ -255,6 +260,8 @@ function choice(kind, options) {
     caption.textContent = options[select.value];
     renderListing();
   }
+  const previous = history.state?.listing?.[kind];
+  if (Object.hasOwn(options, previous)) select.value = previous;
   select.onchange = update;
   caption.textContent = options[select.value];
   wrap.innerHTML = kind === 'filter' ? icon('filter') : '';
@@ -269,12 +276,12 @@ function listing() {
     return;
   }
   content.replaceChildren();
-  const title = category ? label(category) : favorites ? 'Favorit' : 'Catalog';
+  const title = category ? label(category) : favorites ? 'Favorit' : 'Katalog';
   document.title = title + ' — JIE ALLURE';
   const intro = el('div', category ? 'banner' : 'intro');
   if (category) {
     const crumb = el('div', 'breadcrumb');
-    crumb.append(link(urlFor(), 'Catalog'), '　›　', title);
+    crumb.append(link(urlFor(), 'Katalog'), '　›　', title);
     content.append(crumb);
     intro.append(photo(products.find((p) => p.category === category).image_url, '', '360px'));
   }
@@ -286,7 +293,7 @@ function listing() {
         '',
         category
           ? descriptions[category] || 'Koleksi pilihan JIE ALLURE.'
-          : 'Explore our curated fashion collections.',
+          : 'Temukan pilihan gaya JIE ALLURE.',
       ),
     );
   const search = el('label', 'find');
@@ -294,8 +301,9 @@ function listing() {
   const input = el('input');
   input.id = 'searchInput';
   input.type = 'search';
-  input.placeholder = category ? 'Cari di ' + title + '…' : 'Cari nama, merek, atau kode produk…';
+  input.placeholder = category ? 'Cari di ' + title + '…' : 'Cari produk, merek, atau kode…';
   input.setAttribute('aria-label', input.placeholder);
+  input.value = history.state?.listing?.search || '';
   input.oninput = renderListing;
   search.append(input);
   const tools = el('div', 'tools');
@@ -319,7 +327,7 @@ function listing() {
   content.append(intro, search, tools);
   if (!favorites && !category) {
     const tabs = el('div', 'tabs');
-    const all = link(urlFor(), 'All');
+    const all = link(urlFor(), 'Semua');
     all.setAttribute('aria-current', 'page');
     tabs.append(all, ...categories.map((key) => link(urlFor(key), label(key))));
     content.append(tabs);
@@ -327,22 +335,56 @@ function listing() {
   const count = el('p', 'count');
   count.setAttribute('role', 'status');
   const grid = el('div', 'grid');
+  if (history.state?.listing?.large) {
+    grid.classList.add('large');
+    density.setAttribute('aria-pressed', 'true');
+    density.setAttribute('aria-label', 'Perkecil kartu produk');
+  }
   grid.id = 'productGrid';
   content.append(count, grid);
+  if (
+    category &&
+    products.filter((p) => p.category === category).length <= 2 &&
+    categories.length > 1
+  ) {
+    const more = el('section', 'more');
+    more.append(el('h2', '', 'Kategori lainnya'));
+    const links = el('div', 'related');
+    for (const key of categories.filter((k) => k !== category)) {
+      const target = link(urlFor(key));
+      const product = products.find((p) => p.category === key);
+      if (product.image_url) target.append(photo(product.image_url, '', '64px'));
+      target.append(el('span', '', label(key)), '→');
+      links.append(target);
+    }
+    more.append(links);
+    const group = el('div', 'compact');
+    group.append(grid, more);
+    content.append(group);
+  }
+  window.addEventListener('pagehide', () => {
+    const listing = {
+      search: input.value,
+      filter: $('#filter').value,
+      sort: $('#sort').value,
+      large: grid.classList.contains('large'),
+    };
+    history.replaceState({ ...history.state, listing }, '');
+  });
   renderListing();
   if (location.hash === '#searchInput') input.focus();
-  if (!category && !favorites)
-    $('#search').onclick = (e) => {
-      e.preventDefault();
-      input.focus();
-    };
+  $('#search').onclick = (e) => {
+    e.preventDefault();
+    input.focus();
+  };
 }
 function renderListing() {
   const input = $('#searchInput'),
     filter = $('#filter'),
     sort = $('#sort'),
     grid = $('#productGrid');
-  const term = input.value.trim().toLowerCase();
+  const normalize = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  const terms = input.value.trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
   const items = products.filter((p) => {
     if ((category && p.category !== category) || (favorites && !saved.has(p.code))) return false;
     const v = p.price_idr;
@@ -352,34 +394,44 @@ function renderListing() {
         !{ lower: v < 150000, mid: v >= 150000 && v <= 200000, upper: v > 200000 }[filter.value])
     )
       return false;
-    return [p.name, p.code, p.brand, p.category].join(' ').toLowerCase().includes(term);
+    const fields = [p.name, p.code, p.brand, p.category, p.category && label(p.category)]
+      .filter(Boolean)
+      .map(normalize);
+    return terms.every((term) => fields.some((field) => field.includes(term)));
   });
   if (sort.value === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'id'));
   if (['up', 'down'].includes(sort.value))
-    items.sort((a, b) => (a.price_idr - b.price_idr) * (sort.value === 'up' ? 1 : -1));
+    items.sort((a, b) => {
+      if (!Number.isFinite(a.price_idr) || !Number.isFinite(b.price_idr))
+        return Number.isFinite(b.price_idr) - Number.isFinite(a.price_idr);
+      return (a.price_idr - b.price_idr) * (sort.value === 'up' ? 1 : -1);
+    });
+  const more = $('.more');
+  if (more) more.hidden = !items.length;
   $('.count').textContent = items.length + ' produk';
   grid.replaceChildren(...items.map(card));
   if (grid.classList.contains('large'))
     grid.querySelectorAll('img').forEach((img) => (img.sizes = '(max-width:850px) 100vw, 450px'));
   if (!items.length) {
-    if (term || filter.value !== 'all') {
-      const reset = button('Reset pencarian', '', () => {
+    if (terms.length || filter.value !== 'all') {
+      const reset = button('Atur ulang', '', () => {
         input.value = '';
         filter.value = 'all';
         filter.onchange();
         input.focus();
       });
-      reset.textContent = 'Reset pencarian';
+      reset.textContent = 'Atur ulang';
       grid.append(empty('Produk tidak ditemukan.', reset));
     } else
       grid.append(
         empty(
-          favorites ? 'Belum ada favorit.' : 'Belum ada produk terbit.',
+          favorites ? 'Belum ada favorit.' : 'Belum ada produk.',
           link('./index.html', 'Ke beranda'),
         ),
       );
   }
 }
+const colorNames = { BURGUNDY: 'Merah anggur', BLACK: 'Hitam', WHITE: 'Putih' };
 const colors = { BURGUNDY: '#65212d', BLACK: '#191919', WHITE: '#fff' };
 function galleryFor(p, info) {
   const sources = new Map();
@@ -391,8 +443,9 @@ function galleryFor(p, info) {
   const thumbs = el('div', 'thumbs');
   gallery.append(stage, thumbs);
   const colorName = el('span');
+  colorName.setAttribute('aria-live', 'polite');
   const options = el('div', 'options');
-  const hasColors = images.length > 0 && images.every((i) => Object.hasOwn(colors, i.label));
+  const hasColors = images.length > 1 && images.every((i) => Object.hasOwn(colors, i.label));
   if (hasColors) {
     const row = el('div', 'option');
     row.append('Warna · ', colorName, options);
@@ -425,8 +478,12 @@ function galleryFor(p, info) {
       i.thumb.setAttribute('aria-pressed', i === item);
       i.swatch?.setAttribute('aria-pressed', i === item);
     }
-    colorName.textContent = item.label.charAt(0) + item.label.slice(1).toLowerCase();
-    thumbs.scrollLeft = item.thumb.offsetLeft - thumbs.offsetLeft;
+    colorName.textContent = colorNames[item.label] || '';
+    if (hasColors) options.hidden = available.length < 2;
+    const left = item.thumb.offsetLeft - thumbs.offsetLeft;
+    if (left < thumbs.scrollLeft) thumbs.scrollLeft = left;
+    else if (left + item.thumb.offsetWidth > thumbs.scrollLeft + thumbs.clientWidth)
+      thumbs.scrollLeft = left + item.thumb.offsetWidth - thumbs.clientWidth;
   }
   images.forEach((item, i) => {
     const choose = () => select(images.filter((x) => !x.failed).indexOf(item));
@@ -434,7 +491,7 @@ function galleryFor(p, info) {
     item.thumb.append(photo(item.src, '', '110px'));
     thumbs.append(item.thumb);
     if (hasColors) {
-      item.swatch = button(item.label, 'swatch', choose);
+      item.swatch = button(colorNames[item.label], 'swatch', choose);
       item.swatch.style.setProperty('--color', colors[item.label]);
       options.append(item.swatch);
     }
@@ -469,6 +526,15 @@ function destination(value) {
   } catch {}
   return '';
 }
+// Match only the original copy. A new Studio description takes precedence.
+function localizedDescription(text) {
+  if (
+    text !==
+    'ESSI Haze Jacket – Cream\n\nA cream-colored jacket featuring a relaxed silhouette and a high neckline. Designed with a front button closure for a clean, versatile look.\n\nProduct Details\n\n* Brand: ESSI\n* Color: Cream\n* Style: Relaxed fit\n* Neckline: High neck\n* Closure: Front buttons\n* Size: All Size (fits up to L)\n* Length: 53 cm\n* Bust circumference: 120 cm'
+  )
+    return text;
+  return 'Jaket krem ESSI berpotongan longgar dengan kerah tinggi dan kancing depan.\n\nUkuran tunggal hingga L\nPanjang 53 cm · Lingkar dada 120 cm';
+}
 function detail(p) {
   if (!p) {
     content.replaceChildren(empty('Produk tidak ditemukan.'));
@@ -496,8 +562,10 @@ function detail(p) {
   heading.append(title, heart(p));
   info.append(heading, price(p));
   const gallery = galleryFor(p, info);
-  if (Array.isArray(p.sizes) && p.sizes.length)
-    info.append(el('p', 'option', 'Ukuran · ' + p.sizes.join(' / ')));
+  const sizes = Array.isArray(p.sizes)
+    ? p.sizes.filter((size) => typeof size === 'string' && size.trim())
+    : [];
+  if (sizes.length) info.append(el('p', 'option', 'Ukuran · ' + sizes.join(' / ')));
   const shops = el('div');
   shops.id = 'marketplaces';
   let sponsored = false;
@@ -522,10 +590,11 @@ function detail(p) {
       el(
         'p',
         'note',
-        (sponsored ? 'Tautan afiliasi. ' : '') + 'Harga dan stok mengikuti marketplace.',
+        (sponsored ? 'Tautan afiliasi. ' : '') + 'Harga dan stok mengikuti toko tujuan.',
       ),
     );
-  if (p.description) info.append(el('p', 'description', p.description));
+  if (p.description?.trim())
+    info.append(el('p', 'description', localizedDescription(p.description.trim())));
   layout.append(gallery, info);
   content.replaceChildren(layout);
 }
