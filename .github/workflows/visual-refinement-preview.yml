@@ -10,14 +10,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package storefront only
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage and verify optimized storefront
         run: |
-          mkdir preview
-          cp index.html footwear.html outfit.html product.html supabase-config.js favicon.svg looks.json outfits.json products.json preview/
-          cp -R assets catalog-backup preview/
-          printf '%s\n' 'JIE ALLURE v1.1 — local preview' 'Run python3 -m http.server 8000 from this folder, then open http://localhost:8000/.' 'Uses the public read-only storefront API. No database writes.' > preview/README.txt
+          python -m pip install Pillow==11.3.0
+          python scripts/stage-public.py preview
+          (cd preview && python ../scripts/build-thumbnails.py)
+          python scripts/stage-public.py preview --verify
       - uses: actions/upload-artifact@v4
         with:
           name: jie-allure-interactive-preview
           path: preview/
           retention-days: 14
+      - name: Compare public Supabase records and original photos with backup
+        run: python scripts/check-catalog-backup.py
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: preview
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: jie-allure-interactive-preview
+          path: preview
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix qa --ignore-scripts --no-audit --no-fund
+      - run: qa/node_modules/.bin/playwright install --with-deps ${{ matrix.engine }}
+      - name: Check live public reads and local backup
+        run: |
+          python3 -m http.server 3000 --bind 127.0.0.1 --directory preview &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:3000/ -o /dev/null
+          node qa/integration.mjs ${{ matrix.engine }} --live
+          node qa/integration.mjs ${{ matrix.engine }}
