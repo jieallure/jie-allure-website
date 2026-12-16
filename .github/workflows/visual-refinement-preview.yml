@@ -55,3 +55,52 @@ jobs:
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:3000/ -o /dev/null
           node qa/integration.mjs ${{ matrix.engine }} --live
           node qa/integration.mjs ${{ matrix.engine }}
+          if [ "${{ matrix.engine }}" = chromium ]; then
+            mkdir -p review-screenshots
+            cd qa
+            node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          try {
+            for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+              const page = await browser.newPage({viewport, reducedMotion:'reduce'});
+              await page.route('**/*', route => {
+                const request = route.request();
+                return request.method() === 'GET' && new URL(request.url()).origin === 'http://127.0.0.1:3000'
+                  ? route.continue() : route.abort();
+              });
+              for (const [label,path,ready] of [
+                ['homepage','index.html','.product-card'],
+                ['catalog','catalog.html','.product-card'],
+                ['category','category.html?category=outerwear','.product-card'],
+                ['product','product.html?code=JA-001-T','#hero'],
+              ]) {
+                const response = await page.goto('http://127.0.0.1:3000/'+path);
+                if (!response?.ok()) throw new Error('HTTP failure: '+path);
+                await page.locator(ready).first().waitFor();
+                await page.evaluate(async () => {
+                  await document.fonts.ready;
+                  for (const img of document.images) img.loading = 'eager';
+                });
+                await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+                await page.evaluate(async () => {
+                  await Promise.all([...document.images].map(img => img.decode()));
+                });
+                await page.screenshot({path:`../review-screenshots/${label}-${viewport.width}.png`,fullPage:true,animations:'disabled'});
+              }
+              await page.close();
+            }
+          } finally {
+            await browser.close();
+          }
+          JS
+            node motion.mjs
+          fi
+      - name: Upload fully loaded visual review screenshots
+        if: ${{ always() && matrix.engine == 'chromium' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: jie-allure-final-visual-review
+          path: review-screenshots/
+          retention-days: 14
+          if-no-files-found: ignore
