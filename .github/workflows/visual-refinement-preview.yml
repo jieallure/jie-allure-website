@@ -1,0 +1,106 @@
+name: Build interactive preview package
+on:
+  push:
+    branches: [visual-refinement-v1.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage and verify optimized storefront
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/stage-public.py preview
+          (cd preview && python ../scripts/build-thumbnails.py)
+          python scripts/stage-public.py preview --verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jie-allure-interactive-preview
+          path: preview/
+          retention-days: 14
+      - name: Compare public Supabase records and original photos with backup
+        run: python scripts/check-catalog-backup.py
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: preview
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: jie-allure-interactive-preview
+          path: preview
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix qa --ignore-scripts --no-audit --no-fund
+      - run: qa/node_modules/.bin/playwright install --with-deps ${{ matrix.engine }}
+      - name: Check live public reads and local backup
+        run: |
+          python3 -m http.server 3000 --bind 127.0.0.1 --directory preview &
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:3000/ -o /dev/null
+          node qa/integration.mjs ${{ matrix.engine }} --live
+          node qa/integration.mjs ${{ matrix.engine }}
+          if [ "${{ matrix.engine }}" = chromium ]; then
+            mkdir -p review-screenshots
+            cd qa
+            node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          try {
+            for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+              const page = await browser.newPage({viewport, reducedMotion:'reduce'});
+              await page.route('**/*', route => {
+                const request = route.request();
+                return request.method() === 'GET' && new URL(request.url()).origin === 'http://127.0.0.1:3000'
+                  ? route.continue() : route.abort();
+              });
+              for (const [label,path,ready] of [
+                ['homepage','index.html','.product-card'],
+                ['catalog','catalog.html','.product-card'],
+                ['category','category.html?category=outerwear','.product-card'],
+                ['product','product.html?code=JA-001-T','#hero'],
+              ]) {
+                const response = await page.goto('http://127.0.0.1:3000/'+path);
+                if (!response?.ok()) throw new Error('HTTP failure: '+path);
+                await page.locator(ready).first().waitFor();
+                await page.evaluate(async () => {
+                  await document.fonts.ready;
+                  for (const img of document.images) img.loading = 'eager';
+                });
+                await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+                await page.evaluate(async () => {
+                  await Promise.all([...document.images].map(img => img.decode()));
+                });
+                await page.screenshot({path:`../review-screenshots/${label}-${viewport.width}.png`,fullPage:true,animations:'disabled'});
+              }
+              await page.close();
+            }
+          } finally {
+            await browser.close();
+          }
+          JS
+            node motion.mjs
+          fi
+      - name: Upload fully loaded visual review screenshots
+        if: ${{ always() && matrix.engine == 'chromium' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: jie-allure-final-visual-review
+          path: review-screenshots/
+          retention-days: 14
+          if-no-files-found: ignore

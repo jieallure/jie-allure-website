@@ -8,7 +8,7 @@ See [CONTENT-MANAGEMENT.md](./CONTENT-MANAGEMENT.md) for the current data struct
 
 ## Main content files
 
-- `products.json` — product archive and marketplace destinations.
+- `products.json` — public-only fallback and marketplace destinations.
 - `looks.json` — Lookbook cards and their detail routes.
 - `outfits.json` — outfit detail content and item-level links.
 - `footwear-library.json` — footwear visual reference library.
@@ -18,4 +18,4 @@ The site is hosted on GitHub Pages. Content changes are deployed through the rep
 
 ## Content Studio
 
-Open the browser-based [JIE ALLURE Studio](./studio.html) to edit product, Lookbook, and outfit data, then export the corresponding JSON file. The Studio is a static-hosting-compatible editor: it does not write directly to GitHub. See [CONTENT-MANAGEMENT.md](./CONTENT-MANAGEMENT.md) for the publishing workflow and security limitations.
+Use the [Studio source](./studio.html) on a separate, access-controlled admin origin. Keep full exports outside Git. The public Pages workflow packages only the storefront and approved assets after checking the Supabase snapshot. See the [release checklist](docs/qa/release-checklist.md).

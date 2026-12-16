@@ -1,0 +1,88 @@
+name: Visual refinement browser smoke test
+on:
+  push:
+    branches: [visual-refinement-v1.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/jie-server.log 2>&1 &
+          mkdir -p screenshots
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          let failures = 0;
+          for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+            const page = await browser.newPage({viewport});
+            // Exercise published backup deterministically without writing to Supabase.
+            await page.route('**/rest/v1/**', route => route.abort());
+            for (const path of ['index.html','catalog.html','category.html?category=outerwear','footwear.html','outfit.html','product.html?code=JA-001-T']) {
+              try {
+                const response = await page.goto('http://localhost:8000/'+path);
+                if (!response?.ok()) throw new Error('HTTP failure');
+                await page.locator('main').waitFor();
+                if(path==='catalog.html'){
+                  await page.locator('#productGrid .product-card').first().waitFor({timeout:20000});
+                  await page.locator('#searchInput').fill('JA-001-T');
+                  await page.locator('#productGrid .product-card').first().waitFor();
+                  if(await page.locator('#productGrid .product-card').count()!==1) throw new Error('Search mismatch');
+                  const target = await page.locator('.product-card a').first().getAttribute('href');
+                  if(target !== './product.html?code=JA-001-T') throw new Error('Detail route mismatch');
+                  await page.locator('#searchInput').fill('');
+                }
+                if(path.startsWith('product.html')){
+                  await page.locator('#content .layout').waitFor({timeout:20000});
+                  const affiliate = page.locator('#marketplaces a').first();
+                  await affiliate.waitFor();
+                  if(await affiliate.getAttribute('href') !== 'https://s.shopee.co.id/1BOUL7m6c0') throw new Error('Affiliate destination mismatch');
+                  if(!(await affiliate.getAttribute('rel') || '').includes('sponsored')) throw new Error('Missing sponsored relationship');
+                }
+                if(path==='index.html'||path.startsWith('category.html')) await page.locator('.product-card').first().waitFor();
+                if(path==='footwear.html') await page.locator('#footwearGrid .card').first().waitFor({timeout:20000});
+                await page.screenshot({path:'screenshots/'+path.split('?')[0]+'-'+viewport.width+'.png',fullPage:true,timeout:30000});
+                const overflow = await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth+2);
+                if (overflow) throw new Error('Horizontal overflow');
+              } catch (e) { failures++; console.error(path,viewport.width,e.message); }
+            }
+            await page.close();
+          }
+          await browser.close();
+          if(failures) process.exitCode=1;
+          JS
+      - name: Read-only live catalog and lookbook audit
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const context={window:{},URL,fetch,AbortController,setTimeout,clearTimeout};
+          vm.createContext(context);
+          vm.runInContext(fs.readFileSync('supabase-config.js','utf8'),context);
+          const {url,publishableKey}=context.window.JIE_ALLURE_SUPABASE;
+          for(const table of ['products','looks']){
+            const rows=await context.readPublishedRows(table);
+            console.log(table,JSON.stringify({published:rows.length,withImage:rows.filter(r=>r.image_url).length}));
+          }
+          const endpoint=new URL('/rest/v1/outfits',url);
+          endpoint.searchParams.set('select','id,editorial_image,items,is_published');
+          endpoint.searchParams.set('is_published','eq.true');
+          const response=await fetch(endpoint,{headers:{apikey:publishableKey},signal:AbortSignal.timeout(15000)});
+          if(!response.ok) throw new Error('Outfits HTTP '+response.status);
+          const rows=await response.json();
+          console.log('outfits',JSON.stringify({published:rows.length,withImage:rows.filter(r=>r.editorial_image).length,withItems:rows.filter(r=>Array.isArray(r.items)&&r.items.length).length}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-refinement-screenshots
+          path: screenshots/

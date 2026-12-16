@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Product details — JIE ALLURE curated fashion archive.">
@@ -34,11 +35,8 @@ header{height:72px;padding:0 5%;}header nav{font-size:15px;letter-spacing:0}main
 <header><a class="brand" href="./redesign-preview.html">JIE ALLURE<small>EDITORIAL FASHION</small></a><nav><a href="./redesign-preview.html#collections">LOOKBOOK</a><a href="./redesign-preview.html#catalog">CATALOG</a></nav></header>
 <main><a class="back" href="./redesign-preview.html#catalog">← BACK TO COLLECTION</a><section id="content" class="empty">Loading product details…</section></main>
 <footer><span>© 2026 JIE ALLURE</span><span>STYLE IS A QUIET STATEMENT.</span></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
-const SUPABASE_URL='https://hxxvdkvklptbxxrzfcyg.supabase.co';
-const SUPABASE_KEY='sb_publishable_CnhqXf6d7Tn1vQTbMHKSzw_z0DlsxyR';
-const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
 const code=new URLSearchParams(location.search).get('code');
 const $=id=>document.getElementById(id);
 const safeUrl=value=>{if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
@@ -47,18 +45,13 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 async function getProduct(){
  if(!code)throw new Error('Kode produk tidak ditemukan pada alamat halaman.');
  let product=null;
- if(sb){
-  try{
-   const {data,error}=await sb.from('public_catalog_products').select('*').eq('code',code).maybeSingle();
-   if(error)throw error;
-   if(data)product={...data,code:data.code||data.id};
-  }catch(error){console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);}
- }
- if(!product){
-  const response=await fetch('./products.json',{cache:'no-store'});
-  if(!response.ok)throw new Error('Katalog tidak dapat dimuat.');
-  const data=await response.json();
-  product=(data.products||[]).find(p=>p.code===code);
+ try {
+  const rows = await readPublishedRows('products', code);
+  product = rows.find(row => row.code === code);
+ } catch(error) {
+  console.warn('Supabase product lookup unavailable; trying the published JSON catalog.',error);
+  const {publishedProducts}=await import('./catalog-backup/load.js');
+  product=(await publishedProducts()).find(p=>p.code===code);
  }
  if(!product)throw new Error('Produk tidak ditemukan di katalog.');
  return product;

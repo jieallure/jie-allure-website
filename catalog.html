@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIE ALLURE — Katalog</title>
+<meta name="description" content="Telusuri katalog produk dan harga JIE ALLURE.">
+<link rel="icon" href="./favicon.svg">
+<link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./shop.css">
+<script src="./supabase-config.js" defer></script>
+<script src="./shop.js" defer></script>
+</head>
+<body data-page="catalog">
+<a class="skip" href="#main">Lewati ke konten</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"></button>
+  <a class="logo" href="./index.html">JIE ALLURE<small>EDITORIAL FASHION</small></a>
+  <a id="search" href="./catalog.html#searchInput" aria-label="Cari produk"></a>
+  <nav id="navigation" hidden>
+    <a href="./index.html">Beranda</a>
+    <a href="./catalog.html">Katalog</a>
+    <a href="./catalog.html?saved=1">Favorit</a>
+    <a href="./footwear.html">Panduan sepatu</a>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap" id="content"><p role="status">Memuat koleksi…</p></div>
+</main>
+<script type="application/json" id="thumbnails">{}</script>
+</body>
+</html>
